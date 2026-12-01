@@ -1,0 +1,57 @@
+main > .container {
+    padding: 60px 15px 0;
+}
+
+/*Login pop-up: dims the page ad centres the login box*/
+.login-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.55);
+    padding: 16px;
+}
+.login-box{
+    width: 100%;
+    max-width: 420px;
+}
+
+
+html { height : 100%;}
+
+/*lets the text part of a card shrink so long emails wrap inside the card*/
+.card-body > div {min-width: 0;}
+
+/*breaks long words (like emails) instead of overflowing*/
+.card-text { overflow-wrap: anywhere;}
+
+/*keeps photos round instead of squashed*/
+.avatar {object-fit: cover;}
+
+
+
+#title {
+    margin-top: 12px;
+    background-color: #fff;
+    color: #000;
+
+}
+
+
+#content {
+    background-color: #fff;
+    border-top: solid 6px #7ec8e3; /*changed the colour to a light blue*/
+
+}
+
+#footer {
+    /*margin_top: 20px;
+    text-align: center;
+    background-color: #000;
+    color: #fff; */
+}
