@@ -1,0 +1,70 @@
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE attendance (
+    user_id        INTEGER NOT NULL REFERENCES users(id),
+    event_id       INTEGER NOT NULL REFERENCES events(id),
+    registered_at  TEXT NOT NULL,
+    UNIQUE (user_id, event_id)                           -- no duplicate RSVPs
+);
+
+CREATE TABLE clubs (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    name         TEXT NOT NULL UNIQUE COLLATE NOCASE,   -- unique ignoring upper/lower case (US12)
+    description  TEXT NOT NULL,
+    tags         TEXT NOT NULL DEFAULT '',
+    leader_id    INTEGER NOT NULL REFERENCES users(id),
+    created_at   TEXT NOT NULL
+);
+
+CREATE TABLE events (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    club_id     INTEGER NOT NULL REFERENCES clubs(id),
+    title       TEXT NOT NULL,
+    starts_at   TEXT NOT NULL,
+    location    TEXT NOT NULL,
+    capacity    INTEGER CHECK (capacity IS NULL OR capacity > 0),   -- NULL = no limit
+    created_by  INTEGER NOT NULL REFERENCES users(id)
+);
+
+CREATE TABLE memberships (
+    user_id    INTEGER NOT NULL REFERENCES users(id),
+    club_id    INTEGER NOT NULL REFERENCES clubs(id),
+    joined_at  TEXT NOT NULL,
+    UNIQUE (user_id, club_id)                            -- nobody can join twice
+);
+
+CREATE TABLE messages (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    club_id     INTEGER NOT NULL REFERENCES clubs(id),
+    user_id     INTEGER NOT NULL REFERENCES users(id),
+    body        TEXT NOT NULL CHECK (length(body) BETWEEN 1 AND 1000),
+    created_at  TEXT NOT NULL
+);
+
+CREATE TABLE notifications (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id     INTEGER NOT NULL REFERENCES users(id),
+    event_id    INTEGER NOT NULL REFERENCES events(id),
+    message     TEXT NOT NULL,
+    is_read     INTEGER NOT NULL DEFAULT 0,
+    created_at  TEXT NOT NULL
+);
+
+CREATE TABLE users (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    name        TEXT NOT NULL,
+    email       TEXT NOT NULL UNIQUE,
+    department  TEXT NOT NULL,
+    interests   TEXT NOT NULL DEFAULT '',
+    created_at  TEXT NOT NULL
+);
+
+CREATE INDEX idx_attendance_event ON attendance(event_id);
+
+CREATE INDEX idx_events_club ON events(club_id);
+
+CREATE INDEX idx_memberships_club ON memberships(club_id);
+
+CREATE INDEX idx_messages_club ON messages(club_id);
+
+CREATE INDEX idx_notifications_user ON notifications(user_id, is_read);
