@@ -55,3 +55,743 @@ html { height : 100%;}
     background-color: #000;
     color: #fff; */
 }
+/*index homepage css
+/* General page styling */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6fa;
+    color: #202c40;
+    font-size: 14px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, select {
+    font-family: inherit;
+    font-size: 14px;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #7695ef;
+    outline-offset: 3px;
+}
+
+
+/* Navigation bar */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: white;
+    padding: 18px 5%;
+    border-bottom: 1px solid #e0e5ed;
+    gap: 25px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #172f61;
+}
+
+.logo span {
+    color: #214bc5;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: #657187;
+    padding: 10px 0;
+}
+
+.nav-links a:hover {
+    color: #214bc5;
+}
+
+.nav-links .active {
+    color: #214bc5;
+    font-weight: bold;
+    border-bottom: 3px solid #214bc5;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+
+/* Notifications and profile */
+
+.notification {
+    position: relative;
+    border: none;
+    background-color: transparent;
+    font-size: 21px;
+    padding: 6px;
+}
+
+.notification-count {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: #dc4545;
+    color: white;
+    border-radius: 50%;
+    padding: 3px 6px;
+    font-size: 10px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-circle {
+    width: 42px;
+    height: 42px;
+    background-color: #e5edff;
+    color: #214bc5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.profile-info {
+    white-space: nowrap;
+}
+
+.profile-info small {
+    display: block;
+    color: #657187;
+    margin-top: 4px;
+}
+
+
+/* Main page container */
+
+.container {
+    max-width: 1450px;
+    margin: auto;
+    padding: 30px 5%;
+}
+
+
+/* Welcome banner */
+
+.welcome-banner {
+    background-color: #172f61;
+    border-radius: 15px;
+    padding: 40px;
+    color: white;
+}
+
+.welcome-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #b9ccef;
+    font-weight: bold;
+    margin: 0 0 16px;
+}
+
+.welcome-banner h1 {
+    font-size: 36px;
+    margin: 0 0 12px;
+}
+
+.welcome-description {
+    color: #d5e0f6;
+    line-height: 1.7;
+    font-size: 15px;
+    margin: 0 0 25px;
+}
+
+.welcome-actions {
+    display: flex;
+    gap: 12px;
+    max-width: 750px;
+}
+
+.welcome-actions input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background-color: white;
+}
+
+.welcome-actions .primary-button {
+    background-color: #416bed;
+    border-color: #416bed;
+}
+
+
+/* Buttons used across the page */
+
+.primary-button {
+    background-color: #214bc5;
+    border: 1px solid #214bc5;
+    color: white;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.primary-button:hover {
+    background-color: #173a9e;
+    border-color: #173a9e;
+}
+
+.welcome-actions .primary-button:hover {
+    background-color: #3157cf;
+}
+
+.secondary-button {
+    background-color: white;
+    border: 1px solid #c8d5ef;
+    color: #214bc5;
+    border-radius: 8px;
+    padding: 9px 15px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.secondary-button:hover {
+    background-color: #edf2ff;
+}
+
+.joined-button {
+    background-color: #e9f5ec;
+    border: 1px solid #c2dfcb;
+    color: #24754b;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-weight: bold;
+    cursor: default;
+}
+
+
+/* Overview cards below the banner */
+
+.overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 22px;
+    margin-bottom: 40px;
+}
+
+.overview-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    background-color: white;
+    border: 1px solid #e0e5ed;
+    border-radius: 12px;
+    padding: 23px;
+}
+
+.overview-icon {
+    width: 53px;
+    height: 53px;
+    background-color: #edf2ff;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #214bc5;
+}
+
+.overview-card h2 {
+    margin: 0 0 5px;
+    font-size: 28px;
+    color: #172f61;
+}
+
+.overview-card p {
+    margin: 0;
+    color: #657187;
+}
+
+
+/* Discover clubs heading */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    color: #172f61;
+    margin: 0 0 8px;
+}
+
+.section-heading p {
+    margin: 0;
+    color: #657187;
+}
+
+.sort-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #657187;
+}
+
+.sort-section select {
+    background-color: white;
+    border: 1px solid #dce1e8;
+    border-radius: 7px;
+    color: #344054;
+    padding: 10px;
+}
+
+
+/* Club categories */
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.category-button {
+    background-color: white;
+    border: 1px solid #dce1e8;
+    border-radius: 25px;
+    color: #536078;
+    padding: 10px 17px;
+}
+
+.category-button:hover {
+    background-color: #edf2ff;
+    color: #214bc5;
+}
+
+.category-button.active {
+    background-color: #214bc5;
+    border-color: #214bc5;
+    color: white;
+}
+
+.results-count {
+    color: #657187;
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+
+/* Arranges the clubs into rows */
+
+.club-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 23px;
+}
+
+
+/* Individual club card */
+
+.club-card {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border: 1px solid #e0e5ed;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.03);
+    transition: box-shadow 0.2s;
+}
+
+.club-card:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+}
+
+.club-image {
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+}
+
+
+/* Temporary club image colours */
+
+.climbing {
+    background-color: #dcebe4;
+}
+
+.games {
+    background-color: #fff0d7;
+}
+
+.books {
+    background-color: #eee5fa;
+}
+
+.running {
+    background-color: #dceef8;
+}
+
+.coding {
+    background-color: #e0e7ff;
+}
+
+.music {
+    background-color: #fbe3ec;
+}
+
+
+/* Information inside each club card */
+
+.club-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px;
+}
+
+.club-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+}
+
+.category-tag {
+    color: #214bc5;
+    background-color: #edf2ff;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 6px 10px;
+}
+
+.extra-tag {
+    color: #24754b;
+    background-color: #e9f5ec;
+    border-radius: 15px;
+    font-size: 11px;
+    padding: 6px 10px;
+}
+
+.club-content h3 {
+    color: #202c40;
+    font-size: 19px;
+    margin: 0 0 10px;
+}
+
+.club-description {
+    color: #657187;
+    line-height: 1.7;
+    margin: 0 0 18px;
+}
+
+.club-details {
+    margin-top: auto;
+    color: #657187;
+    font-size: 13px;
+}
+
+.club-details p {
+    line-height: 1.5;
+    margin: 7px 0;
+}
+
+
+/* Club action buttons */
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #edf0f5;
+    padding-top: 15px;
+    margin-top: 14px;
+    gap: 10px;
+}
+
+.view-button {
+    border: none;
+    background-color: transparent;
+    color: #214bc5;
+    font-weight: bold;
+    padding: 10px 0;
+}
+
+.view-button:hover {
+    text-decoration: underline;
+}
+
+
+/* Events and recommendations section */
+
+.bottom-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.panel {
+    background-color: white;
+    border: 1px solid #e0e5ed;
+    border-radius: 13px;
+    padding: 25px;
+}
+
+.panel h2 {
+    color: #172f61;
+    margin: 0 0 9px;
+    font-size: 21px;
+}
+
+.panel-description {
+    color: #657187;
+    line-height: 1.5;
+    margin: 0 0 15px;
+}
+
+
+/* Upcoming events */
+
+.event {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.event-date {
+    background-color: #edf2ff;
+    color: #214bc5;
+    border-radius: 9px;
+    min-width: 55px;
+    text-align: center;
+    padding: 10px;
+}
+
+.event-date small {
+    display: block;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.event-date strong {
+    display: block;
+    font-size: 24px;
+    margin-top: 4px;
+}
+
+.event-details h3 {
+    margin: 0 0 7px;
+    font-size: 15px;
+}
+
+.event-details p {
+    font-size: 13px;
+    color: #657187;
+    margin: 5px 0;
+}
+
+.event-details .places-left {
+    color: #24754b;
+    font-weight: bold;
+}
+
+.panel-link {
+    color: #214bc5;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 20px;
+}
+
+.panel-link:hover {
+    text-decoration: underline;
+}
+
+
+/* Suggested clubs */
+
+.suggestion {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 18px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.suggestion-image {
+    width: 55px;
+    height: 55px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.suggestion-details {
+    flex: 1;
+}
+
+.suggestion-details h3 {
+    font-size: 15px;
+    margin: 0 0 6px;
+}
+
+.suggestion-details p {
+    color: #657187;
+    font-size: 13px;
+    margin: 0;
+}
+
+.recommendation-note {
+    background-color: #f1f5ff;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 25px;
+}
+
+.recommendation-note h3 {
+    font-size: 15px;
+    color: #172f61;
+    margin: 0 0 9px;
+}
+
+.recommendation-note p {
+    color: #657187;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #657187;
+    font-size: 12px;
+    border-top: 1px solid #e0e5ed;
+    margin-top: 20px;
+}
+
+
+/* Layout for tablets and smaller laptops */
+
+@media screen and (max-width: 1000px) {
+
+    .club-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        gap: 20px;
+    }
+
+    .overview-card {
+        padding: 15px;
+    }
+
+    .bottom-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Layout for mobile phones */
+
+@media screen and (max-width: 650px) {
+
+    .navbar {
+        gap: 15px;
+    }
+
+    .nav-links {
+        width: 100%;
+        order: 3;
+        justify-content: space-between;
+    }
+
+    .profile-info {
+        display: none;
+    }
+
+    .container {
+        padding: 20px 4%;
+    }
+
+    .welcome-banner {
+        padding: 25px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 28px;
+    }
+
+    .welcome-actions {
+        flex-direction: column;
+    }
+
+    .overview {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .club-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .club-image {
+        height: 140px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+}
