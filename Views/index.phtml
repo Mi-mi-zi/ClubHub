@@ -1,0 +1,630 @@
+<?php
+
+// clubs based on wireframes - change once databse updated
+$clubs = [
+    [
+        'name' => 'Climbing Club',
+        'description' => 'Bouldering after work, all levels welcome. Shoes can be borrowed.',
+        'category' => 'Sport and fitness',
+        'members' => 24,
+        'departments' => 6,
+        'event' => 'Thu 3 Dec',
+        'image' => 'climbing',
+        'icon' => '🧗',
+        'tag' => 'Beginners welcome',
+        'joined' => false
+    ],
+    [
+        'name' => 'Board Game Lunches',
+        'description' => 'Quick games over lunch in the fourth-floor kitchen every Wednesday.',
+        'category' => 'Games',
+        'members' => 31,
+        'departments' => 8,
+        'event' => 'Wed 2 Dec',
+        'image' => 'games',
+        'icon' => '🎲',
+        'tag' => '',
+        'joined' => false
+    ],
+    [
+        'name' => 'Book Club',
+        'description' => 'One book a month with online discussions and a monthly meetup.',
+        'category' => 'Books',
+        'members' => 9,
+        'departments' => 3,
+        'event' => 'Fri 18 Dec',
+        'image' => 'books',
+        'icon' => '📚',
+        'tag' => 'New',
+        'joined' => false
+    ],
+    [
+        'name' => 'Run Club',
+        'description' => 'Enjoy 5k runs by the quays on Tuesday lunchtimes. Walkers are welcome too.',
+        'category' => 'Sport and fitness',
+        'members' => 40,
+        'departments' => 9,
+        'event' => 'Tue 8 Dec',
+        'image' => 'running',
+        'icon' => '🏃',
+        'tag' => '',
+        'joined' => false
+    ],
+    [
+        'name' => 'Coding Dojo',
+        'description' => 'Practise coding in pairs. Any language and skill level welcome.',
+        'category' => 'Tech',
+        'members' => 15,
+        'departments' => 4,
+        'event' => 'No events planned',
+        'image' => 'coding',
+        'icon' => '💻',
+        'tag' => '',
+        'joined' => false
+    ],
+    [
+        'name' => 'Choir',
+        'description' => 'Sing pop songs and classics together. No experience needed.',
+        'category' => 'Music',
+        'members' => 18,
+        'departments' => 7,
+        'event' => 'Mon 7 Dec',
+        'image' => 'music',
+        'icon' => '🎵',
+        'tag' => '',
+        'joined' => false
+    ]
+];
+
+// List of club categories
+$categories = [
+    'All clubs',
+    'Sport and fitness',
+    'Games',
+    'Books',
+    'Music',
+    'Food',
+    'Tech',
+    'Volunteering'
+];
+
+// events to display on the homepage
+$events = [
+    [
+        'day' => '2',
+        'month' => 'DEC',
+        'name' => 'Lunchtime games',
+        'club' => 'Board Game Lunches',
+        'time' => '12:30',
+        'location' => 'Kitchen, 4th floor',
+        'places' => ''
+    ],
+    [
+        'day' => '3',
+        'month' => 'DEC',
+        'name' => "Beginners' bouldering",
+        'club' => 'Climbing Club',
+        'time' => '18:00',
+        'location' => 'Climbing centre',
+        'places' => '6 of 12 places left'
+    ],
+    [
+        'day' => '7',
+        'month' => 'DEC',
+        'name' => 'Christmas songs rehearsal',
+        'club' => 'Choir',
+        'time' => '17:30',
+        'location' => 'Meeting room 2',
+        'places' => ''
+    ]
+];
+
+// Counts the number of clubs joined
+$joinedCount = 0;
+
+foreach ($clubs as $club) {
+    if ($club['joined']) {
+        $joinedCount++;
+    }
+}
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ClubHub | Discover Clubs</title>
+
+    <link rel="stylesheet" href="../css/my-style.css">
+
+</head>
+
+<body>
+
+<!-- Navigation bar -->
+<header class="navbar">
+
+    <a href="index.php" class="logo">
+        Club<span>Hub</span>
+    </a>
+
+    <nav class="nav-links">
+
+        <a href="index.php" class="active">Discover</a>
+        <a href="#">My clubs</a>
+        <a href="#">My events</a>
+
+    </nav>
+
+    <div class="nav-right">
+
+        <!-- Notifications will be added later -->
+        <button type="button"
+                class="notification"
+                aria-label="Notifications">
+
+            🔔
+
+        </button>
+
+        <!-- User details will be displayed after login -->
+        <div class="profile">
+
+            <div class="profile-circle"></div>
+
+            <div class="profile-info">
+
+                <strong></strong>
+                <small></small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <!-- Welcome section -->
+    <section class="welcome-banner">
+
+        <p class="welcome-label">
+            YOUR WORKPLACE COMMUNITY
+        </p>
+
+        <h1>Welcome to ClubHub</h1>
+
+        <p class="welcome-description">
+
+            Explore new interests, connect with colleagues
+            and discover something you enjoy at AJ Bell.
+
+        </p>
+
+        <!-- Search bar and create club button -->
+        <div class="welcome-actions">
+
+            <input type="search"
+                   name="search"
+                   aria-label="Search clubs"
+                   placeholder="Find a club, interest or event...">
+
+            <button type="button" class="primary-button">
+
+                + Start a club
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Overview of clubs and events -->
+    <section class="overview">
+
+        <div class="overview-card">
+
+            <div class="overview-icon">👥</div>
+
+            <div>
+
+                <h2><?php echo count($clubs); ?></h2>
+
+                <p>Clubs to explore</p>
+
+            </div>
+
+        </div>
+
+        <div class="overview-card">
+
+            <div class="overview-icon">♡</div>
+
+            <div>
+
+                <h2><?php echo $joinedCount; ?></h2>
+
+                <p>Your clubs</p>
+
+            </div>
+
+        </div>
+
+        <div class="overview-card">
+
+            <div class="overview-icon">📅</div>
+
+            <div>
+
+                <h2><?php echo count($events); ?></h2>
+
+                <p>Upcoming events</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Main section for discovering clubs -->
+    <section class="discover">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>Explore our clubs</h2>
+
+                <p>
+                    Find a community that matches your interests.
+                </p>
+
+            </div>
+
+            <!-- Sorting options -->
+            <div class="sort-section">
+
+                <label for="sort">Sort by:</label>
+
+                <select id="sort" name="sort">
+
+                    <option value="active">Most active</option>
+                    <option value="members">Most members</option>
+                    <option value="name">Name (A-Z)</option>
+                    <option value="newest">Newest</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <!-- Displays all club categories -->
+        <div class="categories">
+
+            <?php foreach ($categories as $category) { ?>
+
+                <button type="button"
+                        class="category-button <?php if ($category === 'All clubs') { echo 'active'; } ?>">
+
+                    <?php echo htmlspecialchars($category); ?>
+
+                </button>
+
+            <?php } ?>
+
+        </div>
+
+        <!-- Shows the total number of clubs -->
+        <p class="results-count">
+
+            Showing <?php echo count($clubs); ?> clubs
+
+        </p>
+
+        <!-- Displays each club in a card -->
+        <div class="club-grid">
+
+            <?php foreach ($clubs as $club) { ?>
+
+                <article class="club-card">
+
+                    <!-- Temporary club image -->
+                    <div class="club-image <?php echo htmlspecialchars($club['image']); ?>"
+                         aria-hidden="true">
+
+                        <?php echo htmlspecialchars($club['icon']); ?>
+
+                    </div>
+
+                    <div class="club-content">
+
+                        <!-- Club category and extra tags -->
+                        <div class="club-tags">
+
+                            <span class="category-tag">
+
+                                <?php echo htmlspecialchars($club['category']); ?>
+
+                            </span>
+
+                            <?php if ($club['tag'] !== '') { ?>
+
+                                <span class="extra-tag">
+
+                                    <?php echo htmlspecialchars($club['tag']); ?>
+
+                                </span>
+
+                            <?php } ?>
+
+                        </div>
+
+                        <!-- Club name and description -->
+                        <h3>
+
+                            <?php echo htmlspecialchars($club['name']); ?>
+
+                        </h3>
+
+                        <p class="club-description">
+
+                            <?php echo htmlspecialchars($club['description']); ?>
+
+                        </p>
+
+                        <!-- Club members and upcoming event -->
+                        <div class="club-details">
+
+                            <p>
+
+                                <?php echo $club['members']; ?> members
+
+                                &middot;
+
+                                <?php echo $club['departments']; ?> departments
+
+                            </p>
+
+                            <p>
+
+                                <?php if ($club['event'] === 'No events planned') { ?>
+
+                                    No events planned
+
+                                <?php } else { ?>
+
+                                    Next event:
+
+                                    <?php echo htmlspecialchars($club['event']); ?>
+
+                                <?php } ?>
+
+                            </p>
+
+                        </div>
+
+                        <!-- Buttons to view or join a club -->
+                        <div class="card-actions">
+
+                            <button type="button" class="view-button">
+
+                                View club &rarr;
+
+                            </button>
+
+                            <?php if ($club['joined']) { ?>
+
+                                <button type="button"
+                                        class="joined-button" disabled>
+
+                                    Joined ✓
+
+                                </button>
+
+                            <?php } else { ?>
+
+                                <button type="button"
+                                        class="primary-button">
+
+                                    + Join
+
+                                </button>
+
+                            <?php } ?>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            <?php } ?>
+
+        </div>
+
+    </section>
+
+    <!-- Events and recommended clubs -->
+    <div class="bottom-section">
+
+        <!-- Upcoming events section -->
+        <section class="panel">
+
+            <h2>Coming up next</h2>
+
+            <p class="panel-description">
+
+                Discover upcoming events across AJ Bell.
+
+            </p>
+
+            <!-- Loops through the upcoming events -->
+            <?php foreach ($events as $event) { ?>
+
+                <div class="event">
+
+                    <div class="event-date">
+
+                        <small>
+
+                            <?php echo htmlspecialchars($event['month']); ?>
+
+                        </small>
+
+                        <strong>
+
+                            <?php echo htmlspecialchars($event['day']); ?>
+
+                        </strong>
+
+                    </div>
+
+                    <div class="event-details">
+
+                        <h3>
+
+                            <?php echo htmlspecialchars($event['name']); ?>
+
+                        </h3>
+
+                        <p>
+
+                            <?php echo htmlspecialchars($event['club']); ?>
+
+                        </p>
+
+                        <p>
+
+                            <?php echo htmlspecialchars($event['time']); ?>
+
+                            &middot;
+
+                            <?php echo htmlspecialchars($event['location']); ?>
+
+                        </p>
+
+                        <!-- Shows available places if there is a limit -->
+                        <?php if ($event['places'] !== '') { ?>
+
+                            <p class="places-left">
+
+                                <?php echo htmlspecialchars($event['places']); ?>
+
+                            </p>
+
+                        <?php } ?>
+
+                    </div>
+
+                </div>
+
+            <?php } ?>
+
+            <a href="#" class="panel-link">
+
+                View all events &rarr;
+
+            </a>
+
+        </section>
+
+        <!-- Recommended clubs section -->
+        <section class="panel">
+
+            <h2>Recommended clubs</h2>
+
+            <p class="panel-description">
+
+                Explore more clubs and discover new interests.
+
+            </p>
+
+            <div class="suggestion">
+
+                <div class="suggestion-image books">
+
+                    📚
+
+                </div>
+
+                <div class="suggestion-details">
+
+                    <h3>Book Club</h3>
+
+                    <p>9 members</p>
+
+                </div>
+
+                <button type="button" class="secondary-button">
+
+                    + Join
+
+                </button>
+
+            </div>
+
+            <div class="suggestion">
+
+                <div class="suggestion-image running">
+
+                    🏃
+
+                </div>
+
+                <div class="suggestion-details">
+
+                    <h3>Run Club</h3>
+
+                    <p>40 members</p>
+
+                </div>
+
+                <button type="button" class="secondary-button">
+
+                    + Join
+
+                </button>
+
+            </div>
+
+            <div class="recommendation-note">
+
+                <h3>Something for everyone</h3>
+
+                <p>
+
+                    Discover a new hobby, meet people from
+                    different departments or start your own club.
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<!-- Footer -->
+<footer>
+
+    &copy; <?php echo date('Y'); ?> ClubHub
+
+    &middot; Bringing colleagues together
+
+</footer>
+
+</body>
+
+</html>
