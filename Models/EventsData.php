@@ -5,13 +5,13 @@ class EventsData {
 
     public function __construct($dbRow) {
         $this->_id = $dbRow['id'];
-        $this->_clubId = $dbRow['clubId'];
-        $this->_clubName = $dbRow['clubName'];
+        $this->_clubId = $dbRow['club_id'];
+        $this->_clubName = $dbRow['club_name'];
         $this->_title = $dbRow['title'];
-        $this->_startsAt = $dbRow['startsAt'];
+        $this->_startsAt = $dbRow['starts_at'];
         $this->_location = $dbRow['location'];
         $this->_capacity = $dbRow['capacity'];
-        $this->_createdBy = $dbRow['createdBy'];
+        $this->_createdBy = $dbRow['created_by'];
         $this->_going = $dbRow['going'];
     }
 

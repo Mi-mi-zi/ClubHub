@@ -37,6 +37,7 @@ class Database {
         try {
             $this->_dbHandle = new PDO("sqlite:" . __DIR__ . "/../clubhub.sqlite"); //DIR makes the path work wherever the project is unzipped
             $this->_dbHandle->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            $this->_dbHandle->exec('PRAGMA foreign_keys = ON');//makes sure sqlite doesnt ignore reference rules
         } // makes PDO throw an exception on an SQL error instead of failing silently
         catch (PDOException $e) { // catch any failure to connect to the database
             exit('Could not connect to the database.');
