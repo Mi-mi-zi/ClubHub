@@ -6,7 +6,7 @@ class EventsDataSet {
     protected $_dbHandle, $_dbInstance;
 
     // every event will have the same information
-    protected $_select = 'SELECT e.id, e.club_id, e.title, e.starts_at, e.locatoin, e.capacity, e.created_by, c.name AS club_name,
+    protected $_select = 'SELECT e.id, e.club_id, e.title, e.starts_at, e.location, e.capacity, e.created_by, c.name AS club_name,
     (SELECT COUNT(*) FROM attendance a WHERE a.event_id = e.id) AS going FROM events e JOIN clubs c ON c.id = e.club_id';
 
     public function __construct() {
@@ -19,7 +19,7 @@ class EventsDataSet {
      */
     public function fetchEventsThisWeek($limit = 3) {
         $statement = $this->_dbHandle->prepare(
-            $this->_select . "WHERE e.starts_at BETWEEN :now AND :weekAhead ORDER BY e.starts_at LIMIT :limit");
+            $this->_select . " WHERE e.starts_at BETWEEN :now AND :weekAhead ORDER BY e.starts_at LIMIT :limit");
         $statement->bindVAlue(':now', date('Y-m-d H:i:s'), PDO::PARAM_STR);
         $statement->bindValue(':weekAhead', date('Y-m-d H:i:s', strtotime('+7 days')), PDO::PARAM_STR);
         $statement->bindValue(':limit', $limit, PDO::PARAM_INT);
@@ -35,9 +35,10 @@ class EventsDataSet {
      */
     public function fetchClubEvents($clubId) {
         $statement = $this->_dbHandle->prepare(
-            $this->_select . "WHERE e.club_id = :clubId AND e.starts_at >= :now ORDER BY e.starts_at");
-        $statement->bindValue(':clubID', $clubId);
+            $this->_select . " WHERE e.club_id = :clubId AND e.starts_at >= :now ORDER BY e.starts_at");
+        $statement->bindValue(':clubId', $clubId, PDO::PARAM_INT);
         $statement->bindValue(':now', date('Y-m-d H:i:s'), PDO::PARAM_STR);
+        return $this->makeEvents($statement);
         $statement->execute();
     }
 

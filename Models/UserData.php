@@ -8,7 +8,7 @@ class UserData {
         $this->_name = $dbRow['name'];
         $this->_email = $dbRow['email'];
         $this->_department = $dbRow['department'];
-        $this->_createdAt = $dbRow['createdAt'];
+        $this->_createdAt = $dbRow['created_at'];
 
         // interests are stored as text
         $this->_interests = $dbRow['interests'] === '' ? [] : array_map('trim', explode(',', $dbRow['interests']));

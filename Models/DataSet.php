@@ -1,5 +1,7 @@
 <?php
 
+require_once('Models/Database.php');
+
 /*
  * Class DataSet (abstract parent class)
  *
