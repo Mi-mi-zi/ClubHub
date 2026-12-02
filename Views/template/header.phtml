@@ -7,51 +7,66 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <meta name="description" content="ClubHub - find and join clubs at work">
-    <meta name="author" content="Fatima Darvesh">
+    <meta charset="UTF-8">
 
-    <!-- Inter font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <link href="css/my-style.css" rel="stylesheet">
+    <title>ClubHub | Discover Clubs</title>
 
-    <title>ClubHub - <?php echo htmlspecialchars($view->pageTitle); ?></title>
+    <link rel="stylesheet" href="../css/my-style.css">
+
 </head>
 
 <body>
 
-<header class="site-header">
-    <a href="index.php" class="logo">ClubHub</a>
+<!-- Navigation bar -->
+<header class="navbar">
 
-    <nav class="main-nav" aria-label="Main">
-        <a href="index.php" class="<?php echo $view->activePage === 'discover' ? 'active' : ''; ?>">Discover</a>
-        <a href="clubs.php" class="<?php echo $view->activePage === 'myclubs' ? 'active' : ''; ?>">My clubs</a>
-        <a href="events.php" class="<?php echo $view->activePage === 'myevents' ? 'active' : ''; ?>">My events</a>
+    <a href="index.php" class="logo">
+        <img src="images/ajbell_clubhub_logo_stacked.png" alt="ClubHub">
+
+    </a>
+
+    <nav class="nav-links">
+
+        <a href="index.php" class="active">Discover</a>
+        <a href="#">My clubs</a>
+        <a href="#">My events</a>
+
     </nav>
 
-    <form class="search" action="index.php" method="get" role="search">
-        <label for="search" class="visually-hidden">Search</label>
-        <input type="search" id="search" name="search" placeholder="Search clubs, interests or events"
-               value="<?php echo htmlspecialchars($_GET['search'] ?? ''); ?>">
-    </form>
+    <div class="nav-right">
 
-    <div class="header-right">
-        <a href="create_club.php" class="btn btn--primary btn--header">+ Start a club</a>
+        <!-- Notifications will be added later -->
+        <button type="button"
+                class="notification"
+                aria-label="Notifications">
 
-        <a href="profile.php" class="user-chip <?php echo $view->activePage === 'profile' ? 'active' : ''; ?>">
-            <span class="avatar avatar--small"><?php echo htmlspecialchars($view->user['initials']); ?></span>
-            <span class="user-chip__text">
-                <strong><?php echo htmlspecialchars($view->user['name']); ?></strong>
-                <span><?php echo htmlspecialchars($view->user['department']); ?></span>
-            </span>
-        </a>
+            🔔
+
+        </button>
+
+        <!-- User details will be displayed after login -->
+        <div class="profile">
+
+            <div class="profile-circle"></div>
+
+            <div class="profile-info">
+
+                <strong></strong>
+                <small></small>
+
+            </div>
+
+        </div>
+
     </div>
+
 </header>
+
 
 <main class="page">

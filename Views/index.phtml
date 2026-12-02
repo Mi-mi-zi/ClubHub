@@ -1,5 +1,7 @@
 <?php
 
+require('template/header.phtml');
+
 // clubs based on wireframes - change once databse updated
 $clubs = [
     [
@@ -133,64 +135,7 @@ foreach ($clubs as $club) {
 <!DOCTYPE html>
 <html lang="en">
 
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>ClubHub | Discover Clubs</title>
-
-    <link rel="stylesheet" href="../css/my-style.css">
-
-</head>
-
 <body>
-
-<!-- Navigation bar -->
-<header class="navbar">
-
-    <a href="index.php" class="logo">
-        Club<span>Hub</span>
-    </a>
-
-    <nav class="nav-links">
-
-        <a href="index.php" class="active">Discover</a>
-        <a href="#">My clubs</a>
-        <a href="#">My events</a>
-
-    </nav>
-
-    <div class="nav-right">
-
-        <!-- Notifications will be added later -->
-        <button type="button"
-                class="notification"
-                aria-label="Notifications">
-
-            🔔
-
-        </button>
-
-        <!-- User details will be displayed after login -->
-        <div class="profile">
-
-            <div class="profile-circle"></div>
-
-            <div class="profile-info">
-
-                <strong></strong>
-                <small></small>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</header>
 
 <main class="container">
 
@@ -616,15 +561,10 @@ foreach ($clubs as $club) {
 
 </main>
 
-<!-- Footer -->
-<footer>
-
-    &copy; <?php echo date('Y'); ?> ClubHub
-
-    &middot; Bringing colleagues together
-
-</footer>
 
 </body>
 
 </html>
+
+<?php require('template/footer.phtml') ?>
+
