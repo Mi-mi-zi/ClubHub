@@ -1,7 +1,7 @@
 <?php
 
 class UserData {
-    protected $_id, $_name, $_email, $_department, $_interests, $_createdAt;
+    protected $_id, $_name, $_email, $_department, $_interests, $_createdAt, $_location, $_vibeTags, $profilePicture;
 
     public function __construct($dbRow){
         $this->_id = $dbRow['id'];
@@ -10,8 +10,18 @@ class UserData {
         $this->_department = $dbRow['department'];
         $this->_createdAt = $dbRow['created_at'];
 
-        // interests are stored as text
-        $this->_interests = $dbRow['interests'] === '' ? [] : array_map('trim', explode(',', $dbRow['interests']));
+        $this->_location = $dbRow['location'] ?? '';
+        $this->_profilePicture = $dbRow['profile_picture'] ?? null;
+
+        $this->_interests = $this->splitList($dbRow['interests']) ?? '';
+        $this->_vibeTags = $this->splitList($dbRow['vibeTags'] ?? '');
+    }
+
+    protected function splitList($text){
+        if ($text === null || trim($text) === '') {
+            return [];
+        }
+        return array_map('trim', explode(",", $text));
     }
 
     public function getId(){ return $this->_id; }
@@ -20,12 +30,17 @@ class UserData {
     public function getDepartment(){ return $this->_department; }
     public function getCreatedAt(){ return $this->_createdAt; }
     public function getInterests(){ return $this->_interests; }
+    public function getLocation(){ return $this->_location; }
+    public function getProfilePicture(){ return $this->_profilePicture; }
+    public function getVibeTags(){ return $this->_vibeTags; }
 
     // make initials from names
     public function getInitials() {
         $initials = '';
-        foreach(explode('',$this->_name) as $part){
-            $initials .= strtoupper(substr($part, 0, 1));
+        foreach(explode('',trim($this->_name)) as $part){
+            if ($part !== '') {
+                $initials .= strtoupper(substr($part, 0, 1));
+            }
         }
         return $initials;
     }

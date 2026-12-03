@@ -5,11 +5,11 @@ require("template/header.phtml");
 // User details will come from the controller
 if (!isset($user)) {
     $user = [
-        'name' => '',
-        'department' => '',
-        'location' => '',
-        'interests' => '',
-        'vibe_tags' => ''
+            'name' => '',
+            'department' => '',
+            'location' => '',
+            'interests' => '',
+            'vibe_tags' => ''
     ];
 }
 
@@ -24,32 +24,32 @@ if (!isset($user['vibe_tags'])) {
 
 // Available interests
 $availableInterests = [
-    'Sport and fitness',
-    'Games',
-    'Reading',
-    'Creative',
-    'Outdoors',
-    'Social'
+        'Sport and fitness',
+        'Games',
+        'Reading',
+        'Creative',
+        'Outdoors',
+        'Social'
 ];
 
 // Available personal tags
 $availableTags = [
-    'Easy-going',
-    'Creative',
-    'Competitive',
-    'Coffee lover',
-    'Adventurous',
-    'Introvert',
-    'Extrovert',
-    'Team player',
-    'Early bird',
-    'Night owl',
-    'Animal lover',
-    'Outdoorsy',
-    'Foodie',
-    'Always learning',
-    'Good listener',
-    'Happy to meet new people'
+        'Easy-going',
+        'Creative',
+        'Competitive',
+        'Coffee lover',
+        'Adventurous',
+        'Introvert',
+        'Extrovert',
+        'Team player',
+        'Early bird',
+        'Night owl',
+        'Animal lover',
+        'Outdoorsy',
+        'Foodie',
+        'Always learning',
+        'Good listener',
+        'Happy to meet new people'
 ];
 
 // Separates the user's previously selected interests
@@ -72,260 +72,260 @@ foreach ($selectedTags as $index => $tag) {
 
 
 
-<main class="container">
+    <main class="container">
 
-    <!-- Returns to the profile page -->
-    <a href="profile.phtml" class="back-link">
+        <!-- Returns to the profile page -->
+        <a href="profile.phtml" class="back-link">
 
-        &larr; Back to my profile
+            &larr; Back to my profile
 
-    </a>
+        </a>
 
-    <!-- Page heading -->
-    <div class="edit-profile-title">
+        <!-- Page heading -->
+        <div class="edit-profile-title">
 
-        <h1>Edit profile</h1>
+            <h1>Edit profile</h1>
 
-        <p>
+            <p>
 
-            Personalise your profile and help colleagues get to know you.
-
-        </p>
-
-    </div>
-
-    <!-- Form will be connected to the controller -->
-    <form method="post"
-          enctype="multipart/form-data"
-          class="edit-profile-form">
-
-        <!-- Personal information section -->
-        <section class="panel edit-profile-panel">
-
-            <div class="edit-section-heading">
-
-                <h2>Personal information</h2>
-
-                <p>Manage your profile details.</p>
-
-            </div>
-
-            <!-- Profile picture -->
-            <div class="edit-picture-section">
-
-                <div class="user-profile-picture">
-
-                    👤
-
-                </div>
-
-                <div class="edit-picture-details">
-
-                    <h3>Profile picture</h3>
-
-                    <label for="profile-picture"
-                           class="secondary-button upload-picture-button">
-
-                        Upload picture
-
-                    </label>
-
-                    <input type="file"
-                           id="profile-picture"
-                           name="profile_picture"
-                           accept="image/jpeg,image/png"
-                           class="profile-picture-input">
-
-                    <p>JPG or PNG</p>
-
-                </div>
-
-            </div>
-
-            <!-- Personal information fields -->
-            <div class="edit-details-grid">
-
-                <div class="edit-form-group">
-
-                    <label for="name">Full name</label>
-
-                    <input type="text"
-                           id="name"
-                           name="name"
-                           placeholder="Enter your name"
-                           value="<?php echo htmlspecialchars($user['name']); ?>"
-                           maxlength="100"
-                           required>
-
-                </div>
-
-                <div class="edit-form-group">
-
-                    <label for="department">Department</label>
-
-                    <input type="text"
-                           id="department"
-                           name="department"
-                           placeholder="Your department"
-                           value="<?php echo htmlspecialchars($user['department']); ?>"
-                           maxlength="100"
-                           readonly>
-
-                </div>
-
-                <div class="edit-form-group edit-location-field">
-
-                    <label for="location">Location</label>
-
-                    <input type="text"
-                           id="location"
-                           name="location"
-                           placeholder="e.g. Manchester"
-                           value="<?php echo htmlspecialchars($user['location']); ?>"
-                           maxlength="100">
-
-                    <small>
-
-                        Enter your city or office location, not your home address.
-
-                    </small>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- Interests section -->
-        <section class="panel edit-profile-panel">
-
-            <div class="edit-section-heading">
-
-                <h2>Interests</h2>
-
-                <p>Find clubs that match what you enjoy.</p>
-
-            </div>
-
-            <p class="edit-section-description">
-
-                Select the interests that appeal to you.
+                Personalise your profile and help colleagues get to know you.
 
             </p>
 
-            <div class="edit-interest-options">
+        </div>
 
-                <!-- Displays all available interests -->
-                <?php foreach ($availableInterests as $interest) { ?>
+        <!-- Form will be connected to the controller -->
+        <form method="post"
+              enctype="multipart/form-data"
+              class="edit-profile-form">
 
-                    <label class="selectable-interest">
+            <!-- Personal information section -->
+            <section class="panel edit-profile-panel">
 
-                        <input type="checkbox"
-                               name="interests[]"
-                               value="<?php echo htmlspecialchars($interest); ?>"
+                <div class="edit-section-heading">
 
-                            <?php if (in_array($interest, $selectedInterests)) { ?>
+                    <h2>Personal information</h2>
 
-                                checked
+                    <p>Manage your profile details.</p>
 
-                            <?php } ?>>
+                </div>
 
-                        <span>
+                <!-- Profile picture -->
+                <div class="edit-picture-section">
+
+                    <div class="user-profile-picture">
+
+                        👤
+
+                    </div>
+
+                    <div class="edit-picture-details">
+
+                        <h3>Profile picture</h3>
+
+                        <label for="profile-picture"
+                               class="secondary-button upload-picture-button">
+
+                            Upload picture
+
+                        </label>
+
+                        <input type="file"
+                               id="profile-picture"
+                               name="profile_picture"
+                               accept="image/jpeg,image/png"
+                               class="profile-picture-input">
+
+                        <p>JPG or PNG</p>
+
+                    </div>
+
+                </div>
+
+                <!-- Personal information fields -->
+                <div class="edit-details-grid">
+
+                    <div class="edit-form-group">
+
+                        <label for="name">Full name</label>
+
+                        <input type="text"
+                               id="name"
+                               name="name"
+                               placeholder="Enter your name"
+                               value="<?php echo htmlspecialchars($user['name']); ?>"
+                               maxlength="100"
+                               required>
+
+                    </div>
+
+                    <div class="edit-form-group">
+
+                        <label for="department">Department</label>
+
+                        <input type="text"
+                               id="department"
+                               name="department"
+                               placeholder="Your department"
+                               value="<?php echo htmlspecialchars($user['department']); ?>"
+                               maxlength="100"
+                               readonly>
+
+                    </div>
+
+                    <div class="edit-form-group edit-location-field">
+
+                        <label for="location">Location</label>
+
+                        <input type="text"
+                               id="location"
+                               name="location"
+                               placeholder="e.g. Manchester"
+                               value="<?php echo htmlspecialchars($user['location']); ?>"
+                               maxlength="100">
+
+                        <small>
+
+                            Enter your city or office location, not your home address.
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Interests section -->
+            <section class="panel edit-profile-panel">
+
+                <div class="edit-section-heading">
+
+                    <h2>Interests</h2>
+
+                    <p>Find clubs that match what you enjoy.</p>
+
+                </div>
+
+                <p class="edit-section-description">
+
+                    Select the interests that appeal to you.
+
+                </p>
+
+                <div class="edit-interest-options">
+
+                    <!-- Displays all available interests -->
+                    <?php foreach ($availableInterests as $interest) { ?>
+
+                        <label class="selectable-interest">
+
+                            <input type="checkbox"
+                                   name="interests[]"
+                                   value="<?php echo htmlspecialchars($interest); ?>"
+
+                                    <?php if (in_array($interest, $selectedInterests)) { ?>
+
+                                        checked
+
+                                    <?php } ?>>
+
+                            <span>
 
                             <?php echo htmlspecialchars($interest); ?>
 
                         </span>
 
-                    </label>
+                        </label>
 
-                <?php } ?>
+                    <?php } ?>
 
-            </div>
+                </div>
 
-        </section>
+            </section>
 
-        <!-- Personal tags section -->
-        <section class="panel edit-profile-panel">
+            <!-- Personal tags section -->
+            <section class="panel edit-profile-panel">
 
-            <div class="edit-section-heading">
+                <div class="edit-section-heading">
 
-                <h2>About me</h2>
+                    <h2>About me</h2>
 
-                <p>Choose personal tags that describe you.</p>
+                    <p>Choose personal tags that describe you.</p>
 
-            </div>
+                </div>
 
-            <p class="edit-section-description">
+                <p class="edit-section-description">
 
-                Select up to five personal tags to help others get to know you.
+                    Select up to five personal tags to help others get to know you.
 
-            </p>
+                </p>
 
-            <div class="edit-personal-options">
+                <div class="edit-personal-options">
 
-                <!-- Displays all available personal tags -->
-                <?php foreach ($availableTags as $tag) { ?>
+                    <!-- Displays all available personal tags -->
+                    <?php foreach ($availableTags as $tag) { ?>
 
-                    <label class="selectable-personal-tag">
+                        <label class="selectable-personal-tag">
 
-                        <input type="checkbox"
-                               name="personal_tags[]"
-                               value="<?php echo htmlspecialchars($tag); ?>"
+                            <input type="checkbox"
+                                   name="personal_tags[]"
+                                   value="<?php echo htmlspecialchars($tag); ?>"
 
-                            <?php if (in_array($tag, $selectedTags)) { ?>
+                                    <?php if (in_array($tag, $selectedTags)) { ?>
 
-                                checked
+                                        checked
 
-                            <?php } ?>>
+                                    <?php } ?>>
 
-                        <span>
+                            <span>
 
                             <?php echo htmlspecialchars($tag); ?>
 
                         </span>
 
-                    </label>
+                        </label>
 
-                <?php } ?>
+                    <?php } ?>
 
-            </div>
+                </div>
 
-        </section>
+            </section>
 
-        <!-- Save and cancel buttons -->
-        <section class="panel edit-profile-actions">
+            <!-- Save and cancel buttons -->
+            <section class="panel edit-profile-actions">
 
-            <p>
+                <p>
 
-                Make your profile your own.
+                    Make your profile your own.
 
-            </p>
+                </p>
 
-            <div class="edit-action-buttons">
+                <div class="edit-action-buttons">
 
-                <a href="profile.phtml"
-                   class="secondary-button">
+                    <a href="profile.phtml"
+                       class="secondary-button">
 
-                    Cancel
+                        Cancel
 
-                </a>
+                    </a>
 
-                <!-- Saving will be handled by the controller -->
-                <button type="submit"
-                        class="primary-button"
-                        disabled>
+                    <!-- Saving will be handled by the controller -->
+                    <button type="submit"
+                            class="primary-button"
+                            disabled>
 
-                    Save changes
+                        Save changes
 
-                </button>
+                    </button>
 
-            </div>
+                </div>
 
-        </section>
+            </section>
 
-    </form>
+        </form>
 
-</main>
+    </main>
 
 
 <?php require("template/footer.phtml"); ?>

@@ -2225,3 +2225,188 @@ footer {
     text-align: center;
     text-decoration: none;
 }
+
+/* ===================================
+   Member page (member.phtml)
+   =================================== */
+
+
+/* Page heading */
+
+.member-page-heading {
+    margin-bottom: 22px;
+}
+
+.member-page-heading h1 {
+    color: #292929;
+    font-size: 28px;
+    margin: 0 0 8px;
+}
+
+.member-page-heading p {
+    color: #666666;
+    margin: 0;
+}
+
+
+/* One card per club */
+
+.member-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 13px;
+    padding: 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.03);
+}
+
+
+/* Club image placeholder */
+
+.member-club-image {
+    width: 230px;
+    height: 170px;
+    flex-shrink: 0;
+    background-color: #fae9ec;
+    color: #991b30;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+
+/* Club name, description and stats */
+
+.member-club-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.member-club-info h2 {
+    display: inline-block;
+    color: #292929;
+    font-size: 30px;
+    margin: 0;
+    vertical-align: middle;
+}
+
+.member-badge {
+    display: inline-block;
+    background-color: #e9f5ec;
+    color: #24754b;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 5px 13px;
+    border-radius: 20px;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+.member-description {
+    color: #666666;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 14px 0;
+}
+
+.member-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    color: #666666;
+}
+
+.member-stats strong {
+    color: #991b30;
+}
+
+
+/* See upcoming events and Leave club buttons */
+
+.member-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.member-buttons form {
+    margin: 0;
+}
+
+.member-buttons .primary-button,
+.member-buttons .secondary-button {
+    display: inline-block;
+    padding: 11px 20px;
+}
+
+
+/* Message when the user isn't a member of any clubs */
+
+.member-empty {
+    color: #666666;
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 13px;
+    padding: 25px;
+}
+
+.member-empty a {
+    color: #b51e36;
+    font-weight: bold;
+}
+
+.member-empty a:hover {
+    text-decoration: underline;
+}
+
+/* My clubs dropdown in the navigation bar */
+
+.nav-dropdown {
+    position: relative;
+}
+
+.dropdown-arrow {
+    font-size: 11px;
+    margin-left: 3px;
+}
+
+/* Hidden until you hover over or tab to "My clubs" */
+.nav-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 160px;
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+    padding: 6px 0;
+    z-index: 100;
+}
+
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
+    display: block;
+}
+
+/* Links inside the dropdown */
+.nav-links .nav-dropdown-menu a {
+    display: block;
+    padding: 10px 18px;
+    color: #292929;
+    white-space: nowrap;
+}
+
+.nav-links .nav-dropdown-menu a:hover {
+    background-color: #fff1f3;
+    color: #b51e36;
+}

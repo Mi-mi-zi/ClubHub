@@ -1,5 +1,8 @@
 <?php
-// Shared header used across all ClubHub pages
+/**
+ * shared header between all pages
+ * <main> is closed in footer.phtml
+ */
 ?>
 
 <!DOCTYPE html>
@@ -12,7 +15,7 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>ClubHub</title>
+    <title>ClubHub | Discover Clubs</title>
 
     <link rel="stylesheet" href="css/my-style.css">
 
@@ -23,20 +26,35 @@
 <!-- Navigation bar -->
 <header class="navbar">
 
-    <a href="/index.php" class="logo">
-
-        <img src="/images/ajbell_clubhub_logo_stacked.png"
-             alt="ClubHub">
+    <a href="index.php" class="logo">
+        <img src="images/ajbell_clubhub_logo_stacked.png" alt="ClubHub">
 
     </a>
 
     <nav class="nav-links">
 
-        <a href="/index.php" class="active">Discover</a>
-        <a href="#">My clubs</a>
+        <a href="index.php" class="active">Discover</a>
+<!--        <a href="#">My clubs</a>-->
+        <div class="nav-dropdown">
+            <a href="member.php" class="nav-dropdown-toggle">
+
+<!--                    class="nav-dropdown-toggle"-->
+<!--                    aria-expanded="false"-->
+<!--                    aria-controls="my-clubs-menu">-->
+                My clubs <span class="dropdown-arrow" aria-hidden="true">▾</span>
+            </a>
+
+            <div class="nav-dropdown-menu" id="my-clubs-menu" hidden>
+                <a href="member.php">Member</a>
+                <a href="leader.php">Leader</a>
+            </div>
+        </div>
+
         <a href="#">My events</a>
 
     </nav>
+
+
 
     <div class="nav-right">
 
@@ -49,10 +67,8 @@
 
         </button>
 
-        <!-- Opens the user's profile -->
-        <a href="/Views/profile.phtml"
-           class="profile"
-           aria-label="My profile">
+        <!-- User details will be displayed after login -->
+        <div class="profile">
 
             <div class="profile-circle"></div>
 
@@ -63,8 +79,11 @@
 
             </div>
 
-        </a>
+        </div>
 
     </div>
 
 </header>
+
+
+<main class="page">

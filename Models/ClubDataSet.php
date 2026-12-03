@@ -98,6 +98,29 @@ class ClubDataSet extends DataSet
         return new ClubData($row);
     }
 
+
+    /**
+     * for the member page
+     * teh clubs the user has joined but does not lead
+     * @param $userId
+     * @return ClubData[]
+     */
+    public function fetchMemberClubs($userId) {
+        $sql = $this->clubSelect() . " WHERE c.id IN (SELECT club_Id FROM memberships WHERE user_id = :userId)
+        AND c.leader_id != :userId GROUP BY c.id ORDER BY c.name";
+
+        $statement = $this->_dbHandle->prepare($sql);
+        $statement->bindValue(':now', gmdate('Y-m-d H:i:s'));
+        $statement->bindValue(':userId', $userId, PDO::PARAM_INT);
+        $statement->execute();
+
+        $dataSet = [];
+        while ($row = $statement->fetch(PDO::FETCH_ASSOC)) {
+            $dataSet[] = new ClubData($row);
+        }
+        return $dataSet;
+    }
+
     /*
      * Every tag used by any club, for the filter buttons
      * e.g. ['Beginners welcome', 'Games' ...]
