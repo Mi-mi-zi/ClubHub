@@ -7,7 +7,7 @@ $view = new stdClass();
 $view->pageTitle = 'Edit Profile';
 $view->activePage = 'profile';
 
-$currentUserId = 1;
+$currentUserId = 3;
 
 $userDataSet = new UserDataSet();
 
@@ -16,6 +16,8 @@ if ($user === null) {
     header('Location: index.php');
     exit;
 }
+
+
 
 //options shown as checkboxes
 $view->availableInterests = [ 'Sport and fitness', 'Games', 'Reading', 'Creative', 'Outdoors', 'Socials'];

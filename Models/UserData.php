@@ -37,7 +37,7 @@ class UserData {
     // make initials from names
     public function getInitials() {
         $initials = '';
-        foreach(explode('',trim($this->_name)) as $part){
+        foreach(explode(' ',trim($this->_name)) as $part){
             if ($part !== '') {
                 $initials .= strtoupper(substr($part, 0, 1));
             }
