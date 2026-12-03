@@ -1,0 +1,485 @@
+<?php
+
+require("template/header.phtml");
+
+// Club information taken from the database
+$club = [
+    'id' => 1,
+    'name' => 'Climbing Club',
+    'description' => 'Weekly bouldering and the odd outdoor trip. All levels welcome.',
+    'tags' => 'Sport and fitness, Beginners welcome',
+    'leader_id' => 2,
+    'leader' => 'Tom R',
+    'department' => 'IT',
+    'members' => 6,
+    'departments' => 5,
+    'created_at' => '2026-12-01 15:56:13',
+    'image' => 'climbing',
+    'icon' => '🧗'
+];
+
+// Upcoming events taken from the database
+$events = [
+    [
+        'id' => 1,
+        'club_id' => 1,
+        'title' => "Beginners' bouldering night",
+        'starts_at' => '2026-12-06 18:30:00',
+        'location' => 'Manchester Climbing Centre',
+        'capacity' => 10,
+        'going' => 5
+    ]
+];
+
+// Messages from the Climbing Club in the database
+$messages = [
+    [
+        'id' => 2,
+        'club_id' => 1,
+        'user_id' => 4,
+        'initials' => 'JM',
+        'name' => 'James M',
+        'department' => 'Customer Services',
+        'created_at' => '2026-11-30 09:56:13',
+        'body' => 'First time at the wall last Thursday and I am hooked!'
+    ],
+    [
+        'id' => 4,
+        'club_id' => 1,
+        'user_id' => 2,
+        'initials' => 'TR',
+        'name' => 'Tom R',
+        'department' => 'IT',
+        'created_at' => '2026-11-30 00:56:13',
+        'body' => 'Great session today, thanks everyone.'
+    ],
+    [
+        'id' => 1,
+        'club_id' => 1,
+        'user_id' => 4,
+        'initials' => 'JM',
+        'name' => 'James M',
+        'department' => 'Customer Services',
+        'created_at' => '2026-11-29 11:56:13',
+        'body' => 'Anyone up for bouldering this week?'
+    ],
+    [
+        'id' => 3,
+        'club_id' => 1,
+        'user_id' => 2,
+        'initials' => 'TR',
+        'name' => 'Tom R',
+        'department' => 'IT',
+        'created_at' => '2026-11-29 07:56:13',
+        'body' => 'Can someone lend me shoes in a size 8?'
+    ]
+];
+
+?>
+
+<main class="container">
+
+    <!-- Takes the user back to the homepage -->
+    <a href="index.php" class="back-link">
+
+        ← Back to all clubs
+
+    </a>
+
+    <!-- Club information and join section -->
+    <div class="club-top-section">
+
+        <!-- Main information about the club -->
+        <section class="club-information">
+
+            <div class="club-introduction">
+
+                <!-- Temporary club image -->
+                <div class="club-profile-image <?php echo htmlspecialchars($club['image']); ?>"
+                     aria-hidden="true">
+
+                    <?php echo htmlspecialchars($club['icon']); ?>
+
+                </div>
+
+                <div class="club-introduction-details">
+
+                    <h1>
+
+                        <?php echo htmlspecialchars($club['name']); ?>
+
+                    </h1>
+
+                    <p class="club-profile-description">
+
+                        <?php echo htmlspecialchars($club['description']); ?>
+
+                    </p>
+
+                    <!-- Slits tags using commas -->
+                    <div class="club-tags">
+
+                        <?php
+                        $tags = explode(',', $club['tags']);
+                        ?>
+                        <!-- Loops through each club tag -->
+                        <?php foreach ($tags as $tag) { ?>
+
+                            <?php if (trim($tag) === 'Beginners welcome') { ?>
+
+                                <span class="extra-tag">
+
+                                    <?php echo htmlspecialchars(trim($tag)); ?>
+
+                                </span>
+
+                            <?php } else { ?>
+
+                                <span class="category-tag">
+
+                                    <?php echo htmlspecialchars(trim($tag)); ?>
+
+                                </span>
+
+                            <?php } ?>
+
+                        <?php } ?>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Displays membership information -->
+            <div class="club-statistics">
+
+                <div class="club-statistic">
+
+                    <strong>
+
+                        <?php echo $club['members']; ?>
+
+                    </strong>
+
+                    <p>Members</p>
+
+                </div>
+
+                <div class="club-statistic">
+
+                    <strong>
+
+                        <?php echo $club['departments']; ?>
+
+                    </strong>
+
+                    <p>Departments</p>
+
+                </div>
+
+                <div class="club-statistic">
+
+                    <strong>
+                        <!-- Displays the month and year the club was created-->
+                        <?php echo date('F Y', strtotime($club['created_at'])); ?>
+
+                    </strong>
+
+                    <p>Established</p>
+
+                </div>
+
+            </div>
+
+            <!-- Displays the club leader -->
+            <p class="club-leader">
+
+                Club leader:
+
+                <strong>
+
+                    <?php echo htmlspecialchars($club['leader']); ?>
+
+                </strong>
+
+                (<?php echo htmlspecialchars($club['department']); ?>)
+
+            </p>
+
+        </section>
+
+        <!-- Separate card for joining the club -->
+        <section class="join-club-panel">
+
+            <div class="join-club-icon" aria-hidden="true">
+
+                👥
+
+            </div>
+
+            <h2>Join this club</h2>
+
+            <p>
+
+                Meet new colleagues, attend events and
+                take part in the conversation.
+
+            </p>
+
+            <button type="button" class="primary-button">
+
+                + Join club
+
+            </button>
+
+            <small>All employees welcome</small>
+
+        </section>
+
+    </div>
+
+    <!-- Message shown to visitors -->
+    <div class="visitor-message">
+
+        <p>
+
+            You're viewing this club as a visitor.
+            Explore the chat and events before deciding to join.
+
+        </p>
+
+    </div>
+
+    <!-- Chat on the left and upcoming events on the right -->
+    <div class="club-bottom-section">
+
+        <!-- Club chat section -->
+        <section class="panel club-chat-panel">
+
+            <div class="chat-heading">
+
+                <h2>Club chat</h2>
+
+                <span aria-hidden="true">💬</span>
+
+            </div>
+
+            <!-- Displays messages from the club -->
+            <div class="chat-messages">
+
+                <?php if (count($messages) === 0) { ?>
+
+                    <p>No messages have been posted yet.</p>
+
+                <?php } else { ?>
+
+                    <?php foreach ($messages as $message) { ?>
+
+                        <div class="chat-message">
+
+                            <div class="chat-avatar">
+
+                                <?php echo htmlspecialchars($message['initials']); ?>
+
+                            </div>
+
+                            <div class="chat-message-content">
+
+                                <!-- Message author and time -->
+                                <div class="chat-message-header">
+
+                                    <strong>
+
+                                        <?php echo htmlspecialchars($message['name']); ?>
+
+                                    </strong>
+
+                                    <span>
+
+                                        <!-- Checks if the author is the club leader -->
+                                        <?php if ($message['user_id'] === $club['leader_id']) { ?>
+
+                                            Leader
+
+                                        <?php } else { ?>
+
+                                            <?php echo htmlspecialchars($message['department']); ?>
+
+                                        <?php } ?>
+
+                                        ·
+
+                                        <?php echo date('d M, H:i', strtotime($message['created_at'])); ?>
+
+                                    </span>
+
+                                </div>
+
+                                <!-- Displays the message safely -->
+                                <p>
+
+                                    <?php echo htmlspecialchars($message['body']); ?>
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    <?php } ?>
+
+                <?php } ?>
+
+            </div>
+
+            <!-- Visitors must join before posting -->
+            <div class="chat-join-box">
+
+                <p>Join the club to post messages</p>
+
+                <button type="button" class="secondary-button">
+
+                    Join club
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Upcoming events on the right -->
+        <section class="panel club-events-panel">
+
+            <h2>Upcoming events</h2>
+
+            <p class="panel-description">
+
+                See what's happening in this club.
+
+            </p>
+
+            <!-- Checks if the club has any upcoming events -->
+            <?php if (count($events) === 0) { ?>
+
+                <p>No upcoming events planned.</p>
+
+            <?php } else { ?>
+
+                <?php foreach ($events as $event) { ?>
+
+                    <article class="club-event-card">
+
+                        <div class="club-event-information">
+
+                            <!-- Displays the event date -->
+                            <div class="event-date">
+
+                                <small>
+                                    <!-- Displays the event day in capital letters-->
+                                    <?php echo strtoupper(date('D', strtotime($event['starts_at']))); ?>
+
+                                </small>
+
+                                <strong>
+
+                                    <?php echo date('j', strtotime($event['starts_at'])); ?>
+
+                                </strong>
+
+                                <small>
+
+                                    <?php echo strtoupper(date('M', strtotime($event['starts_at']))); ?>
+
+                                </small>
+
+                            </div>
+
+                            <!-- Event details -->
+                            <div class="event-details">
+
+                                <h3>
+
+                                    <?php echo htmlspecialchars($event['title']); ?>
+
+                                </h3>
+
+                                <p>
+
+                                    <?php echo date('H:i', strtotime($event['starts_at'])); ?>
+
+                                </p>
+
+                                <p>
+
+                                    <?php echo htmlspecialchars($event['location']); ?>
+
+                                </p>
+
+                                <p>
+
+                                    <?php echo $event['going']; ?> going
+
+                                </p>
+
+                                <!-- Checks the available event places -->
+                                <?php if ($event['capacity'] === null) { ?>
+
+                                    <p class="places-left">
+
+                                        No limit
+
+                                    </p>
+
+                                <?php } else { ?>
+
+                                    <?php
+                                    $placesLeft = $event['capacity'] - $event['going'];
+                                    ?>
+
+                                    <?php if ($placesLeft <= 0) { ?>
+
+                                        <p>Fully booked</p>
+
+                                    <?php } else { ?>
+
+                                        <p class="places-left">
+
+                                            <?php echo $placesLeft; ?> of
+
+                                            <?php echo $event['capacity']; ?> places left
+
+                                        </p>
+
+                                    <?php } ?>
+
+                                <?php } ?>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Only members can attend -->
+                        <button type="button"
+                                class="rsvp-button" disabled>
+
+                            Join the club to attend
+
+                        </button>
+
+                    </article>
+
+                <?php } ?>
+
+            <?php } ?>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+
+
+<?php require("template/footer.phtml"); ?>
