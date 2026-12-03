@@ -15,7 +15,7 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>ClubHub | Discover Clubs</title>
+    <title><?php echo htmlspecialchars($view->pageTitle ?? 'ClubHub'); ?></title>
 
     <link rel="stylesheet" href="css/my-style.css">
 
@@ -33,14 +33,10 @@
 
     <nav class="nav-links">
 
-        <a href="index.php" class="active">Discover</a>
-<!--        <a href="#">My clubs</a>-->
-        <div class="nav-dropdown">
-            <a href="member.php" class="nav-dropdown-toggle">
+        <a href="index.php" class="<?php if (($view->activePage ?? '') === 'discover') { echo 'active'; } ?>">Discover</a>
 
-<!--                    class="nav-dropdown-toggle"-->
-<!--                    aria-expanded="false"-->
-<!--                    aria-controls="my-clubs-menu">-->
+        <div class="nav-dropdown">
+            <a href="member.php" class="nav-dropdown-toggle <?php if (in_array($view->activePage ?? '', ['member', 'leader'])) { echo 'active'; } ?>">
                 My clubs <span class="dropdown-arrow" aria-hidden="true">▾</span>
             </a>
 
@@ -68,18 +64,22 @@
         </button>
 
         <!-- User details will be displayed after login -->
-        <div class="profile">
+        <a href="profile.php" class="profile">
 
-            <div class="profile-circle"></div>
+
+
+            <div class="profile-circle">
+                <?php if (isset($view->user)) { echo htmlspecialchars($view->user->getInitials()); } ?>
+            </div>
 
             <div class="profile-info">
 
-                <strong></strong>
-                <small></small>
+                <strong><?php if (isset($view->user)) { echo htmlspecialchars($view->user->getName()); } ?> </strong>
+                <small><?php if (isset($view->user)) { echo htmlspecialchars($view->user->getDepartment()); } ?></small>
 
             </div>
 
-        </div>
+        </a>
 
     </div>
 

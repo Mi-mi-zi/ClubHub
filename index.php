@@ -13,7 +13,7 @@ $view->pageTitle = 'ClubHub';
 $view->activePage = 'discover';
 
 // fixed user
-$currentUserId = 1;
+$currentUserId = 3;
 
 $userDataSet = new UserDataSet();
 $clubDataSet = new ClubDataSet();

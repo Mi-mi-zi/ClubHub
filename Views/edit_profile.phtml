@@ -1,81 +1,12 @@
 <?php
 
 require("template/header.phtml");
-
-// User details will come from the controller
-if (!isset($user)) {
-    $user = [
-            'name' => '',
-            'department' => '',
-            'location' => '',
-            'interests' => '',
-            'vibe_tags' => ''
-    ];
-}
-
-// Checks if the location and personal tags exist
-if (!isset($user['location'])) {
-    $user['location'] = '';
-}
-
-if (!isset($user['vibe_tags'])) {
-    $user['vibe_tags'] = '';
-}
-
-// Available interests
-$availableInterests = [
-        'Sport and fitness',
-        'Games',
-        'Reading',
-        'Creative',
-        'Outdoors',
-        'Social'
-];
-
-// Available personal tags
-$availableTags = [
-        'Easy-going',
-        'Creative',
-        'Competitive',
-        'Coffee lover',
-        'Adventurous',
-        'Introvert',
-        'Extrovert',
-        'Team player',
-        'Early bird',
-        'Night owl',
-        'Animal lover',
-        'Outdoorsy',
-        'Foodie',
-        'Always learning',
-        'Good listener',
-        'Happy to meet new people'
-];
-
-// Separates the user's previously selected interests
-$selectedInterests = explode(',', $user['interests']);
-
-// Separates the user's previously selected personal tags
-$selectedTags = explode(',', $user['vibe_tags']);
-
-// Removes extra spaces from the interests
-foreach ($selectedInterests as $index => $interest) {
-    $selectedInterests[$index] = trim($interest);
-}
-
-// Removes extra spaces from the personal tags
-foreach ($selectedTags as $index => $tag) {
-    $selectedTags[$index] = trim($tag);
-}
-
 ?>
-
-
 
     <main class="container">
 
         <!-- Returns to the profile page -->
-        <a href="profile.phtml" class="back-link">
+        <a href="profile.php" class="back-link">
 
             &larr; Back to my profile
 
@@ -94,8 +25,25 @@ foreach ($selectedTags as $index => $tag) {
 
         </div>
 
+        <!-- Saved message -->
+        <?php if ($view->saved) { ?>
+            <p class="form-success" role="status">Profile saved.</p>
+        <?php } ?>
+
+        <!-- Validatation errors from the controller -->
+        <?php if (!empty($view->errors)) { ?>
+            <div class="form-errors" role="alert">
+                <ul>
+                    <?php foreach ($view->errors as $error) { ?>
+                        <li><?php echo htmlspecialchars($error); ?></li>
+                        <?php } ?>
+                </ul>
+            </div>
+        <?php } ?>
+
         <!-- Form will be connected to the controller -->
         <form method="post"
+              action="edit_profile.php"
               enctype="multipart/form-data"
               class="edit-profile-form">
 
@@ -115,7 +63,13 @@ foreach ($selectedTags as $index => $tag) {
 
                     <div class="user-profile-picture">
 
-                        👤
+                        <?php if ($view->picture) { ?>
+                            <img src="<?php echo htmlspecialchars($view->picture); ?>?v=<?php echo (int) @filemtime($view->picture); ?>"
+                            alt="Your profile picture"
+                            style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                        <?php } else { ?>
+                            👤
+                        <?php } ?>
 
                     </div>
 
@@ -136,7 +90,7 @@ foreach ($selectedTags as $index => $tag) {
                                accept="image/jpeg,image/png"
                                class="profile-picture-input">
 
-                        <p>JPG or PNG</p>
+                        <p>JPG or PNG, up to 2MB</p>
 
                     </div>
 
@@ -153,7 +107,7 @@ foreach ($selectedTags as $index => $tag) {
                                id="name"
                                name="name"
                                placeholder="Enter your name"
-                               value="<?php echo htmlspecialchars($user['name']); ?>"
+                               value="<?php echo htmlspecialchars($view->form['name']); ?>"
                                maxlength="100"
                                required>
 
@@ -166,8 +120,7 @@ foreach ($selectedTags as $index => $tag) {
                         <input type="text"
                                id="department"
                                name="department"
-                               placeholder="Your department"
-                               value="<?php echo htmlspecialchars($user['department']); ?>"
+                               value="<?php echo htmlspecialchars($view->department); ?>"
                                maxlength="100"
                                readonly>
 
@@ -181,7 +134,7 @@ foreach ($selectedTags as $index => $tag) {
                                id="location"
                                name="location"
                                placeholder="e.g. Manchester"
-                               value="<?php echo htmlspecialchars($user['location']); ?>"
+                               value="<?php echo htmlspecialchars($view->form['location']); ?>"
                                maxlength="100">
 
                         <small>
@@ -216,7 +169,7 @@ foreach ($selectedTags as $index => $tag) {
                 <div class="edit-interest-options">
 
                     <!-- Displays all available interests -->
-                    <?php foreach ($availableInterests as $interest) { ?>
+                    <?php foreach ($view->availableInterests as $interest) { ?>
 
                         <label class="selectable-interest">
 
@@ -224,17 +177,13 @@ foreach ($selectedTags as $index => $tag) {
                                    name="interests[]"
                                    value="<?php echo htmlspecialchars($interest); ?>"
 
-                                    <?php if (in_array($interest, $selectedInterests)) { ?>
+                                    <?php if (in_array($interest, $view->form['interests'])) { echo 'checked'; } ?>
 
-                                        checked
+                                <span>
 
-                                    <?php } ?>>
+                                <?php echo htmlspecialchars($interest); ?>
 
-                            <span>
-
-                            <?php echo htmlspecialchars($interest); ?>
-
-                        </span>
+                                </span>
 
                         </label>
 
@@ -264,7 +213,7 @@ foreach ($selectedTags as $index => $tag) {
                 <div class="edit-personal-options">
 
                     <!-- Displays all available personal tags -->
-                    <?php foreach ($availableTags as $tag) { ?>
+                    <?php foreach ($view->availableTags as $tag) { ?>
 
                         <label class="selectable-personal-tag">
 
@@ -272,11 +221,7 @@ foreach ($selectedTags as $index => $tag) {
                                    name="personal_tags[]"
                                    value="<?php echo htmlspecialchars($tag); ?>"
 
-                                    <?php if (in_array($tag, $selectedTags)) { ?>
-
-                                        checked
-
-                                    <?php } ?>>
+                                    <?php if (in_array($tag, $view->form['person_tags'])) { echo 'checked'; } ?>>
 
                             <span>
 
@@ -312,8 +257,8 @@ foreach ($selectedTags as $index => $tag) {
 
                     <!-- Saving will be handled by the controller -->
                     <button type="submit"
-                            class="primary-button"
-                            disabled>
+                            name="saveProfile"
+                            class="primary-button">
 
                         Save changes
 
@@ -326,6 +271,19 @@ foreach ($selectedTags as $index => $tag) {
         </form>
 
     </main>
+
+<script>
+    //stops more than 4 personal tags being ticked
+    var tagBoxes = document.querySelectorAll('input[name="personal_tags[]"]');
+    tagBoxes.forEach(function (box) {
+        box.addEventListener('change', function () {
+            var ticked = document.querySelectorAll('input[name="personal_tags[]"]:checked').length;
+            if (ticked > 5) {
+                box.checked = false;
+            }
+        });
+    });
+</script>
 
 
 <?php require("template/footer.phtml"); ?>

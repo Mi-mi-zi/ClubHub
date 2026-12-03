@@ -140,6 +140,11 @@ select:focus-visible {
     margin-top: 4px;
 }
 
+a.profile {
+    text-decoration: none;
+    color: inherit;
+}
+
 
 /* Main page container */
 
