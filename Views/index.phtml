@@ -2,242 +2,132 @@
 
 require("template/header.phtml");
 
-// Club information taken from the ClubHub database
-$clubs = [
-        [
-                'id' => 1,
-                'name' => 'Climbing Club',
-                'description' => 'Weekly bouldering and the odd outdoor trip. All levels welcome.',
-                'tags' => 'Sport and fitness, Beginners welcome',
-                'members' => 6,
-                'departments' => 5,
-                'event' => 'Sun 6 Dec',
-                'image' => 'climbing',
-                'icon' => '🧗',
-                'joined' => false
-        ],
-        [
-                'id' => 2,
-                'name' => 'Chess Club',
-                'description' => 'Lunchtime games and a friendly monthly mini tournament.',
-                'tags' => 'Games, Beginners welcome',
-                'members' => 7,
-                'departments' => 4,
-                'event' => 'Sun 13 Dec',
-                'image' => 'games',
-                'icon' => '♟️',
-                'joined' => false
-        ],
-        [
-                'id' => 3,
-                'name' => 'Running Club',
-                'description' => 'Saturday social runs and weekday lunchtime loops.',
-                'tags' => 'Sport and fitness, Outdoors',
-                'members' => 8,
-                'departments' => 4,
-                'event' => 'Mon 21 Dec',
-                'image' => 'running',
-                'icon' => '🏃',
-                'joined' => false
-        ],
-        [
-                'id' => 4,
-                'name' => 'Book Club',
-                'description' => 'One book a month, talked about over coffee.',
-                'tags' => 'Reading, Social',
-                'members' => 7,
-                'departments' => 4,
-                'event' => 'No events planned',
-                'image' => 'books',
-                'icon' => '📚',
-                'joined' => false
-        ],
-        [
-                'id' => 5,
-                'name' => 'Photography Club',
-                'description' => 'Photo walks, editing tips and a shared gallery.',
-                'tags' => 'Creative, Outdoors',
-                'members' => 11,
-                'departments' => 5,
-                'event' => 'No events planned',
-                'image' => 'photography',
-                'icon' => '📷',
-                'joined' => false
-        ]
-];
 
-// Tags available in the database
-$categories = [
-        'All clubs',
-        'Sport and fitness',
-        'Games',
-        'Reading',
-        'Creative',
-        'Outdoors',
-        'Social',
-        'Beginners welcome'
-];
+function clubIcon(array $tags) {
+    $icons = [
+            'Sport and fitness' => '🏃‍♀️',
+            'Games' => '👾',
+            'Reading' => '📚',
+            'Creative' => '📸',
+            'Outdoors' => '🥾',
+            'Social' => '🧋',
+    ];
+    $first = $tags[0] ?? '';
+    return $icons[$first] ?? '👥';
+}
 
-// Upcoming events taken from the database
-$events = [
-        [
-                'id' => 1,
-                'club_id' => 1,
-                'day' => '6',
-                'month' => 'DEC',
-                'name' => "Beginners' bouldering night",
-                'club' => 'Climbing Club',
-                'time' => '18:30',
-                'location' => 'Manchester Climbing Centre',
-                'capacity' => 10,
-                'going' => 5
-        ],
-        [
-                'id' => 2,
-                'club_id' => 2,
-                'day' => '13',
-                'month' => 'DEC',
-                'name' => 'Monthly mini tournament',
-                'club' => 'Chess Club',
-                'time' => '12:30',
-                'location' => 'Level 2 breakout area',
-                'capacity' => 6,
-                'going' => 6
-        ],
-        [
-                'id' => 3,
-                'club_id' => 3,
-                'day' => '21',
-                'month' => 'DEC',
-                'name' => 'Saturday social 5k',
-                'club' => 'Running Club',
-                'time' => '09:00',
-                'location' => 'Salford Quays',
-                'capacity' => null,
-                'going' => 4
-        ]
-];
+function ukTime($utcString, $format) {
+    $date = new DateTime($utcString, new DateTimeZone('UTC'));
+    $date->setTimezone(new DateTimeZone('Europe/London'));
+    return $date->format($format);
+}
 
-// Counts how many clubs the user has joined
 $joinedCount = 0;
-
-foreach ($clubs as $club) {
-    if ($club['joined']) {
+foreach ($view->clubs as $club) {
+    if ($club->isMember()) {
         $joinedCount++;
     }
 }
-
 ?>
 
 
 
-<main class="container">
+    <main class="container">
 
-    <!-- Welcome section -->
-    <section class="welcome-banner">
+        <!-- Welcome section -->
+        <section class="welcome-banner">
 
-        <p class="welcome-label">
-            YOUR WORKPLACE COMMUNITY
-        </p>
+            <p class="welcome-label">
+                YOUR WORKPLACE COMMUNITY
+            </p>
 
-        <h1>Welcome to ClubHub</h1>
+            <h1>Welcome to ClubHub</h1>
 
-        <p class="welcome-description">
+            <p class="welcome-description">
 
-            Explore new interests, connect with colleagues
-            and discover something you enjoy at AJ Bell.
-
-        </p>
-
-        <!-- Search bar and create club button -->
-        <div class="welcome-actions">
-
-            <input type="search"
-                   name="search"
-                   aria-label="Search clubs"
-                   placeholder="Find a club, interest or event...">
-
-            <button type="button" class="primary-button">
-
-                + Start a club
-
-            </button>
-
-        </div>
-
-    </section>
-
-    <!-- Overview of clubs and events -->
-    <section class="overview">
-
-        <div class="overview-card">
-
-            <div class="overview-icon">👥</div>
-
-            <div>
-
-                <h2><?php echo count($clubs); ?></h2>
-
-                <p>Clubs to explore</p>
-
-            </div>
-
-        </div>
-
-        <div class="overview-card">
-
-            <div class="overview-icon">♡</div>
-
-            <div>
-
-                <h2><?php echo $joinedCount; ?></h2>
-
-                <p>Your clubs</p>
-
-            </div>
-
-        </div>
-
-        <div class="overview-card">
-
-            <div class="overview-icon">📅</div>
-
-            <div>
-
-                <h2><?php echo count($events); ?></h2>
-
-                <p>Upcoming events</p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- Recommended clubs and upcoming events -->
-    <div class="personal-section">
-
-        <!-- Recommended clubs -->
-        <section class="panel">
-
-            <h2>Recommended clubs</h2>
-
-            <p class="panel-description">
-
-                Explore more clubs and discover new interests.
+                Explore new interests, connect with colleagues
+                and discover something you enjoy at AJ Bell.
 
             </p>
 
-            <!-- Temporary recommendations until login is connected -->
-            <?php foreach ($clubs as $club) { ?>
+            <!-- Search bar and create club button -->
+            <form method="get" action="index.php" class="welcome-actions">
+                <input type="search" name="search" aria-label="Search Clubs"
+                       placeholder="Find a club, interest or event..."
+                       value="<?php echo htmlspecialchars($view->search); ?>">
+                <button type="submit" class="primary-button">Search</button>
+                <button type="button" class="primary-button">+ Start a club</button>
+            </form>
+        </section>
 
-                <?php if ($club['id'] === 4 || $club['id'] === 3) { ?>
+        <!-- Overview of clubs and events -->
+        <section class="overview">
 
+            <div class="overview-card">
+
+                <div class="overview-icon">👥</div>
+
+                <div>
+
+                    <h2><?php echo $view->clubCount; ?></h2>
+
+                    <p>Clubs to explore</p>
+
+                </div>
+
+            </div>
+
+            <div class="overview-card">
+
+                <div class="overview-icon">♡</div>
+
+                <div>
+
+                    <h2><?php echo $joinedCount; ?></h2>
+
+                    <p>Your clubs</p>
+
+                </div>
+
+            </div>
+
+            <div class="overview-card">
+
+                <div class="overview-icon">📅</div>
+
+                <div>
+
+                    <h2><?php echo count($view->events); ?></h2>
+
+                    <p>Upcoming events</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Recommended clubs and upcoming events -->
+        <div class="personal-section">
+
+            <!-- Recommended clubs -->
+            <section class="panel">
+
+                <h2>Recommended clubs</h2>
+
+                <p class="panel-description">
+
+                    Explore more clubs and discover new interests.
+
+                </p>
+
+                <!-- Temporary recommendations until login is connected -->
+                <?php foreach ($view->suggested as $club) { ?>
                     <div class="suggestion">
 
-                        <div class="suggestion-image <?php echo htmlspecialchars($club['image']); ?>">
+                        <div class="suggestion-image">
 
-                            <?php echo htmlspecialchars($club['icon']); ?>
+                            <?php echo htmlspecialchars(mb_substr($club['name'], 0,1)); ?>
 
                         </div>
 
@@ -251,341 +141,310 @@ foreach ($clubs as $club) {
 
                             <p>
 
-                                <?php echo $club['members']; ?> members
+                                <?php echo (int) $club['member_count']; ?> members
 
                             </p>
 
                         </div>
 
-                        <button type="button" class="secondary-button">
+                        <form method="post" action="index.php">
+                            <input type="hidden" name="clubId" value="<?php echo (int) $club['id']; ?>">
+                            <button type="submit" name="joinButton" class="secondary-button">+ Join</button>
 
-                            + Join
+                        </form>
 
-                        </button>
 
                     </div>
 
                 <?php } ?>
 
-            <?php } ?>
 
-            <div class="recommendation-note">
 
-                <h3>Something for everyone</h3>
+                <?php if (empty($view->suggested)) { ?>
+                    <p>No suggestions right now.</p>
+                <?php } ?>
 
-                <p>
+                <div class="recommendation-note">
 
-                    Discover a new hobby, meet people from
-                    different departments or start your own club.
+                    <h3>Something for everyone</h3>
+
+                    <p>
+
+                        Discover a new hobby, meet people from
+                        different departments or start your own club.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- Upcoming events -->
+            <section class="panel">
+
+                <h2>Coming up next</h2>
+
+                <p class="panel-description">
+
+                    Discover upcoming events across AJ Bell.
 
                 </p>
 
-            </div>
+                <!-- Displays each upcoming event -->
+                <?php foreach ($view->events as $event) { ?>
 
-        </section>
+                    <div class="event">
 
-        <!-- Upcoming events -->
-        <section class="panel">
+                        <div class="event-date">
 
-            <h2>Coming up next</h2>
+                            <small>
 
-            <p class="panel-description">
+                                <?php echo strtoupper(ukTime($event->getStartsAt(), 'M')); ?>
 
-                Discover upcoming events across AJ Bell.
+                            </small>
 
-            </p>
+                            <strong>
 
-            <!-- Displays each upcoming event -->
-            <?php foreach ($events as $event) { ?>
+                                <?php echo ukTime($event->getStartsAt(), 'j'); ?>
 
-                <div class="event">
+                            </strong>
 
-                    <div class="event-date">
+                        </div>
 
-                        <small>
+                        <div class="event-details">
 
-                            <?php echo htmlspecialchars($event['month']); ?>
+                            <h3>
 
-                        </small>
+                                <?php echo htmlspecialchars($event->getTitle()); ?>
 
-                        <strong>
-
-                            <?php echo htmlspecialchars($event['day']); ?>
-
-                        </strong>
-
-                    </div>
-
-                    <div class="event-details">
-
-                        <h3>
-
-                            <?php echo htmlspecialchars($event['name']); ?>
-
-                        </h3>
-
-                        <p>
-
-                            <?php echo htmlspecialchars($event['club']); ?>
-
-                        </p>
-
-                        <p>
-
-                            <?php echo htmlspecialchars($event['time']); ?>
-
-                            ·
-
-                            <?php echo htmlspecialchars($event['location']); ?>
-
-                        </p>
-
-                        <!-- Checks how many places are available -->
-                        <?php if ($event['capacity'] === null) { ?>
+                            </h3>
 
                             <p>
 
-                                <?php echo $event['going']; ?> going · No limit
+                                <?php echo htmlspecialchars($event->getClubName()); ?>
 
                             </p>
 
-                        <?php } else { ?>
+                            <p>
 
-                            <?php
-                            $placesLeft = $event['capacity'] - $event['going'];
-                            ?>
+                                <?php echo ukTime($event->getStartsAt(), 'H:i'); ?>
 
-                            <?php if ($placesLeft <= 0) { ?>
+                                ·
 
-                                <p style="color: #991b30;">
+                                <?php echo htmlspecialchars($event->getLocation()); ?>
 
-                                    Fully booked
+                            </p>
+
+                            <!-- Checks how many places are available -->
+                            <?php if ($event->getPlacesLeft() === null) { ?>
+
+                                <p>
+
+                                    <?php echo (int) $event->getGoing(); ?> going · No limit
 
                                 </p>
 
+                            <?php } elseif ($event->isFull()) { ?>
+                                <p style="color: #991b30;">Fully booked</p>
                             <?php } else { ?>
-
                                 <p class="places-left">
-
-                                    <?php echo $placesLeft; ?> of
-
-                                    <?php echo $event['capacity']; ?> places left
-
+                                    <?php echo $event->getPlacesLeft(); ?> of
+                                    <?php echo (int) $event->getCapacity(); ?> places left
                                 </p>
-
                             <?php } ?>
 
-                        <?php } ?>
+                        </div>
+
+                    </div>
+
+                <?php } ?>
+
+                <?php if (empty($view->events)) { ?>
+                    <p>No events this week.</p>
+                <?php } ?>
+
+                <a href="#" class="panel-link">
+
+                    View all events →
+
+                </a>
+
+            </section>
+
+        </div>
+
+        <!-- Main section for discovering clubs -->
+        <section class="discover">
+
+            <form method="get" action="index.php">
+                <input type="hidden" name="search" value="<?php echo htmlspecialchars($view->search); ?>">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>Explore our clubs</h2>
+
+                        <p>
+                            Find a community that matches your interests.
+                        </p>
+
+                    </div>
+
+                    <!-- Sorting options -->
+                    <div class="sort-section">
+
+                        <label for="sort">Sort by:</label>
+
+                        <select id="sort" name="sort" onchange="this.form.submit()">
+                            <?php
+                            $sortOptions = [
+                                    'active' => 'Most members',
+                                    'name' => 'Name (A-Z)',
+                                    'newest' => 'Newest'
+                            ];
+                            foreach ($sortOptions as $value => $label) { ?>
+                                <option value="<?php echo $value; ?>"
+                                        <?php if ($view->sort === $value) { echo 'selected'; } ?>>
+                                    <?php echo $label; ?>
+                                </option>
+                            <?php } ?>
+
+                        </select>
 
                     </div>
 
                 </div>
 
-            <?php } ?>
+                <!-- Displays the available club tags -->
+                <div class="categories">
+                    <button type="submit" name="tag" value="All" class="category-button <?php if ($view->tag === 'All') { echo 'active'; } ?>">
+                        All Clubs
+                    </button>
 
-            <a href="#" class="panel-link">
+                    <?php foreach ($view->tags as $tag) { ?>
+                        <button type="submit" name="tag" value="<?php echo htmlspecialchars($tag); ?>"
+                                class="category-button <?php if ($view->tag === $tag) { echo 'active'; } ?>">
+                            <?php echo htmlspecialchars($tag); ?>
+                        </button>
+                    <?php } ?>
+                </div>
+            </form>
 
-                View all events →
+            <!-- Shows the total number of clubs -->
+            <p class="results-count">
 
-            </a>
+                Showing <?php echo $view->clubCount; ?> clubs
 
-        </section>
+            </p>
 
-    </div>
+            <!-- Displays each club in a card -->
+            <div class="club-grid">
 
-    <!-- Main section for discovering clubs -->
-    <section class="discover">
+                <?php foreach ($view->clubs as $club) { ?>
 
-        <div class="section-heading">
+                    <article class="club-card">
 
-            <div>
+                        <div class="club-image"
+                             aria-hidden="true">
 
-                <h2>Explore our clubs</h2>
+                            <?php echo clubIcon($club->getTags()); ?>
 
-                <p>
-                    Find a community that matches your interests.
-                </p>
+                        </div>
 
-            </div>
+                        <div class="club-content">
 
-            <!-- Sorting options -->
-            <div class="sort-section">
+                            <!-- Separates the club tags -->
+                            <div class="club-tags">
 
-                <label for="sort">Sort by:</label>
+                                <?php foreach ($club->getTags() as $tag) { ?>
 
-                <select id="sort" name="sort">
+                                    <span class="category-tag">
 
-                    <option value="active">Most active</option>
-                    <option value="members">Most members</option>
-                    <option value="name">Name (A-Z)</option>
-                    <option value="newest">Newest</option>
-
-                </select>
-
-            </div>
-
-        </div>
-
-        <!-- Displays the available club tags -->
-        <div class="categories">
-
-            <?php foreach ($categories as $category) { ?>
-
-                <button type="button"
-                        class="category-button <?php if ($category === 'All clubs') { echo 'active'; } ?>">
-
-                    <?php echo htmlspecialchars($category); ?>
-
-                </button>
-
-            <?php } ?>
-
-        </div>
-
-        <!-- Shows the total number of clubs -->
-        <p class="results-count">
-
-            Showing <?php echo count($clubs); ?> clubs
-
-        </p>
-
-        <!-- Displays each club in a card -->
-        <div class="club-grid">
-
-            <?php foreach ($clubs as $club) { ?>
-
-                <article class="club-card">
-
-                    <!-- Temporary club image -->
-                    <div class="club-image <?php echo htmlspecialchars($club['image']); ?>"
-                         aria-hidden="true">
-
-                        <?php echo htmlspecialchars($club['icon']); ?>
-
-                    </div>
-
-                    <div class="club-content">
-
-                        <!-- Separates the club tags -->
-                        <div class="club-tags">
-
-                            <?php
-                            $tags = explode(',', $club['tags']);
-                            ?>
-
-                            <?php foreach ($tags as $tag) { ?>
-
-                                <span class="category-tag">
-
-                                    <?php echo htmlspecialchars(trim($tag)); ?>
+                                    <?php echo htmlspecialchars($tag); ?>
 
                                 </span>
 
-                            <?php } ?>
-
-                        </div>
-
-                        <!-- Club name and description -->
-                        <h3>
-
-                            <?php echo htmlspecialchars($club['name']); ?>
-
-                        </h3>
-
-                        <p class="club-description">
-
-                            <?php echo htmlspecialchars($club['description']); ?>
-
-                        </p>
-
-                        <!-- Membership and upcoming event information -->
-                        <div class="club-details">
-
-                            <p>
-
-                                <?php echo $club['members']; ?> members
-
-                                ·
-
-                                <?php echo $club['departments']; ?> departments
-
-                            </p>
-
-                            <p>
-
-                                <?php if ($club['event'] === 'No events planned') { ?>
-
-                                    No events planned
-
-                                <?php } else { ?>
-
-                                    Next event:
-
-                                    <?php echo htmlspecialchars($club['event']); ?>
-
                                 <?php } ?>
 
+                            </div>
+
+                            <!-- Club name and description -->
+                            <h3>
+
+                                <?php echo htmlspecialchars($club->getName()); ?>
+
+                            </h3>
+
+                            <p class="club-description">
+
+                                <?php echo htmlspecialchars($club->getDescription()); ?>
+
                             </p>
 
-                        </div>
+                            <!-- Membership and upcoming event information -->
+                            <div class="club-details">
 
-                        <!-- Buttons to view or join the club -->
-                        <div class="card-actions">
+                                <p>
 
-                            <!-- Climbing Club has a view page for now -->
-                            <?php if ($club['id'] === 1) { ?>
+                                    <?php echo (int) $club->getMemberCount(); ?> members
 
-                                <a href="view_club.php?id=<?php echo $club ["id"];?> "
-                                class="view-button">
+                                    ·
 
+                                    <?php echo (int) $club->getDepartmentCount(); ?> departments
+
+                                </p>
+
+                                <p>
+
+                                    <?php if ($club->getNextEvent() !== null) { ?>
+
+                                        Next event: <?php echo htmlspecialchars($club->getNextEvent()); ?>
+
+                                    <?php } else { ?>
+
+                                        No events planned
+
+                                    <?php } ?>
+
+                                </p>
+
+                            </div>
+
+                            <!-- Buttons to view or join the club -->
+                            <div class="card-actions">
+                                <a href="view_club.php?id=<?php echo (int) $club->getId(); ?>" class="view-button">
                                     View club →
-
                                 </a>
 
-                            <?php } else { ?>
+                                <!-- Climbing Club has a view page for now -->
+                                <?php if ($club->isMember()) { ?>
+                                    <button type="button" class="joined-button" disabled> Joined ✓</button>
+                                <?php } else { ?>
+                                    <form method="post" action="index.php">
+                                        <input type="hidden" name="clubId" value="<?php echo (int) $club->getId(); ?>">
+                                        <button type="submit" name="joinButton" class="primary-button">+ Join</button>
+                                    </form>
+                                <?php } ?>
 
-                                <button type="button" class="view-button">
-
-                                    View club →
-
-                                </button>
-
-                            <?php } ?>
-
-                            <!-- Checks if the user has joined -->
-                            <?php if ($club['joined']) { ?>
-
-                                <button type="button"
-                                        class="joined-button" disabled>
-
-                                    Joined ✓
-
-                                </button>
-
-                            <?php } else { ?>
-
-                                <button type="button"
-                                        class="primary-button">
-
-                                    + Join
-
-                                </button>
-
-                            <?php } ?>
+                            </div>
 
                         </div>
 
-                    </div>
+                    </article>
 
-                </article>
+                <?php } ?>
 
-            <?php } ?>
+                <?php if (empty($view->clubs)) { ?>
+                    <p>No clubs match your search.</p>
+                <?php } ?>
 
-        </div>
 
-    </section>
+            </div>
 
-</main>
+        </section>
+
+    </main>
 
 
 <?php require("template/footer.phtml"); ?>

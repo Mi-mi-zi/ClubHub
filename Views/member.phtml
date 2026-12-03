@@ -1,1 +1,55 @@
-//
+<?php require('template/header.phtml'); ?>
+
+    <div class="container">
+
+        <!-- Page heading -->
+        <div class="member-page-heading">
+            <h1>My clubs</h1>
+            <p>Clubs you've joined as a member.</p>
+        </div>
+
+        <!-- Shown when the user isn't a member of any clubs -->
+        <?php if (count($view->clubs) === 0) { ?>
+
+            <p class="member-empty">
+                You haven't joined any clubs yet.
+                <a href="index.php">Discover clubs &rarr;</a>
+            </p>
+
+        <?php } ?>
+
+        <!-- One card for each club the user is a member of (but doesn't lead) -->
+        <?php foreach ($view->clubs as $club) { ?>
+
+            <div class="member-card">
+                <div class="member-club-image">Club image</div>
+
+                <div class="member-club-info">
+                    <h2><?php echo htmlspecialchars($club->getName()); ?></h2>
+                    <span class="member-badge">You're a member</span>
+
+                    <p class="member-description">
+                        <?php echo htmlspecialchars($club->getDescription()); ?>
+                    </p>
+
+                    <div class="member-stats">
+                        <span><strong><?php echo $club->getMemberCount(); ?></strong> members</span>
+                        <span>Members from <strong><?php echo $club->getDepartmentCount(); ?> departments</strong></span>
+                    </div>
+
+                    <div class="member-buttons">
+                        <a href="view_club.php?id=<?php echo $club->getId(); ?>" class="primary-button">See upcoming events</a>
+
+                        <form method="post" onsubmit="return confirm('Leave <?php echo htmlspecialchars(addslashes($club->getName())); ?>?');">
+                            <input type="hidden" name="clubId" value="<?php echo $club->getId(); ?>">
+                            <button type="submit" name="leaveButton" class="secondary-button">Leave club</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        <?php } ?>
+
+    </div>
+
+<?php require('template/footer.phtml'); ?>

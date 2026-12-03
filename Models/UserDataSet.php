@@ -31,4 +31,28 @@ class UserDataSet {
         }
         return $dataSet;
     }
+
+
+    /*
+     * save the edit profile form. department and email are not changed here
+     */
+    public function updateProfile($userId, $name, $location, $interests, $vibeTags, $picturePath = null) {
+        $sql = "UPDATE users SET name = :name, location = :location, interests = :interests, vibe_tags = :vibeTags";
+        if ($picturePath != null) {
+            $sql .= ", profile_picture = :picture";
+        }
+        $sql .= " WHERE id = :userId";
+
+        $statement = $this->_bdHandle->prepare($sql);
+        $statement->bindValue(':name', $name);
+        $statement->bindValue(':location', $location);
+        $statement->bindValue(':interests', implode(',', $interests));
+        $statement->bindValue(':vibeTags', implode(',', $vibeTags));
+        if ($picturePath != null) {
+            $statement->bindValue(':picture', $picturePath);
+        }
+        $statement->bindValue(':userId', $userId, PDO::PARAM_INT);
+        $statement->execute();
+    }
+
 }
