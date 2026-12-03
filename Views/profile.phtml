@@ -1,0 +1,605 @@
+<?php
+
+require("template/header.phtml");
+
+// User details will come from the controller
+if (!isset($user)) {
+    $user = [
+        'name' => '',
+        'department' => '',
+        'interests' => '',
+        'created_at' => ''
+    ];
+}
+
+// General location of the user
+if (!isset($user['location'])) {
+    $user['location'] = '';
+}
+
+// Personal tags selected by the user
+if (!isset($user['vibe_tags'])) {
+    $user['vibe_tags'] = '';
+}
+
+// Clubs the user has joined
+if (!isset($myClubs)) {
+    $myClubs = [];
+}
+
+// Upcoming events the user is attending
+if (!isset($myEvents)) {
+    $myEvents = [];
+}
+
+// Achievements available to users
+if (!isset($achievements)) {
+    $achievements = [
+        [
+            'name' => 'First Steps',
+            'description' => 'Join your first club',
+            'icon' => '👣',
+            'unlocked' => false
+        ],
+        [
+            'name' => 'Getting Involved',
+            'description' => 'Attend your first event',
+            'icon' => '🎟️',
+            'unlocked' => false
+        ],
+        [
+            'name' => 'Conversation Starter',
+            'description' => 'Post your first chat message',
+            'icon' => '💬',
+            'unlocked' => false
+        ],
+        [
+            'name' => 'Community Explorer',
+            'description' => 'Join three different clubs',
+            'icon' => '🧭',
+            'unlocked' => false
+        ],
+        [
+            'name' => 'Regular Attendee',
+            'description' => 'Attend five events',
+            'icon' => '⭐',
+            'unlocked' => false
+        ],
+        [
+            'name' => 'Community Leader',
+            'description' => 'Create your first club',
+            'icon' => '👑',
+            'unlocked' => false
+        ],
+        [
+            'name' => 'Cross-Team Connector',
+            'description' => 'Join a club with members from three or more departments',
+            'icon' => '🤝',
+            'unlocked' => false
+        ]
+    ];
+}
+
+// Separates interests and personal tags using commas
+$interests = explode(',', $user['interests']);
+$personalTags = explode(',', $user['vibe_tags']);
+
+// Counts the number of unlocked achievements
+$achievementCount = 0;
+
+foreach ($achievements as $achievement) {
+    if ($achievement['unlocked']) {
+        $achievementCount++;
+    }
+}
+
+?>
+
+
+
+
+<main class="container">
+
+    <h1 class="profile-page-title">My profile</h1>
+
+    <!-- Main profile card -->
+    <section class="user-profile-card">
+
+        <!-- Red banner at the top -->
+        <div class="profile-banner"></div>
+
+        <div class="user-profile-content">
+
+            <div class="user-profile-top">
+
+                <!-- Temporary profile picture -->
+                <div class="user-profile-picture">
+
+                    👤
+
+                </div>
+
+                <!-- Personal information -->
+                <div class="user-profile-details">
+
+                    <h2>
+
+                        <?php echo htmlspecialchars($user['name']); ?>
+
+                    </h2>
+
+                    <p class="user-profile-meta">
+
+                        <?php echo htmlspecialchars($user['department']); ?>
+
+                        <!-- Displays when the user joined -->
+                        <?php if (!empty($user['created_at'])) { ?>
+
+                            · Member since
+
+                            <?php echo date('F Y', strtotime($user['created_at'])); ?>
+
+                        <?php } ?>
+
+                    </p>
+
+                    <!-- Displays the user's general location -->
+                    <div class="profile-location">
+
+                        <span aria-hidden="true">📍</span>
+
+                        <?php if (!empty($user['location'])) { ?>
+
+                            <?php echo htmlspecialchars($user['location']); ?>
+
+                        <?php } else { ?>
+
+                            Location not added yet
+
+                        <?php } ?>
+
+                    </div>
+
+                    <!-- User interests -->
+                    <h3>Interests</h3>
+
+                    <div class="club-tags">
+
+                        <?php if (empty($user['interests'])) { ?>
+
+                            <p class="empty-interests">
+
+                                No interests added yet.
+
+                            </p>
+
+                        <?php } else { ?>
+
+                            <?php foreach ($interests as $interest) { ?>
+
+                                <?php if (trim($interest) !== '') { ?>
+
+                                    <span class="category-tag">
+
+                                        <?php echo htmlspecialchars(trim($interest)); ?>
+
+                                    </span>
+
+                                <?php } ?>
+
+                            <?php } ?>
+
+                        <?php } ?>
+
+                    </div>
+
+                    <!-- Personal tags selected when editing the profile -->
+                    <div class="profile-vibe-section">
+
+                        <h3>About me</h3>
+
+                        <div class="vibe-tags">
+
+                            <?php if (empty($user['vibe_tags'])) { ?>
+
+                                <p class="empty-interests">
+
+                                    No personal tags selected yet.
+
+                                </p>
+
+                            <?php } else { ?>
+
+                                <?php foreach ($personalTags as $tag) { ?>
+
+                                    <?php if (trim($tag) !== '') { ?>
+
+                                        <span class="vibe-tag">
+
+                                            <?php echo htmlspecialchars(trim($tag)); ?>
+
+                                        </span>
+
+                                    <?php } ?>
+
+                                <?php } ?>
+
+                            <?php } ?>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Edit profile section -->
+                <div class="edit-profile-section">
+
+                    <a href="edit_profile.phtml" class="primary-button">
+
+                        Edit profile
+
+                    </a>
+
+                    <p>
+
+                        Update your personal details, interests and tags.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Overview of clubs, events and achievements -->
+            <div class="profile-statistics">
+
+                <div class="profile-statistic">
+
+                    <div class="overview-icon">
+
+                        👥
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+
+                            <?php echo count($myClubs); ?>
+
+                        </strong>
+
+                        <p>Clubs joined</p>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-statistic">
+
+                    <div class="overview-icon">
+
+                        📅
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+
+                            <?php echo count($myEvents); ?>
+
+                        </strong>
+
+                        <p>Upcoming events</p>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-statistic">
+
+                    <div class="overview-icon">
+
+                        🏆
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+
+                            <?php echo $achievementCount; ?>
+
+                        </strong>
+
+                        <p>Achievements</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- User achievements -->
+    <section class="panel profile-achievements-section">
+
+        <div class="achievement-heading">
+
+            <div>
+
+                <h2>My achievements</h2>
+
+                <p>Celebrate your ClubHub journey.</p>
+
+            </div>
+
+            <span aria-hidden="true">🏆</span>
+
+        </div>
+
+        <!-- Shows how many achievements have been unlocked -->
+        <p class="achievement-count">
+
+            <?php echo $achievementCount; ?> of
+
+            <?php echo count($achievements); ?> achievements unlocked
+
+        </p>
+
+        <div class="achievement-grid">
+
+            <!-- Displays each achievement -->
+            <?php foreach ($achievements as $achievement) { ?>
+
+                <article class="achievement-card <?php if (!$achievement['unlocked']) { echo 'locked-achievement'; } ?>">
+
+                    <!-- Displays the achievement icon -->
+                    <div class="achievement-icon" aria-hidden="true">
+
+                        <?php if ($achievement['unlocked']) { ?>
+
+                            <?php echo htmlspecialchars($achievement['icon']); ?>
+
+                        <?php } else { ?>
+
+                            🔒
+
+                        <?php } ?>
+
+                    </div>
+
+                    <h3>
+
+                        <?php echo htmlspecialchars($achievement['name']); ?>
+
+                    </h3>
+
+                    <p>
+
+                        <?php echo htmlspecialchars($achievement['description']); ?>
+
+                    </p>
+
+                    <!-- Checks if the achievement has been unlocked -->
+                    <?php if ($achievement['unlocked']) { ?>
+
+                        <span class="achievement-unlocked">
+
+                            Unlocked ✓
+
+                        </span>
+
+                    <?php } else { ?>
+
+                        <span class="achievement-locked">
+
+                            Locked
+
+                        </span>
+
+                    <?php } ?>
+
+                </article>
+
+            <?php } ?>
+
+        </div>
+
+    </section>
+
+    <!-- Clubs the user has joined -->
+    <section class="panel profile-clubs-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>My clubs</h2>
+
+                <p>Your workplace communities.</p>
+
+            </div>
+
+            <a href="index.phtml" class="find-clubs-link">
+
+                Find more clubs →
+
+            </a>
+
+        </div>
+
+        <!-- Shown when the user has no clubs -->
+        <?php if (count($myClubs) === 0) { ?>
+
+            <p class="empty-clubs-message">
+
+                Your joined clubs will appear here.
+
+            </p>
+
+        <?php } ?>
+
+        <div class="club-grid">
+
+            <!-- Displays each club the user has joined -->
+            <?php foreach ($myClubs as $club) { ?>
+
+                <article class="club-card">
+
+                    <!-- Temporary club image -->
+                    <div class="club-image profile-club-image">
+
+                        👥
+
+                    </div>
+
+                    <div class="club-content">
+
+                        <!-- Separates the club tags -->
+                        <div class="club-tags">
+
+                            <?php
+                            $tags = explode(',', $club['tags']);
+                            ?>
+
+                            <?php foreach ($tags as $tag) { ?>
+
+                                <?php if (trim($tag) !== '') { ?>
+
+                                    <span class="category-tag">
+
+                                        <?php echo htmlspecialchars(trim($tag)); ?>
+
+                                    </span>
+
+                                <?php } ?>
+
+                            <?php } ?>
+
+                        </div>
+
+                        <!-- Club name -->
+                        <h3>
+
+                            <?php echo htmlspecialchars($club['name']); ?>
+
+                        </h3>
+
+                        <!-- Checks if the user is the club leader -->
+                        <?php if (isset($user['id']) &&
+                            $club['leader_id'] == $user['id']) { ?>
+
+                            <p class="membership-status">
+
+                                Club leader
+
+                            </p>
+
+                        <?php } else { ?>
+
+                            <p class="membership-status">
+
+                                Member ✓
+
+                            </p>
+
+                        <?php } ?>
+
+                        <!-- Club information -->
+                        <div class="club-details">
+
+                            <?php if (isset($club['members'])) { ?>
+
+                                <p>
+
+                                    <?php echo $club['members']; ?> members
+
+                                </p>
+
+                            <?php } ?>
+
+                            <!-- Displays the next event -->
+                            <?php if (!empty($club['next_event'])) { ?>
+
+                                <p>
+
+                                    Next event:
+
+                                    <?php echo date('D j M', strtotime($club['next_event'])); ?>
+
+                                </p>
+
+                            <?php } else { ?>
+
+                                <p>No upcoming events</p>
+
+                            <?php } ?>
+
+                        </div>
+
+                        <!-- Button to view the club -->
+                        <div class="card-actions">
+
+                            <?php if ($club['id'] == 1) { ?>
+
+                                <a href="view_club.phtml"
+                                   class="secondary-button profile-view-button">
+
+                                    View club →
+
+                                </a>
+
+                            <?php } else { ?>
+
+                                <button type="button"
+                                        class="secondary-button profile-view-button">
+
+                                    View club →
+
+                                </button>
+
+                            <?php } ?>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            <?php } ?>
+
+            <!-- Takes the user back to Discover -->
+            <a href="index.phtml" class="join-another-card">
+
+                <div class="join-another-icon">
+
+                    +
+
+                </div>
+
+                <h3>Join another club</h3>
+
+                <p>
+
+                    Browse clubs that match your interests.
+
+                </p>
+
+                <span>Explore clubs →</span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<?php require("template/footer.phtml"); ?>

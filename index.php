@@ -1,6 +1,7 @@
 <?php //controller for Home page
 session_start();
 
+
 require_once('Models/UserDataSet.php');
 require_once('Models/ClubDataSet.php');
 require_once('Models/EventsDataSet.php');
@@ -21,7 +22,12 @@ $eventsDataSet = new EventsDataSet();
 // join button
 if (isset($_POST['joinButton'])) {
     $clubDataSet->joinClub((int) $_POST['clubId'], $currentUserId);
-    header('Location: index.php'); //reloads as joined
+
+    header('Location: index.php?' . http_build_query([
+        'search' => $_GET['search'] ?? '',
+            'tag' => $_GET['tag'] ?? 'All',
+            'sort' => $_GET['sort'] ?? 'active',
+        ])); //reloads as joined
     exit;
 }
 

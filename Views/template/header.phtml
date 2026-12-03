@@ -1,8 +1,5 @@
 <?php
-/**
- * shared header between all pages
- * <main> is closed in footer.phtml
- */
+// Shared header used across all ClubHub pages
 ?>
 
 <!DOCTYPE html>
@@ -15,9 +12,9 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>ClubHub | Discover Clubs</title>
+    <title>ClubHub</title>
 
-    <link rel="stylesheet" href="../css/my-style.css">
+    <link rel="stylesheet" href="css/my-style.css">
 
 </head>
 
@@ -26,14 +23,16 @@
 <!-- Navigation bar -->
 <header class="navbar">
 
-    <a href="index.php" class="logo">
-        <img src="images/ajbell_clubhub_logo_stacked.png" alt="ClubHub">
+    <a href="/index.php" class="logo">
+
+        <img src="/images/ajbell_clubhub_logo_stacked.png"
+             alt="ClubHub">
 
     </a>
 
     <nav class="nav-links">
 
-        <a href="index.php" class="active">Discover</a>
+        <a href="/index.php" class="active">Discover</a>
         <a href="#">My clubs</a>
         <a href="#">My events</a>
 
@@ -50,8 +49,10 @@
 
         </button>
 
-        <!-- User details will be displayed after login -->
-        <div class="profile">
+        <!-- Opens the user's profile -->
+        <a href="/Views/profile.phtml"
+           class="profile"
+           aria-label="My profile">
 
             <div class="profile-circle"></div>
 
@@ -62,11 +63,8 @@
 
             </div>
 
-        </div>
+        </a>
 
     </div>
 
 </header>
-
-
-<main class="page">
