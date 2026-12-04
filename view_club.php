@@ -30,6 +30,7 @@ if ($club === null) {
     exit('Club not found');
 }
 
+$currentUserId = $userId;
 $view = new stdClass();
 $view->pageTitle = $club->getName();
 

@@ -1,1 +1,722 @@
-//clubs ive maade
+
+<?php require('template/header.phtml');?>
+
+
+
+<main class="container leader-page">
+
+
+    <!--Result of the last form (saved / error), set by leader.php-->
+    <?php if ($successMessage !== '') { ?>
+        <p class="leader-success-message"><?php echo htmlspecialchars($successMessage); ?></p>
+    <?php } ?>
+    <?php if ($errorMessage !== '') { ?>
+        <p class="leader-error-message"><?php echo htmlspecialchars($errorMessage); ?></p>
+    <?php } ?>
+
+    <!-- Returns to the club page -->
+    <a href="view_club.php?id=<?php echo (int) $club['id'];?>" class="back-link">
+
+        ← Back to club
+
+    </a>
+
+    <!-- Main leader dashboard -->
+    <section class="welcome-banner">
+
+        <p class="welcome-label">
+
+            CLUB LEADER DASHBOARD
+
+        </p>
+
+        <div class="leader-banner-content">
+
+            <div>
+
+                <h1>
+
+                    Manage <?php echo htmlspecialchars($club['name']); ?>
+
+                </h1>
+
+                <p class="welcome-description">
+
+                    Manage your community, organise events
+                    and keep your members connected.
+
+                </p>
+
+            </div>
+
+            <a href="view_club.php?id=<?php echo (int)$club['id']; ?>"
+               class="leader-view-link">
+
+                View club →
+
+            </a>
+
+        </div>
+
+        <!-- Quick links to different sections -->
+        <div class="leader-quick-links">
+
+            <a href="#club-details">Club details</a>
+
+            <a href="#create-event">Create event</a>
+
+            <a href="#manage-events">Manage events</a>
+
+            <a href="#manage-members">Manage members</a>
+
+        </div>
+
+    </section>
+
+    <!-- Overview of the club -->
+    <section class="overview">
+
+        <div class="overview-card">
+
+            <div class="overview-icon">
+
+                👥
+
+            </div>
+
+            <div>
+
+                <h2>
+
+                    <?php echo (int) $club['members']; ?>
+
+                </h2>
+
+                <p>Club members</p>
+
+            </div>
+
+        </div>
+
+        <div class="overview-card">
+
+            <div class="overview-icon">
+
+                🏢
+
+            </div>
+
+            <div>
+
+                <h2>
+
+                    <?php echo (int) $club['departments']; ?>
+
+                </h2>
+
+                <p>Departments</p>
+
+            </div>
+
+        </div>
+
+        <div class="overview-card">
+
+            <div class="overview-icon">
+
+                📅
+
+            </div>
+
+            <div>
+
+                <h2>
+
+                    <?php echo count($events); ?>
+
+                </h2>
+
+                <p>Upcoming events</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Club details and event creation -->
+    <div class="leader-management-grid">
+
+        <!-- Edit club details -->
+        <section class="panel leader-panel"
+                 id="club-details">
+
+            <div class="leader-section-heading">
+
+                <h2>Club details</h2>
+
+                <span aria-hidden="true">✏️</span>
+
+            </div>
+
+            <p class="panel-description">
+
+                Keep your club information up to date.
+
+            </p>
+
+            <!-- Club details form -->
+            <form method="post" class="leader-form">
+
+                <input type="hidden"
+                       name="action"
+                       value="update_club">
+
+                <input type="hidden"
+                       name="club_id"
+                       value="<?php echo (int) $club['id']; ?>">
+
+                <div class="leader-form-group">
+
+                    <label for="club-name">
+
+                        Club name
+
+                    </label>
+
+                    <input type="text"
+                           id="club-name"
+                           name="name"
+                           value="<?php echo htmlspecialchars($club['name']); ?>"
+                           maxlength="100"
+                           required>
+
+                </div>
+
+                <div class="leader-form-group">
+
+                    <label for="club-description">
+
+                        Club description
+
+                    </label>
+
+                    <textarea id="club-description"
+                              name="description"
+                              rows="5"
+                              required><?php echo htmlspecialchars($club['description']); ?></textarea>
+
+                </div>
+
+                <div class="leader-form-group">
+
+                    <label for="club-tags">
+
+                        Club tags
+
+                    </label>
+
+                    <input type="text"
+                           id="club-tags"
+                           name="tags"
+                           value="<?php echo htmlspecialchars($club['tags']); ?>">
+
+                    <small>
+
+                        Separate each tag using a comma.
+
+                    </small>
+
+                </div>
+
+                <!-- Displays the current club tags -->
+                <div class="club-tags">
+
+                    <?php
+                    $tags = explode(',', $club['tags']);
+                    ?>
+
+                    <?php foreach ($tags as $tag) { ?>
+
+                        <?php if (trim($tag) !== '') { ?>
+
+                            <span class="category-tag">
+
+                                <?php echo htmlspecialchars(trim($tag)); ?>
+
+                            </span>
+
+                        <?php } ?>
+
+                    <?php } ?>
+
+                </div>
+
+                <!-- Saving will be handled by the controller -->
+                <button type="submit"
+                        class="primary-button leader-full-button">
+
+                    Save club details
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Create a new event -->
+        <section class="panel leader-panel"
+                 id="create-event">
+
+            <div class="leader-section-heading">
+
+                <h2>Create an event</h2>
+
+                <span aria-hidden="true">📅</span>
+
+            </div>
+
+            <p class="panel-description">
+
+                Plan a new activity for your club members.
+
+            </p>
+
+            <!-- Event creation form -->
+            <form method="post" action="leader.php" class="leader-form">
+
+                <input type="hidden"
+                       name="action"
+                       value="create_event">
+
+                <input type="hidden"
+                       name="club_id"
+                       value="<?php echo (int) $club['id']; ?>">
+
+                <div class="leader-form-group">
+
+                    <label for="event-title">
+
+                        Event name
+
+                    </label>
+
+                    <input type="text"
+                           id="event-title"
+                           name="title"
+                           placeholder="Enter event name"
+                           maxlength="100"
+                           required>
+
+                </div>
+
+                <!-- Event date and time -->
+                <div class="leader-date-grid">
+
+                    <div class="leader-form-group">
+
+                        <label for="event-date">
+
+                            Date
+
+                        </label>
+
+                        <input type="date"
+                               id="event-date"
+                               name="event_date"
+                               min="<?php echo date('Y-m-d'); ?>"
+                               required>
+
+                    </div>
+
+                    <div class="leader-form-group">
+
+                        <label for="event-time">
+
+                            Time
+
+                        </label>
+
+                        <input type="time"
+                               id="event-time"
+                               name="event_time"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <div class="leader-form-group">
+
+                    <label for="event-location">
+
+                        Location
+
+                    </label>
+
+                    <input type="text"
+                           id="event-location"
+                           name="location"
+                           placeholder="Enter event location"
+                           required>
+
+                </div>
+
+                <div class="leader-form-group">
+
+                    <label for="event-capacity">
+
+                        Maximum capacity
+
+                    </label>
+
+                    <input type="number"
+                           id="event-capacity"
+                           name="capacity"
+                           min="1"
+                           placeholder="No limit">
+
+                    <small>
+
+                        Leave blank for unlimited places.
+
+                    </small>
+
+                </div>
+
+                <!-- Event creation will be handled by the controller -->
+                <button type="submit"
+                        class="primary-button leader-full-button">
+
+                    + Create event
+
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+    <!-- Manage existing events -->
+    <section class="panel leader-panel"
+             id="manage-events">
+
+        <div class="leader-section-heading">
+
+            <div>
+
+                <h2>Manage events</h2>
+
+                <p>
+
+                    View registrations and manage upcoming activities.
+
+                </p>
+
+            </div>
+
+            <span aria-hidden="true">📅</span>
+
+        </div>
+
+        <!-- Shown when there are no upcoming events -->
+        <?php if (count($events) === 0) { ?>
+
+            <p class="leader-empty-message">
+
+                No upcoming events have been created yet.
+
+            </p>
+
+        <?php } ?>
+
+        <div class="leader-event-list">
+
+            <!-- Displays each event -->
+            <?php foreach ($events as $event) { ?>
+
+                <article class="leader-event-card">
+
+                    <div class="leader-event-top">
+
+                        <!-- Event date -->
+                        <div class="event-date">
+
+                            <small>
+
+                                <?php echo strtoupper(date('M', strtotime($event['starts_at']))); ?>
+
+                            </small>
+
+                            <strong>
+
+                                <?php echo date('j', strtotime($event['starts_at'])); ?>
+
+                            </strong>
+
+                        </div>
+
+                        <!-- Event information -->
+                        <div class="leader-event-details">
+
+                            <h3>
+
+                                <?php echo htmlspecialchars($event['title']); ?>
+
+                            </h3>
+
+                            <p>
+
+                                <?php echo date('D j M Y', strtotime($event['starts_at'])); ?>
+
+                                ·
+
+                                <?php echo date('H:i', strtotime($event['starts_at'])); ?>
+
+                            </p>
+
+                            <p>
+
+                                📍 <?php echo htmlspecialchars($event['location']); ?>
+
+                            </p>
+
+                            <!-- Checks if the event has unlimited capacity -->
+                            <?php if ($event['capacity'] === null) { ?>
+
+                                <p class="leader-registration-text">
+
+                                    <?php echo (int) $event['going']; ?>
+
+                                    registered · No limit
+
+                                </p>
+
+                            <?php } else { ?>
+
+                                <p class="leader-registration-text">
+
+                                    <?php echo (int) $event['going']; ?>
+
+                                    of
+
+                                    <?php echo (int) $event['capacity']; ?>
+
+                                    places booked
+
+                                </p>
+
+                                <!-- Shows how full the event is -->
+                                <progress class="event-capacity-bar"
+                                          aria-label="Event places booked"
+                                          value="<?php echo (int) $event['going']; ?>"
+                                          max="<?php echo (int) $event['capacity']; ?>">
+
+                                </progress>
+
+                            <?php } ?>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Event management buttons -->
+                    <div class="leader-event-actions">
+
+                        <button type="button"
+                                class="secondary-button"
+                                disabled>
+
+                            View attendees
+
+                        </button>
+
+                        <button type="button"
+                                class="secondary-button"
+                                disabled>
+
+                            Edit event
+
+                        </button>
+
+                        <button type="button"
+                                class="leader-remove-button"
+                                disabled>
+
+                            Cancel event
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+            <?php } ?>
+
+        </div>
+
+    </section>
+
+    <!-- Manage club members -->
+    <section class="panel leader-panel"
+             id="manage-members">
+
+        <div class="leader-section-heading">
+
+            <div>
+
+                <h2>Manage members</h2>
+
+                <p>
+
+                    View and manage your club community.
+
+                </p>
+
+            </div>
+
+            <span aria-hidden="true">👥</span>
+
+        </div>
+
+        <!-- Member search -->
+        <div class="leader-member-search">
+
+            <input type="search"
+                   name="member_search"
+                   aria-label="Search club members"
+                   placeholder="Search members...">
+
+        </div>
+
+        <!-- shown if the club has no members -->
+        <?php if (count($members) === 0) { ?>
+
+            <p class="leader-empty-message">
+                This club has no members yet.
+
+            </p>
+
+        <?php } ?>
+
+        <div class="leader-table-container">
+
+            <table class="leader-member-table">
+
+                <thead>
+
+                <tr>
+
+                    <th>Member</th>
+
+                    <th>Department</th>
+
+                    <th>Joined</th>
+
+                    <th>Role</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <!-- Displays each club member -->
+                <?php foreach ($members as $member) { ?>
+
+                    <tr>
+
+                        <td>
+
+                            <div class="leader-member-name">
+
+                                <div class="leader-member-avatar">
+
+                                    👤
+
+                                </div>
+
+                                <strong>
+
+                                    <?php echo htmlspecialchars($member['name']); ?>
+
+                                </strong>
+
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            <?php echo htmlspecialchars($member['department']); ?>
+
+                        </td>
+
+                        <td>
+
+                            <?php echo date('d M Y', strtotime($member['joined_at'])); ?>
+
+                        </td>
+
+                        <td>
+
+                            <!-- Checks if the member is the club leader -->
+                            <?php if ($member['id'] == $club['leader_id']) { ?>
+
+                                <span class="leader-role-tag">
+
+                                    Leader
+
+                                </span>
+
+                            <?php } else { ?>
+
+                                <span class="member-role-tag">
+
+                                    Member
+
+                                </span>
+
+                            <?php } ?>
+
+                        </td>
+
+                        <td>
+
+                            <!-- The leader cannot remove themselves -->
+                            <?php if ($member['id'] == $club['leader_id']) { ?>
+
+                                —
+
+                            <?php } else { ?>
+
+                                <button type="button"
+                                        class="leader-remove-button"
+                                        disabled>
+
+                                    Remove
+
+                                </button>
+
+                            <?php } ?>
+
+                        </td>
+
+                    </tr>
+
+                <?php } ?>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<?php require('template/footer.phtml');

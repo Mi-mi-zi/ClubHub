@@ -1,0 +1,128 @@
+<?php require("template/header.phtml"); ?>
+
+    <main class="container">
+        <!-- Returns to the club page -->
+        <a href="view_club.php?id=<?php echo $view->club->getId(); ?>"
+           class="back-link">
+
+            &larr; Back to club
+
+        </a>
+        <!--page heading-->
+        <div class="edit-profile-title">
+            <h1>Edit club</h1>
+            <p>Manage your club information and keep your community up to date</p>
+        </div>
+
+        <!-- Problems found by the controller -->
+        <?php if (!empty($view->errors)) { ?>
+            <div class="form-errors" role="alert">
+                <ul>
+                    <?php foreach ($view->errors as $error) { ?>
+                        <li><?php echo htmlspecialchars($error); ?></li>
+                    <?php } ?>
+                </ul>
+            </div>
+        <?php } ?>
+
+        <!-- Form updating club information -->
+        <form method="post" class="edit-profile-form">
+
+            <!--club information-->
+            <section class="panel edit-profile-panel">
+                <div class="edit-section-heading">
+                    <h2>Club Information</h2>
+                    <p>Update your club's detail</p>
+                </div>
+
+                <!--Club name -->
+                <div class="edit-form-group">
+                    <label for="name">Club name</label>
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           value="<?php echo htmlspecialchars($view->club->getName()); ?>"
+                           required>
+                </div>
+
+
+                <!-- Club description -->
+                <div class="edit-form-group">
+                    <label for="description">Club description</label>
+                    <textarea id="description"
+                              name="description"
+                              rows="5"
+                              required><?php echo htmlspecialchars($view->club->getDescription()); ?></textarea>
+                </div>
+            </section>
+            <!-- club categories-->
+            <section class="panel edit-profile-panel">
+                <div class="edit-section-heading">
+                    <h2>Club categories</h2>
+                    <p>Help colleagues discover your club.</p>
+                </div>
+                <p class="edit-section-description">
+                    Select the categories that best describe your club
+                </p>
+                <div class="edit-interest-options">
+
+                    <!--displays available categories-->
+                    <?php foreach ($view->tags as $tag) { ?>
+
+                        <label class="selectable-interest">
+
+                            <input type="checkbox"
+                                   name="tags[]"
+                                   value="<?php echo htmlspecialchars($tag); ?>"
+
+                                <?php if (in_array($tag, $view->club->getTags())) { ?>
+
+                                    checked
+
+                                <?php } ?>>
+
+                            <span>
+
+                            <?php echo htmlspecialchars($tag); ?>
+
+                        </span>
+
+                        </label>
+
+                    <?php } ?>
+
+                </div>
+
+            </section>
+
+            <!-- Save and cancel buttons -->
+            <section class="panel edit-profile-actions">
+
+                <p>Keep your club information up to date.</p>
+
+                <div class="edit-action-buttons">
+
+                    <a href="view_club.php?id=<?php echo $view->club->getId(); ?>"
+                       class="secondary-button">
+
+                        Cancel
+
+                    </a>
+
+                    <button type="submit"
+                            name="saveChanges"
+                            class="primary-button">
+
+                        Save changes
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </form>
+
+    </main>
+
+<?php require("template/footer.phtml"); ?>

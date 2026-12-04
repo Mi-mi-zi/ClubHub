@@ -2,78 +2,71 @@
 
 require("template/header.phtml");
 
-// Club information taken from the database
+// MY FIX: this block used to be a hand-typed copy of the Climbing Club, which overwrote the
+// real data from view_club.php, so every club looked like Climbing Club.
+// It now builds the same arrays the rest of this page uses from the club the controller loaded.
+
+$clubObject = $view->club;                                       // ClubData object from view_club.php
+
+// the leader's department comes from the users table
+$leaderUser = (new UserDataSet())->fetchUser($clubObject->getLeaderId());
+$leaderDepartment = '';
+if ($leaderUser !== null) {
+    $leaderDepartment = $leaderUser->getDepartment();
+}
+
+// the page has 3 coloured image styles in the CSS, so give each club one by its id
+$imageStyles = ['climbing', 'games', 'books'];
+$imageStyle = $imageStyles[$clubObject->getId() % 3];
+
+$icons = [
+        'Sport and fitness' => '🏃‍♀️',
+        'Games' => '👾',
+        'Reading' => '📚',
+        'Books' => '📚',          // MY ADDITION: your database uses "Books" for Book Club
+        'Music' => '🎵',          // MY ADDITION: for Choir
+        'Creative' => '📸',
+        'Outdoors' => '🥾',
+        'Social' => '🧋',
+];
+$clubTags = $clubObject->getTags();
+$firstTag = '';
+if (count($clubTags) > 0) {
+    $firstTag = $clubTags[0];
+}
+$icon = '👥';                                 // default if the tag has no emoji
+if (isset($icons[$firstTag])) {
+    $icon = $icons[$firstTag];
+}
+
 $club = [
-    'id' => 1,
-    'name' => 'Climbing Club',
-    'description' => 'Weekly bouldering and the odd outdoor trip. All levels welcome.',
-    'tags' => 'Sport and fitness, Beginners welcome',
-    'leader_id' => 2,
-    'leader' => 'Tom R',
-    'department' => 'IT',
-    'members' => 6,
-    'departments' => 5,
-    'created_at' => '2026-12-01 15:56:13',
-    'image' => 'climbing',
-    'icon' => '🧗'
+        'id' => $clubObject->getId(),
+        'name' => $clubObject->getName(),
+        'description' => $clubObject->getDescription(),
+        'tags' => implode(',', $clubObject->getTags()),              // the page splits this on commas
+        'leader_id' => (int) $clubObject->getLeaderId(),
+        'leader' => $clubObject->getLeaderName(),
+        'department' => $leaderDepartment,
+        'members' => $clubObject->getMemberCount(),
+        'departments' => $clubObject->getDepartmentCount(),
+        'created_at' => $clubObject->getCreatedAt(),
+        'image' => $imageStyle,
+        'icon' => $icon  // first letter of the club name
 ];
 
-// Upcoming events taken from the database
-$events = [
-    [
-        'id' => 1,
-        'club_id' => 1,
-        'title' => "Beginners' bouldering night",
-        'starts_at' => '2026-12-06 18:30:00',
-        'location' => 'Manchester Climbing Centre',
-        'capacity' => 10,
-        'going' => 5
-    ]
-];
+$events = $view->events;                                         // upcoming events from the database
 
-// Messages from the Climbing Club in the database
-$messages = [
-    [
-        'id' => 2,
-        'club_id' => 1,
-        'user_id' => 4,
-        'initials' => 'JM',
-        'name' => 'James M',
-        'department' => 'Customer Services',
-        'created_at' => '2026-11-30 09:56:13',
-        'body' => 'First time at the wall last Thursday and I am hooked!'
-    ],
-    [
-        'id' => 4,
-        'club_id' => 1,
-        'user_id' => 2,
-        'initials' => 'TR',
-        'name' => 'Tom R',
-        'department' => 'IT',
-        'created_at' => '2026-11-30 00:56:13',
-        'body' => 'Great session today, thanks everyone.'
-    ],
-    [
-        'id' => 1,
-        'club_id' => 1,
-        'user_id' => 4,
-        'initials' => 'JM',
-        'name' => 'James M',
-        'department' => 'Customer Services',
-        'created_at' => '2026-11-29 11:56:13',
-        'body' => 'Anyone up for bouldering this week?'
-    ],
-    [
-        'id' => 3,
-        'club_id' => 1,
-        'user_id' => 2,
-        'initials' => 'TR',
-        'name' => 'Tom R',
-        'department' => 'IT',
-        'created_at' => '2026-11-29 07:56:13',
-        'body' => 'Can someone lend me shoes in a size 8?'
-    ]
-];
+// messages: add the initials the page shows, and make user_id a number so the leader badge check works
+$messages = [];
+foreach ($view->messages as $row) {
+    $initials = '';
+    foreach (explode(' ', $row['name']) as $part) {
+        $initials .= strtoupper(substr($part, 0, 1));
+    }
+    $row['initials'] = $initials;
+    $row['user_id'] = (int) $row['user_id'];
+    $messages[] = $row;
+}
 
 ?>
 
