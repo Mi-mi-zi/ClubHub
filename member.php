@@ -13,7 +13,7 @@ $view->pageTitle = "Member";
 $view->activePage = "myclubs";
 
 // no login so user a fixed user for now
-$currentUserId = 1;
+$currentUserId = 3;
 
 $userDataSet = new UserDataSet();
 $clubDataSet = new ClubDataSet();
