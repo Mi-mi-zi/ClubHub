@@ -1,0 +1,111 @@
+
+<?php require('template/header.phtml'); ?>
+
+<main class="container">
+
+    <a href="index.php" class="back-link">&larr; Back to Discover</a>
+
+    <div class="edit-profile-title">
+        <h1>Start a club</h1>
+        <p>Bring colleagues together around something you enjoy.</p>
+    </div>
+
+    <!-- Validation errors from the controller -->
+    <?php if (!empty($view->errors)) { ?>
+        <div class="form-errors" role="alert">
+            <ul>
+                <?php foreach ($view->errors as $error) { ?>
+                    <li><?php echo htmlspecialchars($error); ?></li>
+                <?php } ?>
+            </ul>
+        </div>
+    <?php } ?>
+
+    <form method="post" action="create_club.php" class="edit-profile-form">
+
+        <!-- Club details -->
+        <section class="panel edit-profile-panel">
+
+            <div class="edit-details-grid">
+
+                <div class="edit-form-group">
+                    <label for="name">Club name</label>
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           placeholder="e.g. Board Games Club"
+                           value="<?php echo htmlspecialchars($view->form['name']); ?>"
+                           maxlength="100"
+                           required>
+                    <small>Club names must be unique.</small>
+                </div>
+
+                <div class="edit-form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description"
+                              name="description"
+                              rows="5"
+                              maxlength="300"
+                              placeholder="What will you do, and who is it for?"
+                              required><?php echo htmlspecialchars($view->form['description']) ?></textarea>
+                    <small>Up to 300 characters.</small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Tags -->
+        <section class="panel edit-profile-panel">
+
+            <div class="edit-section-heading">
+                <h2>Tags</h2>
+                <p>Help colleagues find your club.</p>
+            </div>
+
+            <p class="edit-section-description">Choose one to three tags that fit.</p>
+
+            <div class="edit-interest-options">
+
+                <?php foreach ($view->availableTags as $tag) { ?>
+                    <label class="selectable-interest">
+                        <input type="checkbox"
+                               name="tags[]"
+                               value="<?php echo htmlspecialchars($tag); ?>"
+                            <?php if (in_array($tag, $view->form['tags'])) { echo "checked"; }?>>
+                        <span><?php echo htmlspecialchars($tag); ?></span>
+                    </label>
+                <?php } ?>
+            </div>
+
+        </section>
+
+        <!-- Create and cancel buttons -->
+        <section class="panel edit-profile-actions">
+
+            <p>You'll be the club leader and its first member.</p>
+
+            <div class="edit-action-buttons">
+                <a href="index.php" class="secondary-button">Cancel</a>
+                <button type="submit" name="createClub" class="primary-button">Create club</button>
+            </div>
+
+        </section>
+
+    </form>
+
+</main>
+
+<script>
+    //stops more than three tags being ticked
+    document.querySelectorAll('input[name="tags[]"]').forEach(function (box) {
+        box.addEventListener('change', function () {
+            var ticked = document.querySelectorAll('input[name="tags[]"]:checked').length;
+            if (ticked > 3) {
+                box.checked = false;
+            }
+        });
+    });
+</script>
+
+<?php require('template/footer.phtml'); ?>

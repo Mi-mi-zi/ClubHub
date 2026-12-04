@@ -49,9 +49,26 @@ class EventsDataSet {
             attendance WHERE user_id = :userId) AND e.starts_at >= :now ORDER BY e.starts_at");
             $statement->bindValue(':userId', $userId, PDO::PARAM_INT);
             $statement->bindValue(':now', date('Y-m-d H:i:s'), PDO::PARAM_STR);
-            $statement->execute();
-            return $this->makeEvents($statement);
 
+
+    }
+
+    public function createEvent($clubId, $title, $startsAt, $location, $capacity, $createdBy)
+    {
+        $statement = $this->_dbHandle->prepare(
+            "INSERT INTO events (club_id, title, starts_at, location, capacity, created_by)
+             VALUES (:clubId, :title, :startsAt, :location, :capacity, :createdBy)");
+        $statement->bindValue(':clubId', $clubId, PDO::PARAM_INT);
+        $statement->bindValue(':title', $title);
+        $statement->bindValue(':startsAt', $startsAt);
+        $statement->bindValue(':location', $location);
+        if ($capacity === null) {
+            $statement->bindValue(':capacity', null, PDO::PARAM_NULL);   // blank = no limit
+        } else {
+            $statement->bindValue(':capacity', $capacity, PDO::PARAM_INT);
+        }
+        $statement->bindValue(':createdBy', $createdBy, PDO::PARAM_INT);
+        $statement->execute();
     }
     protected function makeEvents($statement) {
         $dataSet = [];
