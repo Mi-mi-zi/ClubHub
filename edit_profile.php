@@ -17,7 +17,7 @@ if ($user === null) {
     exit;
 }
 
-
+$view->user = $user;
 
 //options shown as checkboxes
 $view->availableInterests = [ 'Sport and fitness', 'Games', 'Reading', 'Creative', 'Outdoors', 'Socials'];

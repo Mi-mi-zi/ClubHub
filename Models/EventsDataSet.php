@@ -42,6 +42,17 @@ class EventsDataSet {
         $statement->execute();
     }
 
+
+    public function fetchUserEvents($userId){
+        $statement = $this->_dbHandle->prepare(
+            $this->_select . " WHERE e.id IN (SELECT event_id FROM
+            attendance WHERE user_id = :userId) AND e.starts_at >= :now ORDER BY e.starts_at");
+            $statement->bindValue(':userId', $userId, PDO::PARAM_INT);
+            $statement->bindValue(':now', date('Y-m-d H:i:s'), PDO::PARAM_STR);
+            $statement->execute();
+            return $this->makeEvents($statement);
+
+    }
     protected function makeEvents($statement) {
         $dataSet = [];
         while ($row = $statement->fetch()) {
@@ -49,4 +60,6 @@ class EventsDataSet {
         }
         return $dataSet;
     }
+
+
 }
