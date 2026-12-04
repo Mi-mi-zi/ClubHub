@@ -44,8 +44,11 @@ CREATE TABLE messages (
 CREATE TABLE notifications (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id     INTEGER NOT NULL REFERENCES users(id),
-    event_id    INTEGER NOT NULL REFERENCES events(id),
+    type        TEXT NOT NULL CHECK (type IN ('club_created', 'event_created', 'event_updated', 'event_cancelled', 'message')),
+    club_id     INTEGER REFERENCES clubs(id),
+    event_id    INTEGER REFERENCES events(id) ON DELETE SET NULL,
     message     TEXT NOT NULL,
+    link        TEXT NOT NULL DEFAULT 'index.php',
     is_read     INTEGER NOT NULL DEFAULT 0,
     created_at  TEXT NOT NULL
 );

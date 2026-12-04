@@ -2415,3 +2415,194 @@ footer {
     background-color: #fff1f3;
     color: #b51e36;
 }
+
+/* ---------- Bell notifications dropdown ----------
+   Paste at the bottom of css/my-style.css.
+   Uses the same .nav-dropdown / .nav-dropdown-menu classes as "My clubs". */
+
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown-menu[hidden] {
+    display: none;
+}
+
+/* bell button */
+.notif-dropdown .notification {
+    position: relative;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+}
+
+.notif-dropdown .notification:hover,
+.notif-dropdown .notification[aria-expanded="true"] {
+    background: #fbe7ea;
+}
+
+/* red unread count */
+.notif-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: #9b1b30;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+}
+
+/* the panel - lines up with the bell's right edge */
+.notif-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: auto;
+    width: 360px;
+    max-height: 440px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    z-index: 100;
+    padding: 0;
+}
+
+.notif-menu {
+    /* ...what's already there... */
+    left: auto;
+    right: 0;
+    transform: none;
+}
+
+.notif-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 18px;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    background: #fff;
+}
+
+.notif-header strong {
+    font-size: 1rem;
+    color: #222;
+}
+
+.notif-header form {
+    margin: 0;
+}
+
+.notif-mark-read {
+    background: none;
+    border: none;
+    color: #9b1b30;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 0;
+}
+
+.notif-mark-read:hover {
+    text-decoration: underline;
+}
+
+/* one notification */
+.notif-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid #f2f2f2;
+    text-decoration: none;
+    color: #333;
+}
+
+.notif-item:last-child {
+    border-bottom: none;
+}
+
+.notif-item:hover {
+    background: #faf5f6;
+}
+
+.notif-unread {
+    background: #fdf2f4;
+}
+
+.notif-icon {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #fbe7ea;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.notif-event_cancelled .notif-icon {
+    background: #f3f3f3;
+    color: #9b1b30;
+    font-weight: 700;
+}
+
+.notif-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.notif-message {
+    font-size: 0.9rem;
+    line-height: 1.35;
+}
+
+.notif-unread .notif-message {
+    font-weight: 600;
+    color: #222;
+}
+
+.notif-time {
+    font-size: 0.78rem;
+    color: #888;
+}
+
+.notif-dot {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: #9b1b30;
+}
+
+.notif-empty {
+    padding: 28px 18px;
+    text-align: center;
+    color: #777;
+    margin: 0;
+}
+
+.nav-dropdown-menu {
+    display: none;
+}
+
+/* open while the button or anything inside the menu is clicked/focused */
+.nav-dropdown:focus-within .nav-dropdown-menu {
+    display: block;
+}

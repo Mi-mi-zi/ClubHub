@@ -3,6 +3,13 @@
  * shared header between all pages
  * <main> is closed in footer.phtml
  */
+require_once('Models/NotificationDataSet.php');
+
+$notificationDataSet = new NotificationDataSet();
+$view->notifications = $notificationDataSet->fetchNotifications($currentUserId);
+$view->unreadCount   = $notificationDataSet->countUnread($currentUserId);
+$view->returnTo      = basename($_SERVER['PHP_SELF']) .
+        (empty($_SERVER['QUERY_STRING']) ? '' : '?' . $_SERVER['QUERY_STRING']);
 ?>
 
 <!DOCTYPE html>
@@ -40,7 +47,7 @@
                 My clubs <span class="dropdown-arrow" aria-hidden="true">▾</span>
             </a>
 
-            <div class="nav-dropdown-menu" id="my-clubs-menu" hidden>
+            <div class="nav-dropdown-menu" id="my-clubs-menu">
                 <a href="member.php">Member</a>
                 <a href="leader.php">Leader</a>
             </div>
@@ -51,17 +58,61 @@
     </nav>
 
 
-
+    <!-- bell notif -->
     <div class="nav-right">
 
-        <!-- Notifications will be added later -->
+    <div class="nav-dropdown notif-dropdown">
         <button type="button"
-                class="notification"
-                aria-label="Notifications">
-
+                class="nav-dropdown-toggle notification"
+                aria-expanded="false"
+                aria-controls="notif-menu"
+                aria-label="Notifications<?php echo $view->unreadCount > 0 ? ', ' . $view->unreadCount . ' unread' : ''; ?>">
             🔔
-
+            <?php if ($view->unreadCount > 0) { ?>
+                <span class="notif-badge"><?php echo $view->unreadCount > 9 ? '9+' : $view->unreadCount; ?></span>
+            <?php } ?>
         </button>
+
+        <div class="nav-dropdown-menu notif-menu" id="notif-menu">
+
+            <div class="notif-header">
+                <strong>Notifications</strong>
+
+                <?php if ($view->unreadCount > 0) { ?>
+                    <form method="post" action="notification.php">
+                        <input type="hidden" name="returnTo" value="<?php echo htmlspecialchars($view->returnTo); ?>">
+                        <button type="submit" name="markAllRead" class="notif-mark-read">Mark all as read</button>
+                    </form>
+                <?php } ?>
+            </div>
+
+            <?php if (count($view->notifications) === 0) { ?>
+
+                <p class="notif-empty">You're all caught up.</p>
+
+            <?php } ?>
+
+            <?php foreach ($view->notifications as $notification) { ?>
+
+                <a href="notification.php?id=<?php echo $notification->getId(); ?>"
+                   class="notif-item notif-<?php echo $notification->getType(); ?><?php echo $notification->isRead() ? '' : ' notif-unread'; ?>">
+
+                    <span class="notif-icon" aria-hidden="true"><?php echo $notification->getIcon(); ?></span>
+
+                    <span class="notif-text">
+                    <span class="notif-message"><?php echo htmlspecialchars($notification->getMessage()); ?></span>
+                    <small class="notif-time"><?php echo $notification->getTimeAgo(); ?></small>
+                </span>
+
+                    <?php if (!$notification->isRead()) { ?>
+                        <span class="notif-dot" aria-label="Unread"></span>
+                    <?php } ?>
+                </a>
+
+            <?php } ?>
+
+        </div>
+    </div>
 
         <!-- User details will be displayed after login -->
         <a href="profile.php" class="profile">
