@@ -83,7 +83,6 @@ $clubs = [
     [2, 'Board Game Lunches', 'Quick games over lunch in the 4th-floor kitchen every Wednesday.',                     'Games',                               4],
     [3, 'Book Club',          'One book a month. Chat online and meet in person on the last Friday.',                 'Books',                               7],
     [4, 'Run Club',           '5k loops by the quays on Tuesday lunchtimes. Walkers welcome too.',                    'Sport and fitness',                   3],
-    [5, 'Coding Dojo',        'Practise katas in pairs. Any language, any level, non-developers welcome.',            'Tech',                                5],
     [6, 'Choir',              'Sing pop and classics together. No auditions, no experience needed.',                  'Music',                               6],
 ];
 $stmt = $db->prepare('INSERT INTO clubs (id, name, description, tags, leader_id, created_at) VALUES (?, ?, ?, ?, ?, ?)');
@@ -99,7 +98,6 @@ $memberships = [
     [4, 2], [1, 2], [5, 2], [8, 2],   // Board Games     (leader James)
     [7, 3], [6, 3],                   // Book Club       (leader Grace)
     [3, 4], [2, 4], [6, 4],           // Run Club        (leader Priya)
-    [5, 5], [8, 5],                   // Coding Dojo     (leader Aisha)
     [6, 6], [3, 6], [7, 6],           // Choir           (leader Daniel)
 ];
 $stmt = $db->prepare('INSERT INTO memberships (user_id, club_id, joined_at) VALUES (?, ?, ?)');

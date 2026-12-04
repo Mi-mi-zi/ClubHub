@@ -221,7 +221,7 @@ require("template/header.phtml");
                                    name="personal_tags[]"
                                    value="<?php echo htmlspecialchars($tag); ?>"
 
-                                    <?php if (in_array($tag, $view->form['person_tags'])) { echo 'checked'; } ?>>
+                                    <?php if (in_array($tag, $view->form['personal_tags'])) { echo 'checked'; } ?>>
 
                             <span>
 
@@ -248,7 +248,7 @@ require("template/header.phtml");
 
                 <div class="edit-action-buttons">
 
-                    <a href="profile.phtml"
+                    <a href="profile.php"
                        class="secondary-button">
 
                         Cancel

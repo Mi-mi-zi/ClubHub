@@ -3,6 +3,8 @@
 
 session_start();
 require_once('Models/ClubDataSet.php');
+require_once('Models/UserDataSet.php');
+
 
 // TEMP: no login yet, so pick a test user.
 // Default is Sarah (id 1). Add &as=2 to the URL to be Tom (the Climbing Club leader).
@@ -30,12 +32,15 @@ if ($club === null) {
 
 $view = new stdClass();
 $view->pageTitle = $club->getName();
-$view->user = $clubDataSet->fetchUser($userId);
+
 $view->club = $club;                                        // ClubData object
 $view->events = $clubDataSet->fetchUpcomingEvents($clubId);
 $view->messages = $clubDataSet->fetchMessages($clubId);
 $view->isMember = $club->isMember();
 $view->isLeader = ($club->getLeaderId() == $userId);
+
+$userDataSet = new UserDataSet();
+$view->user = $userDataSet->fetchUser($userId);
 
 require_once('Views/view_club.phtml'); // controller for the View club page
 
