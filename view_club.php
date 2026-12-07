@@ -15,6 +15,7 @@ if (isset($_SESSION['user_id'])) {
 }
 if (isset($_GET['as'])) {
     $userId = (int) $_GET['as'];
+    $_SESSION['user_id'] = $userId; //remembers the test use while clikcing around
 }
 
 // Which club to show, from the link e.g. view_club.php?id=1
@@ -30,7 +31,6 @@ if ($club === null) {
     exit('Club not found');
 }
 
-$currentUserId = $userId;
 $view = new stdClass();
 $view->pageTitle = $club->getName();
 
@@ -42,6 +42,9 @@ $view->isLeader = ($club->getLeaderId() == $userId);
 
 $userDataSet = new UserDataSet();
 $view->user = $userDataSet->fetchUser($userId);
+
+$currentUserId = $userId; //the shared header uses this for notfications
+$chat = $clubDataSet->fetchChat($club, $userId, 'view_club'); //US11 club chat
 
 require_once('Views/view_club.phtml'); // controller for the View club page
 
