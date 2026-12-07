@@ -40,8 +40,10 @@
                     <div class="member-buttons">
                         <a href="view_club.php?id=<?php echo $club->getId(); ?>" class="primary-button">See upcoming events</a>
 
-                        <form method="post" onsubmit="return confirm('Leave <?php echo htmlspecialchars(addslashes($club->getName())); ?>?');">
+<!--                        <form method="post" onsubmit="return confirm('Leave --><?php //echo htmlspecialchars(addslashes($club->getName())); ?>
+                            <form method="post" action="club_action.php" onsubmit="return confirm('Leave <?php echo htmlspecialchars(addslashes(($club->getName()))); ?>?');">
                             <input type="hidden" name="clubId" value="<?php echo $club->getId(); ?>">
+                                <input type="hidden" name="returnTo" value="member.php">
                             <button type="submit" name="leaveButton" class="secondary-button">Leave club</button>
                         </form>
                     </div>

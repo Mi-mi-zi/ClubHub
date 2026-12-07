@@ -14,6 +14,22 @@
         <p class="leader-error-message"><?php echo htmlspecialchars($errorMessage); ?></p>
     <?php } ?>
 
+
+    <!-- Club switch: only shown when this user leads more than one club -->
+    <?php if (count($ledClubs) > 1) { ?>
+        <form method="get" action="leader.php" class="club-switcher">
+            <label for="club-switch"><strong>Manage club:</strong></label>
+            <select id="club-switch" name="id" onchange="this.form.submit()">
+                <?php foreach ($ledClubs as $led) { ?>
+                    <option value="<?php echo (int) $led['id']; ?>"
+                            <?php if ((int) $led['id'] === (int) $club['id']) { echo 'selected'; } ?>>
+                            <?php echo htmlspecialchars($led['name']); ?>
+                    </option>
+                <?php } ?>
+            </select>
+        </form>
+    <?php } ?>
+
     <!-- Returns to the club page -->
     <a href="view_club.php?id=<?php echo (int) $club['id'];?>" class="back-link">
 

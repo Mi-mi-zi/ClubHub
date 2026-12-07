@@ -56,6 +56,12 @@ $club = [
 
 $events = $view->events;                                         // upcoming events from the database
 
+// where the Join / Leave buttons send the person back to
+$returnTo = basename(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+if (!empty($_SERVER['QUERY_STRING'])) {
+    $returnTo .= '?' . $_SERVER['QUERY_STRING'];
+}
+
 // messages: add the initials the page shows, and make user_id a number so the leader badge check works
 $messages = [];
 foreach ($view->messages as $row) {
@@ -211,27 +217,60 @@ foreach ($view->messages as $row) {
 
             </div>
 
-            <h2>Join this club</h2>
+<!--            <h2>Join this club</h2>-->
+<!---->
+<!--            <p>-->
+<!---->
+<!--                Meet new colleagues, attend events and-->
+<!--                take part in the conversation.-->
+<!---->
+<!--            </p>-->
+<!---->
+<!--            <button type="button" class="primary-button">-->
+<!---->
+<!--                + Join club-->
+<!---->
+<!--            </button>-->
+            <?php if ($view->isLeader) { ?>
+                <h2>You leader this club</h2>
 
-            <p>
+                <p>You can manage this club from your leader dashboard.</p>
 
-                Meet new colleagues, attend events and
-                take part in the conversation.
+            <?php } elseif ($view->isMember) { ?>
 
-            </p>
 
-            <button type="button" class="primary-button">
+                <h2>You're a member</h2>
+                <p> Attend events and take part in the conversation. </p>
 
-                + Join club
+                <!-- Leave: posts to club_action.php, which sends you back here -->
+                <form method="post" action="club_action.php" onsubmit="return confirm('Leave this club?');">
+                    <input type="hidden" name="clubId" value="<?php echo (int) $club['id']; ?>">
+                    <input type="hidden" name="returnTo" value="<?php echo htmlspecialchars($returnTo); ?>">
+                    <button type="submit" name="leaveButton" class="secondary-button">Leave club</button>
+                </form>
 
-            </button>
+            <?php } else { ?>
+                    <h2>Join this club</h2>
+
+                <p>Meet new colleagues, attend events and take part in the conversation.</p>
+
+                <!-- Join: posts to club_action.php, which sends you back here -->
+                <form method="post" action="club_action.php">
+                    <input type="hidden" name="clubId" value="<?php echo (int) $club['id']; ?>">
+                    <input type="hidden" name="returnTo" value="<?php echo htmlspecialchars($returnTo); ?>">
+                    <button type="submit" name="joinButton" class="primary-button">+ Join club</button>
+                </form>
+
 
             <small>All employees welcome</small>
+
+        <?php } ?>
 
         </section>
 
     </div>
 
+    <?php if (!$view->isMember && !$view->isLeader) { ?>
     <!-- Message shown to visitors -->
     <div class="visitor-message">
 
@@ -243,6 +282,7 @@ foreach ($view->messages as $row) {
         </p>
 
     </div>
+    <?php } ?>
 
     <!-- Chat on the left and upcoming events on the right -->
     <div class="club-bottom-section">
@@ -326,19 +366,20 @@ foreach ($view->messages as $row) {
 
             </div>
 
+            <?php if (!$view->isMember && !$view->isLeader) { ?>
             <!-- Visitors must join before posting -->
             <div class="chat-join-box">
 
                 <p>Join the club to post messages</p>
 
-                <button type="button" class="secondary-button">
-
-                    Join club
-
-                </button>
+               <form method="post" action="club_action.php">
+                   <input type="hidden" name="clubId" value="<?php echo (int) $club['id']; ?>">
+                   <input type="hidden" name="returnTo" value="<?php echo htmlspecialchars($returnTo); ?>">
+                   <button type="submit" name="joinButton" class="secondary-button">Join club</button>
+               </form>
 
             </div>
-
+            <?php } ?>
         </section>
 
         <!-- Upcoming events on the right -->
@@ -453,13 +494,34 @@ foreach ($view->messages as $row) {
                         </div>
 
                         <!-- Only members can attend -->
-                        <button type="button"
-                                class="rsvp-button" disabled>
+<!--                        <button type="button"-->
+<!--                                class="rsvp-button" disabled>-->
+<!---->
+<!--                            Join the club to attend-->
+<!---->
+<!--                        </button>-->
+                        <?php if ($view->isLeader) { ?>
 
-                            Join the club to attend
+                            <!-- The leader manages events from the leader dashboard -->
+                            <form method="get" action="leader.php">
+                                <input type="hidden" name="id" value="<?php echo (int) $club['id']; ?>">
+                                <button type="submit" class="rsvp-button">
+                                        Manage this event
+                                </button>
+                            </form>
+                        <?php } elseif ($view->isMember) { ?>
 
-                        </button>
+                            <!--Members can attend -->
+                            <button type="button" class="rsvp-button">
+                                Attend event
+                            </button>
+                        <?php } else { ?>
 
+                            <!-- Visitors must join first -->
+                            <button type="button" class="rsvp-button" disabled>
+                                Join the club to attend
+                            </button>
+                        <?php } ?>
                     </article>
 
                 <?php } ?>

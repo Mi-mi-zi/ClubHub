@@ -10,12 +10,15 @@ class UserData {
         $this->_department = $dbRow['department'];
         $this->_createdAt = $dbRow['created_at'];
 
+        //new columns: ?? keeps this working if a row has no value yet
         $this->_location = $dbRow['location'] ?? '';
         $this->_profilePicture = $dbRow['profile_picture'] ?? null;
 
+        //interests and personal tags are stored as comma separated text
         $this->_interests = $this->splitList($dbRow['interests']) ?? '';
-        $this->_vibeTags = $this->splitList($dbRow['vibeTags'] ?? '');
+        $this->_vibeTags = $this->splitList($dbRow['vibe_tags'] ?? '');
     }
+
 
     protected function splitList($text){
         if ($text === null || trim($text) === '') {
@@ -37,6 +40,7 @@ class UserData {
     // make initials from names
     public function getInitials() {
         $initials = '';
+        //explode() needs a separator (' '), an empty string throws an error
         foreach(explode(' ',trim($this->_name)) as $part){
             if ($part !== '') {
                 $initials .= strtoupper(substr($part, 0, 1));
