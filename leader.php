@@ -4,7 +4,7 @@
  * leader.php - Club leader dashboard (controller)
  * URL: leader.php?id=1
  *
- * only the club's leader can open thispage
+ * only the club's leader can open this page
  * handles two forms that post back to this page
  * action = update_club ->US13 edit club details
  * action = create_event ->US14 plan an event
@@ -13,23 +13,11 @@
  * */
 
 session_start();
+require_once('current_user.php');
 require_once('Models/ClubDataSet.php');
 require_once('Models/EventsDataSet.php');
 require_once('Models/UserDataSet.php');
 
-//TEMP: no login yet, so pick a test user
-// Defeault is Tom (id 2, leader of Climbing Club). Add &as=1 to the URL to test as Sarah (not a leader)
-//Replace these lines with Auth::requireLogin() once Auth.php exists
-
-$userId = 1;
-if (isset($_SESSION['user_id'])) {
-    $userId = (int) $_SESSION['user_id'];
-}
-if (isset($_GET['as'])) {
-    $userId = (int) $_GET['as'];
-}
-
-$currentUserId = $userId;   // the shared header.phtml reads $currentUserId
 
 //which club: (from the link, or from the hidden field when a form is submitted
 $clubId = 0;
@@ -43,9 +31,6 @@ if (isset($_POST['club_id'])){
 $clubDataSet = new ClubDataSet();
 $eventsDataSet = new EventsDataSet();
 
-//if ($clubId === 0){
-//    $clubId = $clubDataSet->fetchLedClubId($userId);
-//}
 
 $ledClubs = $clubDataSet->fetchLedClubs($userId);
 if (count($ledClubs) === 0) {
@@ -70,10 +55,6 @@ if($clubData->getLeaderId() != $userId){
     http_response_code(403);
     exit('Only the club leader can manage this club');
 }
-//TEMP: leader check switche doff so anyone can see the dashboard while we build it
-//Turn this back on befire merging or the demo (Set to true)
-//$checkLeader = true;
-//
 
 //Handles the forms (POST), then redirect back so a refresh doesn't resubmit
 if ($_SERVER['REQUEST_METHOD'] === 'POST'){
@@ -133,9 +114,59 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
             $startsAt->setTimeZone(new DateTimeZone('UTC'));
             $eventsDataSet->createEvent($clubId, $title, $startsAt->format('Y-m-d H:i:s'),
                 $location, $capacity, $userId);
-            $_SESSION['flash_success'] = 'Event "' . $title . '"created.';
+            $_SESSION['flash_success'] = 'Event "' . $title . '" created.';
         }
     }
+
+    //edit or cancel an existing event
+    if ($action === 'update_event' || $action === 'cancel_event') {
+        $eventId = (int) ($_POST['event_id'] ?? 0 );
+        $existing = $eventsDataSet->fetchEvent($eventId);
+
+        // the event must belong to the club this leader runs
+        if ($existing === null || (int) $existing['club_id'] !== (int) $clubId) {
+            $_SESSION['flash_error'] = 'That event could not be found.';
+
+        } elseif ($action === 'cancel_event') {
+            $eventsDataSet->notifyAttendees($eventId, 'event_cancelled',
+                'The event "' . $existing['title'] . '" has been cancelled.',
+                'view_club.php?id=' . $clubId, $userId);
+            $eventsDataSet->cancelEvent($eventId);
+            $_SESSION['flash_success'] = 'Event "' . $existing['title'] . '" cancelled.';
+
+        } else {
+            $title = trim($_POST['title'] ?? '');
+            $location = trim($_POST['location'] ?? '');
+            $capacity = null;
+            if (isset($_POST['capacity']) && $_POST['capacity'] !== '') {
+                $capacity = (int) $_POST['capacity'];
+            }
+            $startsAt = DateTime::createFromFormat('Y-m-d H:i',
+                ($_POST['event_date'] ?? '') . ' ' . ($_POST['event_time'] ?? ''),
+                new DateTimeZone('Europe/London'));
+
+            if ($title === '' || $location === '') {
+                $_SESSION['flash_error'] = 'Event name and location are required.';
+            } elseif ($startsAt === false) {
+                $_SESSION['flash_error'] = 'Please enter a valid date and time.';
+            } elseif ($startsAt <= new DateTime('now', new DateTimeZone('Europe/London'))) {
+                $_SESSION['flash_error'] = 'The event must be in the future.';
+            } elseif ($capacity !== null && $capacity < (int) $existing['going']) {
+                $_SESSION['flash_error'] = $existing['going'] . ' people have already registered.';
+            } elseif ($capacity !== null && $capacity < 1) {
+                $_SESSION['flash_error'] = 'Capacity must be 1 or more, or left blank for no limit.';
+            } else {
+                $startsAt->setTimeZone(new DateTimeZone('UTC'));
+                $eventsDataSet->updateEvent($eventId, $title, $startsAt->format('Y-m-d H:i:s'),
+                    $location, $capacity);
+                $eventsDataSet->notifyAttendees($eventId, 'event_updated',
+                    'The event "' . $title . '" has been updated.',
+                    'view_club.php?id=' . $clubId, $userId);
+                $_SESSION['flash_success'] = 'Event "' . $title . '" updated.';
+            }
+        }
+    }
+
     header('Location: leader.php?id=' . $clubId);
     exit;
 }
@@ -165,6 +196,7 @@ foreach ($eventsDataSet->fetchClubEvents($clubId) as $event){
         'location' => $event->getLocation(),
         'capacity' => $event->getCapacity(),
         'going' => $event->getGoing(),
+        'attendees' => $eventsDataSet->fetchAttendees($event->getId()),
     ];
 }
 
@@ -188,7 +220,6 @@ $view->pageTitle = 'Manage ' . $club['name'];
 $view->activePage = 'leader';
 $userDataSet = new UserDataSet();
 $view->user = $userDataSet->fetchUser($userId);
-$chat = $clubDataSet->fetchChat($clubData, $userId, 'leader');
 
 
 //US11: club chat at the bottom of the dashboard (fetchChat needs the ClubData object)

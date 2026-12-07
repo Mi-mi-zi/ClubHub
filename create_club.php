@@ -1,17 +1,9 @@
 
 <?php
 session_start();
-
+require_once('current_user.php');
 require_once('Models/ClubDataSet.php');
 require_once('Models/UserDataSet.php');
-
-$currentUserId = 1;
-if (isset($_SESSION['user_id'])) {
-    $currentUserId = (int)$_SESSION['user_id'];
-}
-if (isset($_GET['as'])) {
-    $currentUserId = (int)$_GET['as'];
-}
 
 $clubDataSet = new ClubDataSet();
 $userDataSet = new UserDataSet();

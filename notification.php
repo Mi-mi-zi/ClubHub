@@ -5,10 +5,10 @@
  *  - POST markAllRead        marks every notification read, then goes back
  */
 session_start();
+require_once('current_user.php');
 require_once('Models/NotificationDataSet.php');
 
-// no login so use a fixed user for now
-$currentUserId = 1;
+
 
 $notificationDataSet = new NotificationDataSet();
 

@@ -203,6 +203,9 @@ a.profile {
     background-color: white;
     border-color: white;
     color: #991b30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .welcome-actions .primary-button:hover {
@@ -1393,6 +1396,15 @@ footer {
         margin-top: 13px;
     }
 
+    .join-club-panel.is-member .join-club-icon {
+        background: #d1e7dd;
+        color: #198754;
+    }
+
+    .join-club-panel.is-member h2 {
+        color: #198754;
+    }
+
 
     /* Message for visitors */
 
@@ -1957,7 +1969,6 @@ footer {
     margin-top: 13px;
 }
 
-
 /* Message for visitors */
 
 .visitor-message {
@@ -2149,19 +2160,55 @@ footer {
 }
 
 
-/* Disabled RSVP button for visitors */
-
-.rsvp-button {
+/* RSVP buttons on the View club events panel */
+.club-event-card form {
+    margin: 0;
     width: 100%;
-    padding: 11px;
-    margin-top: 15px;
-    background-color: #f1f1f1;
-    color: #666666;
-    border: 1px solid #dddddd;
-    border-radius: 7px;
-    cursor: not-allowed;
 }
 
+.rsvp-button:not(:disabled) {
+    background: #9b1b30;
+    color: #fff;
+    border-color: #9b1b30;
+    cursor: pointer;
+}
+
+.rsvp-button.going {
+    background: #d1e7dd;
+    color: #198754;
+    border-color: #198754;
+}
+
+/* Leader: event edit / attendee panels */
+.leader-event-actions form {
+    margin: 0;
+}
+
+.leader-event-panel {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e5e5;
+}
+
+.leader-attendee-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.leader-attendee-list li {
+    padding: 0.4rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.leader-event-actions .secondary-button,
+.leader-event-actions .leader-remove-button {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+}
 
 /* Layout for tablets and smaller laptops */
 
@@ -4105,6 +4152,473 @@ a.primary-button {
     color: #991b30;
 }
 
+/* ---------- quick message (toast) ---------- */
+.toast {
+    position: fixed;                 /* stays in place even when scrolling */
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);     /* centres it horizontally */
+    background: #9b1b30;
+    color: #fff;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    pointer-events: none;            /* can't be clicked, so it never gets in the way */
+    animation: toast-show 3.5s ease forwards;
+}
+
+/* events page*/
+/* My events welcome banner */
+
+.events-heading {
+    background-color: #991b30;
+    border-radius: 15px;
+    padding: 40px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    color: white;
+}
+
+.events-heading-content {
+    flex: 1;
+}
+
+.events-heading-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #f6cbd2;
+    margin: 0 0 16px;
+}
+
+.events-heading h1 {
+    color: white;
+    font-size: 36px;
+    margin: 0 0 12px;
+}
+
+.events-heading-description {
+    color: #ffe7eb;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.events-heading-icon {
+    color: white;
+    opacity: 0.65;
+    flex-shrink: 0;
+    margin-right: 15px;
+}
+
+@media screen and (max-width: 650px) {
+
+    .events-heading {
+        padding: 25px;
+        gap: 15px;
+    }
+
+    .events-heading h1 {
+        font-size: 28px;
+    }
+
+    .events-heading-icon {
+        display: none;
+    }
+
+    .events-heading-label {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+}
+
+
+
+
+
+/* Event filter tabs */
+
+.events-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.events-tab {
+    display: inline-block;
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 25px;
+    padding: 11px 18px;
+    color: #454545;
+    font-size: 13px;
+}
+
+.events-tab:hover {
+    background-color: #fff1f3;
+    color: #991b30;
+}
+
+.events-tab.active {
+    background-color: #991b30;
+    border-color: #991b30;
+    color: white;
+    font-weight: bold;
+}
+
+
+/* Events and calendar layout */
+
+.events-layout {
+    display: grid;
+    grid-template-columns: 1.85fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.events-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.events-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+
+/* Individual event card */
+
+.my-event-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 13px;
+    padding: 24px;
+}
+
+
+/* Event date box */
+
+.my-event-date {
+    width: 75px;
+    min-width: 75px;
+    min-height: 85px;
+    background-color: #fae9ec;
+    color: #991b30;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+.my-event-date small {
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.my-event-date strong {
+    font-size: 28px;
+    margin: 4px 0;
+}
+
+.my-event-date.going-date {
+    background-color: #991b30;
+    color: white;
+}
+
+
+/* Event information */
+
+.my-event-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.my-event-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.my-event-club {
+    color: #991b30;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.my-event-content h2 {
+    color: #292929;
+    font-size: 21px;
+    line-height: 1.4;
+    margin: 0 0 8px;
+}
+
+.my-event-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    color: #666666;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* Event attendance status */
+
+.event-going-status {
+    background-color: #fae9ec;
+    color: #991b30;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.event-full-status {
+    background-color: #eeeeee;
+    color: #666666;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+
+/* Event action buttons */
+
+.my-event-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.my-event-actions form {
+    margin: 0;
+}
+
+.my-event-actions button,
+.my-event-actions summary {
+    padding: 12px 18px;
+    font-size: 13px;
+}
+
+.event-full-button {
+    background-color: #f1f1f1;
+    color: #777777;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: not-allowed;
+}
+
+
+/* Add to calendar dropdown */
+
+.calendar-dropdown {
+    position: relative;
+}
+
+.calendar-dropdown summary {
+    list-style: none;
+    cursor: pointer;
+    text-align: center;
+}
+
+.calendar-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.calendar-dropdown[open] summary {
+    background-color: #fae9ec;
+}
+
+.calendar-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 235px;
+    max-width: 75vw;
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    z-index: 10;
+    overflow: hidden;
+}
+
+.calendar-dropdown-menu a {
+    display: block;
+    padding: 13px 16px;
+    color: #292929;
+    font-size: 14px;
+}
+
+.calendar-dropdown-menu a:hover {
+    background-color: #fff1f3;
+}
+
+.calendar-dropdown-menu a:last-child {
+    border-top: 1px solid #eeeeee;
+}
+
+.calendar-dropdown-menu small {
+    display: block;
+    color: #777777;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+
+/* Monthly calendar */
+
+.events-calendar {
+    padding: 23px;
+}
+
+.calendar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.calendar-heading h2 {
+    color: #292929;
+    font-size: 19px;
+    margin: 0;
+    text-align: center;
+}
+
+.calendar-arrow {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e5e5e5;
+    border-radius: 50%;
+    color: #991b30;
+    font-size: 22px;
+}
+
+.calendar-arrow:hover {
+    background-color: #fae9ec;
+}
+
+
+/* Calendar grid */
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    justify-items: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.calendar-weekday {
+    color: #666666;
+    font-size: 10px;
+    font-weight: bold;
+    padding-bottom: 10px;
+}
+
+.calendar-day {
+    width: 100%;
+    max-width: 40px;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 13px;
+    color: #292929;
+}
+
+.calendar-day.other-month {
+    color: #b5b5b5;
+}
+
+.calendar-event {
+    background-color: #fae9ec;
+    color: #991b30;
+    font-weight: bold;
+}
+
+.calendar-going {
+    background-color: #991b30;
+    color: white;
+    font-weight: bold;
+}
+
+.calendar-today {
+    border: 2px solid #991b30;
+    font-weight: bold;
+}
+
+
+/* Calendar colour guide */
+
+.calendar-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 15px;
+    margin-top: 25px;
+    padding-top: 17px;
+    border-top: 1px solid #eeeeee;
+}
+
+.calendar-legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #666666;
+    font-size: 11px;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.legend-going {
+    background-color: #991b30;
+}
+
+.legend-event {
+    background-color: #fae9ec;
+    border: 1px solid #edcbd2;
+}
+
+.legend-today {
+    border: 2px solid #991b30;
+}
+
 
 /* Layout for smaller laptops and tablets */
 
@@ -4167,6 +4681,7 @@ a.primary-button {
     .leader-member-table {
         min-width: 600px;
     }
+
 
 }
 

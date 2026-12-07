@@ -4,11 +4,10 @@
  * It does the join/leave actions, then sends the person back to the page they came from
  */
 session_start();
-
+require_once('current_user.php');
 require_once('Models/ClubDataSet.php');
 
-//fixed user
-$currentUserId = 1;
+
 
 //only accept form posts (someone typing the address just goes home)
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
@@ -20,8 +19,8 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 function safeReturn($url)
 {
     //must look like 'page.php'
-    if ($url === '' || preg_match('#^[a-zA-Z0-9_\-./?=&%+\[\]]+#', $url) !== 1
-    || strpos($url, '//') !== false || $url[0] === '/') {
+    if ($url === '' || preg_match('#^[a-zA-Z0-9_\-./?=&%+\[\]]+$#', $url) !== 1
+        || strpos($url, '//') !== false || $url[0] === '/') {
         return 'index.php';
     }
     return $url;
@@ -40,14 +39,18 @@ if ($club !== null) {
     //JOIN: only if they are not a member (stops double joins)
     if (isset($_POST['joinButton']) && !$club->isMember()) {
         $clubDataSet->joinClub($clubId, $currentUserId);
+
+        $_SESSION['toast'] = "You've joined " . $club->getName();
     }
 
     //LEAVE: only if they are a member, leader cannot leave their own club - needs to transfer ownership
     if (isset($_POST['leaveButton']) && $club->isMember()
-        && $club->getLeaderId() !== $currentUserId) {
+        && $club->getLeaderId() != $currentUserId) {
         $clubDataSet->leaveClub($clubId, $currentUserId);
+
+        $_SESSION['toast'] = "You've left " . $club->getName();
     }
 
 }
- header('Location: ' . $returnTo);
+header('Location: ' . $returnTo);
 exit;

@@ -1,7 +1,7 @@
 <?php
 
 session_start();
-
+require_once('current_user.php');
 require_once("Models/UserDataSet.php");
 require_once("Models/ClubDataSet.php");
 require_once("Models/EventsDataSet.php");
@@ -11,7 +11,7 @@ $view = new stdClass();
 $view->pageTitle = "My Profile";
 $view->activePage = "profile";
 
-$currentUserId = 1;
+
 
 $userDataSet = new UserDataSet();
 $clubDataSet = new ClubDataSet();

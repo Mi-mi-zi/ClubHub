@@ -4,6 +4,19 @@ require("template/header.phtml");
 
 // Club information taken from the database
 
+$clubObject = $view->club;
+
+//Is the chosen user this club's leader?
+$isLeader = $club->getLeaderId() == $chat['userId'];
+
+$isMember = $clubObject->isMember();
+
+$leaderUser = (new UserDataSet())->fetchUser($clubObject->getLeaderId());
+$leaderDepartment = '';
+if ($leaderUser !== null) {
+    $leaderDepartment = $leaderUser->getDepartment();
+}
+
 //icon for each club (Bootstrap Icons, no image in the database)
 $images = [
         1 => ['climbing', 'bi-person-arms-up'],
@@ -20,8 +33,17 @@ if (isset($images[$club->getId()])){
     $imageIcon = $images[$club->getId()][1];
 }
 
-//Is the chosen user this club's leader?
-$isLeader = $club->getLeaderId() == $chat['userId'];
+
+
+$events = $view->events;
+require_once('Models/EventsDataSet.php');
+$goingIds = (new EventsDataSet())->fetchGoingEventIds($chat['userId']);
+
+
+$returnTo = basename(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+if (!empty($_SERVER['QUERY_STRING'])) {
+    $returnTo .= '?' . $_SERVER['QUERY_STRING'];
+}
 
 ?>
 
@@ -156,7 +178,7 @@ $isLeader = $club->getLeaderId() == $chat['userId'];
             </section>
 
             <!-- Separate card for joining the club -->
-            <section class="join-club-panel">
+            <section class="join-club-panel <?php echo ($isMember && !$isLeader) ? 'is-member' : ''; ?>">
 
                 <div class="join-club-icon" aria-hidden="true">
 
@@ -175,19 +197,22 @@ $isLeader = $club->getLeaderId() == $chat['userId'];
 
                 <h2>You're a member</h2>
                 <p>Take part in the chat and sign up to events.</p>
-                <form method="post" action="leave.php">
-                    <input type="hidden" name="club_id" value="<?php echo (int) $club->getId(); ?>">
-                    <input type="hidden" name="as" value="<?php echo (int) $chat['userId']; ?>">
-                    <button type='submit' class='secondary-button'>Leave club</button>
-                </form>
+                   <!-- opens the pop up and says which club was clicked -->
+                   <button type="button"
+                           class="secondary-button leave-open"
+                           data-club-id="<?php echo $club->getId(); ?>"
+                           data-club-name="<?php echo htmlspecialchars($club->getName()); ?>"
+                           data-return-to="<?php echo htmlspecialchars($returnTo); ?>">
+                       Leave Club
+                   </button>
                 
                 <?php } else { ?>
                 <h2>Join this club</h2>
                 <p>Meet new colleagues, attend events and take part in the conversation.</p>
-                <form method="post" action="join.php">
-                    <input type="hidden" name="club_id" value="<?php echo (int) $club->getId(); ?>">
-                    <input type="hidden" name="as" value="<?php echo (int) $chat['userId']; ?>">
-                    <button type="submit" class="primary-button">+ Join club</button>
+                <form method="post" action="club_action.php">
+                    <input type="hidden" name="clubId" value="<?php echo (int) $club->getId(); ?>">
+                    <input type="hidden" name="returnTo" value="<?php echo htmlspecialchars($returnTo); ?>">
+                    <button type="submit" name="joinButton" class="primary-button">+ Join club</button>
                 </form>
                 <small>All employees welcome</small>
             <?php } ?>
@@ -332,10 +357,36 @@ $isLeader = $club->getLeaderId() == $chat['userId'];
                             </div>
 
                             <!-- Only members can attend -->
-                            <?php if ($chat['canPost']) { ?>
-                            <button type="button" class="rsvp-button" disabled>RSVP coming soon</button>
-                            <?php } else { ?>
+                            <?php
+                                $isGoing = in_array((int) $event['id'], $goingIds, true);
+                                $isFull = $event['capacity'] !== null && (int) $event['going'] >= (int) $event['capacity']; ?>
+                            <?php if (!$chat['canPost']) { ?>
+
                                 <button type="button" class="rsvp-button" disabled>Join the club to attend</button>
+
+                            <?php } elseif ($isLeader) { ?>
+
+                                    <button type="button" class="rsvp-button" disabled>You're hosting this event</button>
+
+                            <?php } elseif ($isGoing) { ?>
+
+                                    <form method="post" action="event_action.php">
+                                        <input type="hidden" name="eventId" value="<?php echo (int) $event['id']; ?>">
+                                        <input type="hidden" name="returnTo" value="<?php echo htmlspecialchars($returnTo); ?>">
+                                        <button type="submit" name="cancelAttendance" class="rsvp-button going">You've Registered · Cancel</button>
+                                    </form>
+
+                            <?php } elseif ($isFull) { ?>
+
+                            <button type="button" class="rsvp-button" disabled>Fully booked</button>
+
+                            <?php } else { ?>
+
+                                <form method="post" action="event_action.php">
+                                    <input type="hidden" name="eventId" value="<?php echo (int) $event['id']; ?>">
+                                    <input type="hidden" name="returnTo" value="<?php echo htmlspecialchars($returnTo); ?>">
+                                    <button type="submit" name="attendEvent" class="rsvp-button">I'm going</button>
+                                </form>
                             <?php } ?>
 
                         </article>

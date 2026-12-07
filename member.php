@@ -5,32 +5,19 @@
  */
 
 session_start();
+require_once('current_user.php');
 require_once('Models/ClubDataSet.php');
 require_once('Models/UserDataSet.php');
 
 $view = new stdClass();
 $view->pageTitle = "Member";
-$view->activePage = "myclubs";
+$view->activePage = "my clubs";
 
-// no login so user a fixed user for now
-$currentUserId = 1;
+
 
 $userDataSet = new UserDataSet();
 $clubDataSet = new ClubDataSet();
 
-// leave button
-//if (isset($_POST['leaveButton'])) {
-//    $club = $clubDataSet->fetchClub((int)$_POST['clubId'], $currentUserId);
-//
-//    // only leave if the club exists, if theyre in it, and if they arent leader
-//    if ($club !== null && $club->isMember() && $club->getLeaderId() !== $currentUserId) {
-//        $clubDataSet->leaveClub($club->getId(), $currentUserId);
-//    }
-//
-//    // reload so the club leaves the list
-//    header('Location: member.php');
-//    exit;
-//}
 
 // for the header
 $view->user = $userDataSet->fetchUser($currentUserId);

@@ -118,11 +118,18 @@
 <?php } else { ?>
     <!--Visitors must join before posting-->
     <div class="chat-join-box">
+<!-- the page address to come back to after joining -->
+        <?php
+        $joinReturnTo = basename(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+        if (!empty($_SERVER['QUERY_STRING'])) {
+            $joinReturnTo .= '?' . $_SERVER['QUERY_STRING'];
+        } ?>
+
         <p>Join the club to post messages</p>
-        <form method="post" action="join.php">
-            <input type="hidden" name="club_id" value="<?php echo (int) $chat['clubId']; ?>">
-            <input type="hidden" name="as" value="<?php echo (int) $chat['userId']; ?>">
-            <button type="submit" class="secondary-button">Join club</button>
+        <form method="post" action="club_action.php">
+            <input type="hidden" name="clubId" value="<?php echo (int) $chat['clubId']; ?>">
+            <input type="hidden" name="returnTo" value="<?php echo htmlspecialchars($joinReturnTo); ?>">
+            <button type="submit" name="joinButton" class="secondary-button">Join club</button>
         </form>
     </div>
 <?php } ?>
@@ -132,7 +139,7 @@
         <script>
             //start at the bottom, where the newest message is
             var chatBox = document.querySelector('.chat-messages');
-            chatBoc.scrollTop = chatBox.scrollHeight;
+            chatBox.scrollTop = chatBox.scrollHeight;
             setInterval(function (){
                 fetch(window.location.href)
                     .then(function (response) { return response.text(); })

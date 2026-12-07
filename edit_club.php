@@ -2,16 +2,14 @@
 // Controller for the edit club page
 
 session_start();                                            // lets us read the session
-
+require_once('current_user.php');
 require_once('Models/ClubDataSet.php');                     // the clubs
 require_once('Models/UserDataSet.php');                     // the user (the header shows their initials)
 
 // Retrieves the club ID
 $clubId = (int) ($_GET['id'] ?? 0);                         // from the link edit_club.php?id=1, or 0 if there isn't one
 
-// Temporary test user until login is connected
-$userId = $_SESSION['user_id'] ?? 2;                        // user 2 (Tom) leads Climbing Club
-$currentUserId = $userId;                                   // the shared header reads this name, so give it the same value
+                                // the shared header reads this name, so give it the same value
 
 $clubDataSet = new ClubDataSet();                           // talks to the clubs in the database
 $userDataSet = new UserDataSet();                           // talks to the users in the database
