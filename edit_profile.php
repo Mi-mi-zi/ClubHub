@@ -1,4 +1,11 @@
 <?php
+/*
+ * Controller for edit profile page
+ * It runs in two situations:
+ * 1. user opens the page (a GET request) - shows the form with their saved details
+ * 2. user presses 'save changes' (a POST) - checks the form, saves it then reloads the page
+ */
+
 session_start();
 
 require_once('Models/UserDataSet.php');
@@ -7,10 +14,11 @@ $view = new stdClass();
 $view->pageTitle = 'Edit Profile';
 $view->activePage = 'profile';
 
-$currentUserId = 3;
+$currentUserId = 1;
 
 $userDataSet = new UserDataSet();
 
+//loads the user from the database - null if they don't exist
 $user = $userDataSet->fetchUser($currentUserId);
 if ($user === null) {
     header('Location: index.php');
@@ -20,7 +28,7 @@ if ($user === null) {
 $view->user = $user;
 
 //options shown as checkboxes
-$view->availableInterests = [ 'Sport and fitness', 'Games', 'Reading', 'Creative', 'Outdoors', 'Socials'];
+$view->availableInterests = [ 'Sport and fitness', 'Games', 'Reading', 'Creative', 'Outdoors', 'Social'];
 
 $view->availableTags = ['Easy-going', 'Creative', 'Competitive', 'Coffee lover', 'Adventurous',
     'Introvert', 'Extrovert', 'Team player', 'Early bird', 'Night owl',
@@ -45,6 +53,8 @@ $view->saved = isset($_GET['saved']);
 
 //save button
 if (isset($_POST['saveProfile'])) {
+
+    //?? '' means 'use an empty string if the field wasn't sent'
     $name = trim($_POST['name']) ?? '';
     $location = trim($_POST['location']) ?? '';
 
@@ -62,6 +72,7 @@ if (isset($_POST['saveProfile'])) {
     } elseif (mb_strlen($name) > 100) {
         $view->errors[] = 'Your name is too long.';
     }
+
     if (mb_strlen($location) > 100) {
         $view->errors[] = 'Your location is too long.';
     }

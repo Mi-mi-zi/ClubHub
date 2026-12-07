@@ -3,17 +3,17 @@ require_once('Models/Database.php');
 require_once('Models/UserData.php');
 
 class UserDataSet {
-    protected $_bdHandle, $_dbInstance;
+    protected $_dbHandle, $_dbInstance;
 
     public function __construct() {
         $this->_dbInstance = Database::getInstance();
-        $this->_bdHandle = $this->_dbInstance->getdbConnection();
+        $this->_dbHandle = $this->_dbInstance->getdbConnection();
     }
 
     //one user by id, null if they don't exist
     public function fetchUser($userId)
     {
-        $statement = $this->_bdHandle->prepare("SELECT * FROM users WHERE id = ?");
+        $statement = $this->_dbHandle->prepare("SELECT * FROM users WHERE id = ?");
         $statement-> execute([$userId]);
         $row = $statement -> fetch();
 
@@ -22,7 +22,7 @@ class UserDataSet {
 
     //Every user, sorted by name
     public function fetchAllUsers() {
-        $statement = $this->_bdHandle->prepare("SELECT * FROM users ORDER BY name");
+        $statement = $this->_dbHandle->prepare("SELECT * FROM users ORDER BY name");
         $statement-> execute();
 
         $dataSet = [];
@@ -44,7 +44,7 @@ class UserDataSet {
         }
         $sql .= " WHERE id = :userId";
 
-        $statement = $this->_bdHandle->prepare($sql);
+        $statement = $this->_dbHandle->prepare($sql);
         $statement->bindValue(':name', $name);
         $statement->bindValue(':location', $location);
         $statement->bindValue(':interests', implode(',', $interests));

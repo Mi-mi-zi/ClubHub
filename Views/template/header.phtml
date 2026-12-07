@@ -27,6 +27,10 @@ $view->returnTo      = basename($_SERVER['PHP_SELF']) .
     <link rel="stylesheet" href="css/my-style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
+    <!-- Browser tab icon -->
+    <link rel="icon" href="images/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png">
+
 </head>
 
 <body>
@@ -44,7 +48,7 @@ $view->returnTo      = basename($_SERVER['PHP_SELF']) .
         <a href="index.php" class="<?php if (($view->activePage ?? '') === 'discover') { echo 'active'; } ?>">Discover</a>
 
         <div class="nav-dropdown">
-            <a href="member.php" class="nav-dropdown-toggle <?php if (in_array($view->activePage ?? '', ['member', 'leader'])) { echo 'active'; } ?>">
+            <a href="#" role="button" aria-haspopup="true" onclick="return false;" class="nav-dropdown-toggle <?php if (in_array($view->activePage ?? '', ['member', 'leader'])) { echo 'active'; } ?>">
                 My clubs <span class="dropdown-arrow" aria-hidden="true">▾</span>
             </a>
 

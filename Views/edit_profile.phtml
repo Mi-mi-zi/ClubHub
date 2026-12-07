@@ -7,9 +7,7 @@ require("template/header.phtml");
 
         <!-- Returns to the profile page -->
         <a href="profile.php" class="back-link">
-
             &larr; Back to my profile
-
         </a>
 
         <!-- Page heading -->
@@ -27,10 +25,31 @@ require("template/header.phtml");
 
         <!-- Saved message -->
         <?php if ($view->saved) { ?>
-            <p class="form-success" role="status">Profile saved.</p>
+                <style>
+                    /*pop-up fixed to the top right of the screen */
+                    .save-toast {
+                        position: fixed; top: 24px; z-index: 9999;
+                        background: #1e7b3a; color: #fff; padding: 16px 24px;
+                        border-radius: 12px; font-weight: 700;
+                        box-shadow: 0 6px 20px rgba(0,0,0,0,25);
+                        transition: opacity 0.4s;
+                    }
+                </style>
+            <div class="save-toast" id="save-toast" role="status">
+                &#10003; Your changes have been saved.
+            </div>
+            <script>
+                //fade the message out after 3 seconds
+                setTimeout(function () {
+                    var toast = document.getElementById('save-toast');
+                    toast.style.opacity = '0';
+                    setTimeout(function () {toast.remove(); }, 400);
+                }, 3000);
+            </script>
+<!--            <p class="form-success" role="status">Profile saved.</p>-->
         <?php } ?>
 
-        <!-- Validatation errors from the controller -->
+        <!-- Validation errors from the controller -->
         <?php if (!empty($view->errors)) { ?>
             <div class="form-errors" role="alert">
                 <ul>
@@ -41,7 +60,7 @@ require("template/header.phtml");
             </div>
         <?php } ?>
 
-        <!-- Form will be connected to the controller -->
+        <!-- Form posts back to edit_profile.php, which saves it -->
         <form method="post"
               action="edit_profile.php"
               enctype="multipart/form-data"
@@ -177,7 +196,7 @@ require("template/header.phtml");
                                    name="interests[]"
                                    value="<?php echo htmlspecialchars($interest); ?>"
 
-                                    <?php if (in_array($interest, $view->form['interests'])) { echo 'checked'; } ?>
+                                    <?php if (in_array($interest, $view->form['interests'])) { echo 'checked'; } ?>>
 
                                 <span>
 
@@ -296,7 +315,7 @@ require("template/header.phtml");
     </main>
 
 <script>
-    //stops more than 4 personal tags being ticked
+    //stops more than 5 personal tags being ticked
     var tagBoxes = document.querySelectorAll('input[name="personal_tags[]"]');
     tagBoxes.forEach(function (box) {
         box.addEventListener('change', function () {
