@@ -1,4 +1,3 @@
-
 <?php
 
 /*
@@ -189,5 +188,10 @@ $view->pageTitle = 'Manage ' . $club['name'];
 $view->activePage = 'leader';
 $userDataSet = new UserDataSet();
 $view->user = $userDataSet->fetchUser($userId);
+$chat = $clubDataSet->fetchChat($clubData, $userId, 'leader');
 
+
+//US11: club chat at the bottom of the dashboard (fetchChat needs the ClubData object)
+$clubData = $clubDataSet->fetchClub($club['id'], $userId);
+$chat = $clubDataSet->fetchChat($clubData, $userId, 'leader');
 require_once('Views/leader.phtml');

@@ -45,6 +45,9 @@ $view->form = [
 ];
 $view->department = $user->getDepartment();
 $view->picture = $user->getProfilePicture();
+//disappearing messages dropdown: saved value => what the user sees
+$view->disappearingOptions = ['Off' => 'Off', '24h' => '24 hours', '7d' => '7 days'];
+$view->disappearing = $user->getDisappearing();
 $view->errors = [];
 $view->saved = isset($_GET['saved']);
 
@@ -58,7 +61,12 @@ if (isset($_POST['saveProfile'])) {
     $interests = array_values(array_intersect($view->availableInterests,(array) ($_POST['interests'] ?? [])));
     $tags = array_values(array_intersect($view->availableTags,(array) ($_POST['personal_tags'] ?? [])));
 
-    //check what was typed
+    //only accept one of our options, so nothing else can be saved
+    $disappearing = 'off';
+    if (isset($_POST['disappearing']) && isset($view->disappearingOptions[$_POST['disappearing']])) {
+        $disappearing = $_POST['disappearing'];
+    }
+
     if ($name === '') {
         $view->errors[] = 'Please enter your name.';
     } elseif (mb_strlen($name) > 100) {
@@ -68,7 +76,6 @@ if (isset($_POST['saveProfile'])) {
     if (mb_strlen($location) > 100) {
         $view->errors[] = 'Your location is too long.';
     }
-
     if (count($tags) > $maxTags) {
         $view->errors[] = 'Please choose up to ' . $maxTags . ' tags.';
     }
@@ -91,10 +98,12 @@ if (isset($_POST['saveProfile'])) {
                 $picturePath = 'uploads/profiles/user_' . $currentUserId . '.' . $allowed[$mime];
             }
         }
+
     }
 
     if (empty($view->errors)) {
         $userDataSet->updateProfile($currentUserId, $name, $location, $interests, $tags, $picturePath);
+        $userDataSet->updateDisappearing($currentUserId, $disappearing);
         header('Location: edit_profile.php?saved=1');
         exit;
     }
@@ -106,6 +115,8 @@ if (isset($_POST['saveProfile'])) {
         'interests' => $interests,
         'personal_tags' => $tags,
     ];
+
+    $view->disappearing = $disappearing;
 }
 
 require_once('Views/edit_profile.phtml');

@@ -1,0 +1,163 @@
+
+<?php
+    /*
+     * Shared club chat (US11), used on the view club, leader and memebers pages
+     * The controller must set: $chat = $clubDataSet->fetchChat($club, $userId, 'page_name');
+     * */
+?>
+
+<!--Club chat section-->
+<section class="panel club-chat-panel" id="chat">
+
+    <div class="chat-heading">
+        <h2>Club chat</h2>
+        <span aria-hidden="true"><i class="bi bi-chat-dots-fill"></i></span>
+    </div>
+
+    <!--Privacy disclaimer-->
+    <p class="chat-disclaimer" role="note">
+        <strong>Messages are not private.</strong>
+        Anyone at AJ Bell can read this chat, including people who are not members.
+        Do not share personal, confidential or client information.
+    </p>
+
+    <!--Displays messages from the club (oldest at top, newest at bottom)-->
+    <div class="chat-messages">
+        <?php if (count($chat['messages']) === 0) { ?>
+            <p>No messages have been posted yet.</p>
+        <?php } else { ?>
+
+        <?php foreach ($chat['messages'] as $message) { ?>
+
+            <?php
+            //stored in UTC, shown in UK time
+            $sentAt = new DateTime($message['created_at'], new DateTimeZone('UTC'));
+            $sentAt->setTimeZone(new DateTimeZone('Europe/London'));
+
+            // "Tom R" -> "TR"
+            $initials = '';
+            foreach (Explode(' ', $message['name']) as $part){
+                $initials .= strtoupper(substr($part, 0, 1));
+            }
+            ?>
+
+        <div class="chat-message">
+            <div class="chat-avatar">
+                <?php echo htmlspecialchars($initials); ?>
+            </div>
+
+            <div class="chat-message-content">
+                <div class="chat-message-header">
+                <strong>
+                    <?php echo htmlspecialchars($message['name']); ?>
+                </strong>
+                <span>
+                <!--checks if the author is the club leader-->
+                <?php if ($message['user_id'] == $chat['leaderId']) { ?>
+                    Leader
+                <?php } else { ?>
+                    <?php echo htmlspecialchars($message['department']); ?>
+                <?php } ?>
+                .
+                <?php echo $sentAt->format('d M, H:i'); ?>
+                </span>
+
+            </div>
+
+            <!--Displays the message safely (stops XSS)-->
+            <p>
+                <?php echo nl2br(htmlspecialchars($message['body'])); ?>
+            </p>
+            </div>
+
+        </div>
+    <?php } ?>
+    <?php } ?>
+        <!--Only the user who turned on disappearing messages sees this-->
+        <?php if ($chat['disappearing'] !== 'off') { ?>
+            <?php
+            $disappearAfter = '24 hours';
+            if ($chat['disappearing'] === '7d'){
+                $disappearAfter = '7 days';
+            }
+            ?>
+            <p class="chat-system-note">
+                <i class="bi bi-clock-history" aria-hidden="true"></i>
+                Disappearing messages are on. New messages you send will disappear after <?php echo $disappearAfter; ?>.
+                <a href="edit_profile.php">Turn off at any time</a>
+            </p>
+        <?php } ?>
+
+    </div>
+
+<!--Error from the last post-->
+<?php if ($chat['error'] !== '') { ?>
+    <p class="chat-error"><?php echo htmlspecialchars($chat['error']); ?></p>
+<?php } ?>
+
+<?php if ($chat['canPost']) { ?>
+    <!--Members and the leader can post-->
+    <form method="post" action="message.php" class="chat-form">
+
+        <input type="hidden" name="club_id" value="<?php echo (int) $chat['clubId']; ?>">
+        <input type="hidden" name="return_to" value="<?php echo htmlspecialchars($chat['returnTo']); ?>">
+        <!--Temp: keeps the test user. Remove once login exists-->
+        <input type="hidden" name="as" value="<?php echo (int) $chat['userId']; ?>">
+
+        <label for="chat-body" class="visually-hidden">Write a message</label>
+        <textarea id="chat-body"
+        name="body"
+        rows="2"
+        maxlength="1000"
+        placeholder="Write a message to the club..."
+        aria-describedby="chat-hint"
+        required></textarea>
+        <button type="submit" class="primary-button">Send</button>
+    </form>
+    <p class="chat-hint" id="chat-hint">Visible to everyone at AJ Bell . max 1000 character</p>
+<?php } else { ?>
+    <!--Visitors must join before posting-->
+    <div class="chat-join-box">
+        <p>Join the club to post messages</p>
+        <form method="post" action="join.php">
+            <input type="hidden" name="club_id" value="<?php echo (int) $chat['clubId']; ?>">
+            <input type="hidden" name="as" value="<?php echo (int) $chat['userId']; ?>">
+            <button type="submit" class="secondary-button">Join club</button>
+        </form>
+    </div>
+<?php } ?>
+
+
+        <!--javascript to check for new messages every 5 seconds, without reloading the page-->
+        <script>
+            //start at the bottom, where the newest message is
+            var chatBox = document.querySelector('.chat-messages');
+            chatBoc.scrollTop = chatBox.scrollHeight;
+            setInterval(function (){
+                fetch(window.location.href)
+                    .then(function (response) { return response.text(); })
+                    .then(function (html){
+                        var page = new DOMParser().parseFromString(html, 'text/html');
+                        var fresh = page.querySelector('.chat-messages'); //from the server
+                        var current = document.querySelector('.chat-messages')   //on screen now
+                        if (fresh.innerHTML !== current.innerHTML){
+                            //only jump down if they were already at the bottom,
+                            //so we dont pull them away from older messages they're reading
+                            var atBottom = current.scrollHeight - current.scrollTop - current.clientHeight < 50;
+                            current.innerHTML = fresh.innerHTML;
+                            if (atBottom){
+                                current.scrollTop = current.scrollHeight;
+                            }
+                            console.log('chat: new messages shown');
+                        } else {
+                            console.log('chat: no change');
+                        }
+                    })
+                    .catch(function (error){
+                        console.log('chat error:', error);
+                    });
+            }, 5000);
+        </script>
+
+</section>
+

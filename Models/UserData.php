@@ -1,7 +1,7 @@
 <?php
 
 class UserData {
-    protected $_id, $_name, $_email, $_department, $_interests, $_createdAt, $_location, $_vibeTags, $profilePicture;
+    protected $_id, $_name, $_email, $_department, $_interests, $_createdAt, $_location, $_vibeTags, $_profilePicture, $_disappearing;
 
     public function __construct($dbRow){
         $this->_id = $dbRow['id'];
@@ -16,7 +16,25 @@ class UserData {
 
         //interests and personal tags are stored as comma separated text
         $this->_interests = $this->splitList($dbRow['interests']) ?? '';
-        $this->_vibeTags = $this->splitList($dbRow['vibe_tags'] ?? '');
+        $this->_vibeTags = $this->splitList($dbRow['vibeTags'] ?? '');
+
+        //disappearing messages setting: 'off', '24h' or '7d' (empty in the database = off)
+        $this->_disappearing = 'off';
+        if (isset($dbRow['disappearing']) && $dbRow['disappearing'] !== ''){
+            $this->_disappearing = $dbRow['disappearing'];
+        }
+    }
+
+    public function getDisappearing(){
+        return $this->_disappearing;
+    }
+
+    /*save the disappearing messages setting ('off', '24h' or '7d'*/
+    public function updateDisappearing($userId, $setting){
+        $statement = $this->_bdHandle->prepare("UPDATE users SET disappearing = :setting WHERE id = :userID");
+        $statement->bindValue(':setting', $setting);
+        $statement->bindValue(':userId', $userId, PDO::PARAM_INT);
+        $statement->execute();
     }
 
 

@@ -256,6 +256,29 @@ require("template/header.phtml");
 
             </section>
 
+            <!--Chat seetings section-->
+            <section class="panel edit-profile-panel">
+
+                <div class="edit-section-heading">
+                    <h2>Chat settings</h2>
+                    <p>Choose what happens to the message you send in club chats.</p>
+                </div>
+
+                <div class="edit-form-group">
+                    <label for="disappearing">Disappearing messages</label>
+                    <select id="disappearing" name="disappearing">
+                        <?php foreach ($view->disappearingOptions as $value => $label) { ?>
+                        <option value="<?php echo htmlspecialchars($value); ?>"
+                                <?php if ($view->disappearing === $value) { echo 'selected'; } ?>>
+                                <?php echo htmlspecialchars($label); ?>
+                        </option>
+                        <?php } ?>
+                    </select>
+                    <small>When this is on, new messages you send are removed after this time. Messages you've already sent stay as they are.</small>
+                </div>
+
+            </section>
+
             <!-- Save and cancel buttons -->
             <section class="panel edit-profile-actions">
 

@@ -327,6 +327,16 @@ class ClubDataSet extends DataSet
         $this->_dbHandle->commit();
     }
 
+    public function fetchLedClubs($userId)
+    {
+        $statement = $this->_dbHandle->prepare(
+            "SELECT id, name FROM clubs WHERE leader_id = :userId ORDER BY name");
+        $statement->bindValue(':userId', $userId, PDO::PARAM_INT);
+        $statement->execute();
+        return $statement->fetchAll(PDO::FETCH_ASSOC);
+
+    }
+
     public function fetchLedClubId($userId)
     {
         $statement = $this->_dbHandle->prepare(
@@ -340,15 +350,7 @@ class ClubDataSet extends DataSet
         return (int) $row['id'];
     }
 
-    public function fetchLedClubs($userId)
-    {
-        $statement = $this->_dbHandle->prepare(
-            "SELECT id, name FROM clubs WHERE leader_id = :userId ORDER BY name");
-        $statement->bindValue(':userId', $userId, PDO::PARAM_INT);
-        $statement->execute();
-        return $statement->fetchAll(PDO::FETCH_ASSOC);
 
-    }
 
     // everyone in a club, leader first, then A-Z. Rows: id, name, department, joined_at
     public function fetchMembers($clubId)
@@ -378,6 +380,72 @@ class ClubDataSet extends DataSet
             return false;                                       // the name column is UNIQUE, so a duplicate name ends up here
         }
         return true;
+    }
+
+    /*US11: save a new chat message. Returns false if it is empty or too long*/
+    public function postMessage($clubId, $userId, $body)
+    {
+        $body = trim($body);
+        if ($body === '' || mb_strlen($body) > 1000){
+            return false;
+        }
+
+        $expiresAt = null; //null = never disappears
+        $setting = $this->fetchDisappearing($userId);
+        if ($setting === '24h'){
+            $expiresAt = gmdate('Y-m-d H:i:s', time() + 24 * 60 * 60);
+        } elseif ($setting === '7d'){
+            $expiresAt = gmdate('Y-m-d H:i:s', time() + 7 * 24 * 60 * 60);
+        }
+
+
+        $statement = $this->_dbHandle->prepare(
+            "INSERT INTO messages (club_id, user_id, body, created_at)
+                    VALUES (:clubId, :userId, :body, :createdAt)");
+        $statement->bindValue(':clubId', $clubId, PDO::PARAM_INT);
+        $statement->bindValue(':userId', $userId, PDO::PARAM_INT);
+        $statement->bindValue(':body', $body);
+        $statement->bindValue(':createdAt', gmdate('Y-m-d H:i:s'));
+        $statement->execute();
+        return true;
+
+    }
+
+    /*
+     *a user's disappearing messages setting: 'Off '24h', '7d'
+     * */
+    public function fetchDisappearing($userId){
+        $statement = $this->_dbHandle->prepare("
+        SELECT disappearing FROM users WHERE id = :userId");
+        $statement->bindValue(':userId', $userId, PDO::PARAM_INT);
+        $statement->execute();
+        $setting = $statement->fetchColumn();
+        if ($setting === '24h' || $setting === '7d'){
+            return $setting;
+        }
+        return 'off';
+    }
+
+    /*
+     * US11: everything Views/chat.phtml needs, in one array
+     * */
+    public function fetchChat($club, $userId, $returnTo)
+    {
+        $error = '';
+        if (isset($_SESSION['chat_error'])){
+            $error = $_SESSION['chat_error'];
+            unset($_SESSION['chat_error']);
+        }
+        return [
+            'clubId' => $club->getId(),
+            'messages' => array_reverse($this->fetchMessages($club->getId())),
+            'leaderId' => $club->getLeaderId(),
+            'canPost' => $club->isMember() || $club->getLeaderId() == $userId,
+            'userId' => $userId,
+            'returnTo' => $returnTo,
+            'error' => $error,
+            'disappearing' => $this->fetchDisappearing($userId),
+        ];
     }
 
 }
