@@ -1,0 +1,28 @@
+<?php
+/*
+ * Reusable Join/Leave button.
+ *
+ */
+
+$returnTo = basename(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+IF (!empty($_SERVER['QUERY_STRING'])) {
+    $returnTo .= '?' . $_SERVER['QUERY_STRING'];
+}
+?>
+<?php if ($club->getLeaderId() == $currentUserId) { ?>
+    <span class="leader-label">You lead this club</span>
+<?php } else { ?>
+
+    <form method="post" action="club_action.php" style="display: inline;">
+        <input type="hidden" name="clubId" value="<?php echo (int) $club->getId(); ?>">
+        <!-- remembers this page -->
+        <input type="hidden" name="returnTo" value="<?php echo htmlspecialchars($returnTo) ?>">
+
+        <?php if ($club->isMember()) { ?>
+            <button type="submit" name="leaveButton" class="secondary-button" onclick="return confirm('Leave this club?');">Leave</button>
+        <?php } else { ?>
+            <button type="submit" name="joinButton" class="primary-button">Join</button>
+        <?php } ?>
+    </form>
+<?php } ?>
+

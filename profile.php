@@ -11,7 +11,7 @@ $view = new stdClass();
 $view->pageTitle = "My Profile";
 $view->activePage = "profile";
 
-$currentUserId = 3;
+$currentUserId = 1;
 
 $userDataSet = new UserDataSet();
 $clubDataSet = new ClubDataSet();

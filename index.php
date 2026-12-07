@@ -13,23 +13,23 @@ $view->pageTitle = 'ClubHub';
 $view->activePage = 'discover';
 
 // fixed user
-$currentUserId = 3;
+$currentUserId = 1;
 
 $userDataSet = new UserDataSet();
 $clubDataSet = new ClubDataSet();
 $eventsDataSet = new EventsDataSet();
 
 // join button
-if (isset($_POST['joinButton'])) {
-    $clubDataSet->joinClub((int) $_POST['clubId'], $currentUserId);
-
-    header('Location: index.php?' . http_build_query([
-        'search' => $_GET['search'] ?? '',
-            'tag' => $_GET['tag'] ?? 'All',
-            'sort' => $_GET['sort'] ?? 'active',
-        ])); //reloads as joined
-    exit;
-}
+//if (isset($_POST['joinButton'])) {
+//    $clubDataSet->joinClub((int) $_POST['clubId'], $currentUserId);
+//
+//    header('Location: index.php?' . http_build_query([
+//        'search' => $_GET['search'] ?? '',
+//            'tag' => $_GET['tag'] ?? 'All',
+//            'sort' => $_GET['sort'] ?? 'active',
+//        ])); //reloads as joined
+//    exit;
+//}
 
 // reads filters
 $view->search = $_GET['search'] ?? '';
