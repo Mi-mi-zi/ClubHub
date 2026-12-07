@@ -44,14 +44,20 @@ if (isset($_POST['club_id'])){
 $clubDataSet = new ClubDataSet();
 $eventsDataSet = new EventsDataSet();
 
-if ($clubId === 0){
-    $clubId = $clubDataSet->fetchLedClubId($userId);
+//if ($clubId === 0){
+//    $clubId = $clubDataSet->fetchLedClubId($userId);
+//}
+
+$ledClubs = $clubDataSet->fetchLedClubs($userId);
+if (count($ledClubs) === 0) {
+    header('Location: index.php');
+    exit;
 }
 //echo "DEBUG: user = $userId, club=$clubId<br>";
 ////TEMP: if the user doesn't lead a club, show Climbing Club so te page can be tested
-//if ($clubId === 0){
-//    $clubId = 1;
-//}
+if ($clubId === 0){
+    $clubId = (int) $ledClubs[0]['id'];
+}
 
 //Club must exist
 $clubData = $clubDataSet->fetchClub($clubId, $userId);
@@ -69,11 +75,6 @@ if($clubData->getLeaderId() != $userId){
 //Turn this back on befire merging or the demo (Set to true)
 //$checkLeader = true;
 //
-////Only the leader may manager the club (checked on the server, not just by hiding links)
-//if ($checkLeader && $clubData->getLeaderId() != $userId){
-//    http_response_code(403);
-//    exit('Only the club leader can manage this club');
-//}
 
 //Handles the forms (POST), then redirect back so a refresh doesn't resubmit
 if ($_SERVER['REQUEST_METHOD'] === 'POST'){

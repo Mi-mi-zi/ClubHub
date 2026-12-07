@@ -340,6 +340,16 @@ class ClubDataSet extends DataSet
         return (int) $row['id'];
     }
 
+    public function fetchLedClubs($userId)
+    {
+        $statement = $this->_dbHandle->prepare(
+            "SELECT id, name FROM clubs WHERE leader_id = :userId ORDER BY name");
+        $statement->bindValue(':userId', $userId, PDO::PARAM_INT);
+        $statement->execute();
+        return $statement->fetchAll(PDO::FETCH_ASSOC);
+
+    }
+
     // everyone in a club, leader first, then A-Z. Rows: id, name, department, joined_at
     public function fetchMembers($clubId)
     {

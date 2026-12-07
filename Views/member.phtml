@@ -18,7 +18,7 @@
 
         <?php } ?>
 
-        <!-- One card for each club the user is a member of but doesn't lead -->
+        <!-- One card for each club the user is a member of (but doesn't lead) -->
         <?php foreach ($view->clubs as $club) { ?>
 
             <div class="member-card">
@@ -40,50 +40,17 @@
                     <div class="member-buttons">
                         <a href="view_club.php?id=<?php echo $club->getId(); ?>" class="primary-button">See upcoming events</a>
 
-                        <button type="button"
-                                class="secondary-button leave-open"
-                                data-club-id="<?php echo $club->getId(); ?>"
-                                data-club-name="<?php echo htmlspecialchars($club->getName()); ?>">
-                            Leave club
-                        </button>
+<!--                        <form method="post" onsubmit="return confirm('Leave --><?php //echo htmlspecialchars(addslashes($club->getName())); ?>
+                            <form method="post" action="club_action.php" onsubmit="return confirm('Leave <?php echo htmlspecialchars(addslashes(($club->getName()))); ?>?');">
+                            <input type="hidden" name="clubId" value="<?php echo $club->getId(); ?>">
+                                <input type="hidden" name="returnTo" value="member.php">
+                            <button type="submit" name="leaveButton" class="secondary-button">Leave club</button>
+                        </form>
                     </div>
                 </div>
             </div>
 
         <?php } ?>
-
-        <!-- confirmation pop up every time leave button is pressed -->
-        <dialog id="leave-dialog" class="leave-dialog" aria-labelledby="leave-dialog-title">
-            <form method="post">
-                <h2 id="leave-dialog-title">Leave <span id="leave-dialog-club"</span>?</h2>
-                <p>Your RSVPs to its upcoming events will be cancelled. You can join again at any time</p>
-
-                <input type="hidden" name="clubId" id="leave-dialog-club-id">
-
-                <div class="leave-dialog-buttons">
-                    <button type="button" class="secondary-button" id="leave-dialog-cancel">Cancel</button>
-                    <button type="submit" name="leaveButton" class="primary-button">Leave Club</button>
-                </div>
-            </form>
-        </dialog>
-
-        <script>
-            const leaveDialog = document.getElementById('leave-dialog');
-
-            // when u click leave button, the clubs name will be put in to the pop up, then open it
-            document.querySelectorAll('.leave-open').forEach(function (button) {
-                button.addEventListener('click', function () {
-                    document.getElementById('leave-dialog-club').textContent = button.dataset.clubName;
-                    document.getElementById('leave-dialog-club-id').value = button.dataset.clubId;
-                    leaveDialog.showModal();
-                });
-            });
-
-            // closing the pop-up by clicking cancel
-            document.getElementById('leave-dialog-cancel').addEventListener('click', function () {
-                leaveDialog.close();
-            });
-        </script>
 
     </div>
 
