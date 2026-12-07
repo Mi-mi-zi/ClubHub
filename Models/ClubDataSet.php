@@ -4,7 +4,7 @@ require_once('Models/ClubData.php');
 
 /*
  * ClubDataSet - queries for the clubs tables
- * Inherits $this->_dbHandle (the database connection) from DataSet
+ * Inherits the database connection from DataSet
  * */
 
 class ClubDataSet extends DataSet

@@ -4,7 +4,7 @@ require_once('Models/NotificationData.php');
 
 /*
  * NotificationDataSet - reads and creates notifications for the bell dropdown
- * Inherits $this->_dbHandle (the database connection) from DataSet
+ * Inherits the database connection from DataSet
  * */
 class NotificationDataSet extends DataSet
 {
@@ -43,12 +43,14 @@ class NotificationDataSet extends DataSet
         return $row ? new NotificationData($row) : null;
     }
 
+    // clicking a notification marks it as read
     public function markRead(int $id, int $userId)
     {
         $statement = $this->_dbHandle->prepare('UPDATE notifications SET is_read = 1 WHERE id = ? AND user_id = ?');
         $statement->execute([$id, $userId]);
     }
 
+    // marks all notifications as read
     public function markAllRead(int $userId)
     {
         $statement = $this->_dbHandle->prepare('UPDATE notifications SET is_read = 1 WHERE user_id = ?');
@@ -59,13 +61,13 @@ class NotificationDataSet extends DataSet
 
     /**
      * New club: notify every user whose interests match the club's tags, name or description.
-     * Interests are free text (e.g. "chess, climbing") so "chess" matches "Chess Club".
-     * Call this from create_club.php after the club is saved.
+     * Interests are free text
      */
     public function notifyInterestedUsers(int $clubId, string $clubName, string $tags, string $description, int $leaderId)
     {
         $searchText = strtolower($clubName . ' ' . $tags . ' ' . $description);
 
+        // notifies every user except the leader who made the club
         $statement = $this->_dbHandle->prepare('SELECT id, interests FROM users WHERE id != ?');
         $statement->execute([$leaderId]);
 
@@ -79,6 +81,8 @@ class NotificationDataSet extends DataSet
 
         while ($user = $statement->fetch(PDO::FETCH_ASSOC)) {
             $interests = array_filter(array_map('trim', explode(',', strtolower($user['interests']))));
+
+            // if interests appear in the clubs text, notify the user
             foreach ($interests as $interest) {
                 if (strpos($searchText, $interest) !== false) {
                     $insert->execute([$user['id'], $clubId, $message, $link, $now]);
@@ -89,8 +93,7 @@ class NotificationDataSet extends DataSet
     }
 
     /**
-     * Notify every member of a club, except the person who did the action.
-     * $type: 'event_created', 'event_updated', 'event_cancelled' or 'message'
+     * Notify every member of a club, except the person who did the action
      */
     public function notifyClubMembers(int $clubId, string $type, string $message, int $exceptUserId, ?int $eventId = null)
     {
@@ -105,6 +108,7 @@ class NotificationDataSet extends DataSet
             $delete->execute([$clubId, $exceptUserId]);
         }
 
+        // one INSERT that adds a notification for every member of the club at once
         $sql = 'INSERT INTO notifications (user_id, type, club_id, event_id, message, link, created_at)
                 SELECT user_id, ?, ?, ?, ?, ?, ?
                 FROM memberships

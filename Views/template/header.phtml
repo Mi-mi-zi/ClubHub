@@ -3,11 +3,14 @@
  * shared header between all pages
  * <main> is closed in footer.phtml
  */
+
+// load the notifications for the bell icon
 require_once('Models/NotificationDataSet.php');
 
 $notificationDataSet = new NotificationDataSet();
 $view->notifications = $notificationDataSet->fetchNotifications($currentUserId);
 $view->unreadCount   = $notificationDataSet->countUnread($currentUserId);
+// page you're on
 $view->returnTo      = basename($_SERVER['PHP_SELF']) .
         (empty($_SERVER['QUERY_STRING']) ? '' : '?' . $_SERVER['QUERY_STRING']);
 ?>
@@ -19,9 +22,11 @@ $view->returnTo      = basename($_SERVER['PHP_SELF']) .
 
     <meta charset="UTF-8">
 
+    <!-- makes the page fit phone screens -->
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
+    <!-- browser tab title, set by each controller -->
     <title><?php echo htmlspecialchars($view->pageTitle ?? 'ClubHub'); ?></title>
 
     <link rel="stylesheet" href="css/my-style.css">
@@ -33,11 +38,13 @@ $view->returnTo      = basename($_SERVER['PHP_SELF']) .
 <!-- Navigation bar -->
 <header class="navbar">
 
+   <!-- logo links back to discover page -->
     <a href="index.php" class="logo">
         <img src="images/ajbell_clubhub_logo_stacked.png" alt="ClubHub">
 
     </a>
 
+    <!-- main links -->
     <nav class="nav-links">
 
         <a href="index.php" class="<?php if (($view->activePage ?? '') === 'discover') { echo 'active'; } ?>">Discover</a>
@@ -53,15 +60,17 @@ $view->returnTo      = basename($_SERVER['PHP_SELF']) .
             </div>
         </div>
 
-        <a href="#">My events</a>
+        <a href="events.php" class="<?php if (($view->activePage ?? '') === 'events') { echo 'active'; } ?>">My Events</a>
 
     </nav>
 
 
-    <!-- bell notif -->
+    <!-- bell and profile -->
     <div class="nav-right">
 
+    <!-- bell notification dropdown -->
     <div class="nav-dropdown notif-dropdown">
+        <!-- bell button with red badge for unread notifications -->
         <button type="button"
                 class="nav-dropdown-toggle notification"
                 aria-expanded="false"
@@ -73,11 +82,13 @@ $view->returnTo      = basename($_SERVER['PHP_SELF']) .
             <?php } ?>
         </button>
 
+        <!-- panel that opens under the bell -->
         <div class="nav-dropdown-menu notif-menu" id="notif-menu">
 
             <div class="notif-header">
                 <strong>Notifications</strong>
 
+                <!-- marks all as read only shows if there are unread notificatons -->
                 <?php if ($view->unreadCount > 0) { ?>
                     <form method="post" action="notification.php">
                         <input type="hidden" name="returnTo" value="<?php echo htmlspecialchars($view->returnTo); ?>">
@@ -86,17 +97,21 @@ $view->returnTo      = basename($_SERVER['PHP_SELF']) .
                 <?php } ?>
             </div>
 
+            <!-- no notifications -->
             <?php if (count($view->notifications) === 0) { ?>
 
                 <p class="notif-empty">You're all caught up.</p>
 
             <?php } ?>
 
+            <!-- one row per notifications -->
+            <!-- clicking the notif marks it as read and opens its page -->
             <?php foreach ($view->notifications as $notification) { ?>
 
                 <a href="notification.php?id=<?php echo $notification->getId(); ?>"
                    class="notif-item notif-<?php echo $notification->getType(); ?><?php echo $notification->isRead() ? '' : ' notif-unread'; ?>">
 
+                    <!-- icon depens on the type of notification -->
                     <span class="notif-icon" aria-hidden="true"><?php echo $notification->getIcon(); ?></span>
 
                     <span class="notif-text">
@@ -104,6 +119,7 @@ $view->returnTo      = basename($_SERVER['PHP_SELF']) .
                     <small class="notif-time"><?php echo $notification->getTimeAgo(); ?></small>
                 </span>
 
+                    <!-- red dot on unread notifs -->
                     <?php if (!$notification->isRead()) { ?>
                         <span class="notif-dot" aria-label="Unread"></span>
                     <?php } ?>
@@ -116,8 +132,6 @@ $view->returnTo      = basename($_SERVER['PHP_SELF']) .
 
         <!-- User details will be displayed after login -->
         <a href="profile.php" class="profile">
-
-
 
             <div class="profile-circle">
                 <?php if (isset($view->user)) { echo htmlspecialchars($view->user->getInitials()); } ?>
@@ -136,5 +150,3 @@ $view->returnTo      = basename($_SERVER['PHP_SELF']) .
 
 </header>
 
-
-<main class="page">

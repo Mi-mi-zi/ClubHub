@@ -86,7 +86,7 @@ if (isset($_POST['saveProfile'])) {
         exit;
     }
 
-    //something was wrong: show what they typed, not saved values
+    // something was wrong: show what they typed, not saved values
     $view->form = [
         'name' => $name,
         'location' => $location,

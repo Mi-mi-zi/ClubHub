@@ -1,8 +1,8 @@
 <?php
 /**
  * controller for notifications
- *  - notification.php?id=5   marks that notification read, then opens its page
- *  - POST markAllRead        marks every notification read, then goes back
+ *  marks that notification read, then opens its page
+ *  marks every notification read, then goes back
  */
 session_start();
 require_once('Models/NotificationDataSet.php');

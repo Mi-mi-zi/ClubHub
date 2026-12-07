@@ -2607,6 +2607,567 @@ footer {
     display: block;
 }
 
+/* events page*/
+/* My events welcome banner */
+
+.events-heading {
+    background-color: #991b30;
+    border-radius: 15px;
+    padding: 40px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    color: white;
+}
+
+.events-heading-content {
+    flex: 1;
+}
+
+.events-heading-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #f6cbd2;
+    margin: 0 0 16px;
+}
+
+.events-heading h1 {
+    color: white;
+    font-size: 36px;
+    margin: 0 0 12px;
+}
+
+.events-heading-description {
+    color: #ffe7eb;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.events-heading-icon {
+    color: white;
+    opacity: 0.65;
+    flex-shrink: 0;
+    margin-right: 15px;
+}
+
+@media screen and (max-width: 650px) {
+
+    .events-heading {
+        padding: 25px;
+        gap: 15px;
+    }
+
+    .events-heading h1 {
+        font-size: 28px;
+    }
+
+    .events-heading-icon {
+        display: none;
+    }
+
+    .events-heading-label {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+}
+
+
+
+
+
+/* Event filter tabs */
+
+.events-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.events-tab {
+    display: inline-block;
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 25px;
+    padding: 11px 18px;
+    color: #454545;
+    font-size: 13px;
+}
+
+.events-tab:hover {
+    background-color: #fff1f3;
+    color: #991b30;
+}
+
+.events-tab.active {
+    background-color: #991b30;
+    border-color: #991b30;
+    color: white;
+    font-weight: bold;
+}
+
+
+/* Events and calendar layout */
+
+.events-layout {
+    display: grid;
+    grid-template-columns: 1.85fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.events-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.events-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+
+/* Individual event card */
+
+.my-event-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 13px;
+    padding: 24px;
+}
+
+
+/* Event date box */
+
+.my-event-date {
+    width: 75px;
+    min-width: 75px;
+    min-height: 85px;
+    background-color: #fae9ec;
+    color: #991b30;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+.my-event-date small {
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.my-event-date strong {
+    font-size: 28px;
+    margin: 4px 0;
+}
+
+.my-event-date.going-date {
+    background-color: #991b30;
+    color: white;
+}
+
+
+/* Event information */
+
+.my-event-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.my-event-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.my-event-club {
+    color: #991b30;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.my-event-content h2 {
+    color: #292929;
+    font-size: 21px;
+    line-height: 1.4;
+    margin: 0 0 8px;
+}
+
+.my-event-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    color: #666666;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* Event attendance status */
+
+.event-going-status {
+    background-color: #fae9ec;
+    color: #991b30;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.event-full-status {
+    background-color: #eeeeee;
+    color: #666666;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+
+/* Event action buttons */
+
+.my-event-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.my-event-actions form {
+    margin: 0;
+}
+
+.my-event-actions button,
+.my-event-actions summary {
+    padding: 12px 18px;
+    font-size: 13px;
+}
+
+.event-full-button {
+    background-color: #f1f1f1;
+    color: #777777;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: not-allowed;
+}
+
+
+/* Add to calendar dropdown */
+
+.calendar-dropdown {
+    position: relative;
+}
+
+.calendar-dropdown summary {
+    list-style: none;
+    cursor: pointer;
+    text-align: center;
+}
+
+.calendar-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.calendar-dropdown[open] summary {
+    background-color: #fae9ec;
+}
+
+.calendar-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 235px;
+    max-width: 75vw;
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    z-index: 10;
+    overflow: hidden;
+}
+
+.calendar-dropdown-menu a {
+    display: block;
+    padding: 13px 16px;
+    color: #292929;
+    font-size: 14px;
+}
+
+.calendar-dropdown-menu a:hover {
+    background-color: #fff1f3;
+}
+
+.calendar-dropdown-menu a:last-child {
+    border-top: 1px solid #eeeeee;
+}
+
+.calendar-dropdown-menu small {
+    display: block;
+    color: #777777;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+
+/* Monthly calendar */
+
+.events-calendar {
+    padding: 23px;
+}
+
+.calendar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.calendar-heading h2 {
+    color: #292929;
+    font-size: 19px;
+    margin: 0;
+    text-align: center;
+}
+
+.calendar-arrow {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e5e5e5;
+    border-radius: 50%;
+    color: #991b30;
+    font-size: 22px;
+}
+
+.calendar-arrow:hover {
+    background-color: #fae9ec;
+}
+
+
+/* Calendar grid */
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    justify-items: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.calendar-weekday {
+    color: #666666;
+    font-size: 10px;
+    font-weight: bold;
+    padding-bottom: 10px;
+}
+
+.calendar-day {
+    width: 100%;
+    max-width: 40px;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 13px;
+    color: #292929;
+}
+
+.calendar-day.other-month {
+    color: #b5b5b5;
+}
+
+.calendar-event {
+    background-color: #fae9ec;
+    color: #991b30;
+    font-weight: bold;
+}
+
+.calendar-going {
+    background-color: #991b30;
+    color: white;
+    font-weight: bold;
+}
+
+.calendar-today {
+    border: 2px solid #991b30;
+    font-weight: bold;
+}
+
+
+/* Calendar colour guide */
+
+.calendar-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 15px;
+    margin-top: 25px;
+    padding-top: 17px;
+    border-top: 1px solid #eeeeee;
+}
+
+.calendar-legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #666666;
+    font-size: 11px;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.legend-going {
+    background-color: #991b30;
+}
+
+.legend-event {
+    background-color: #fae9ec;
+    border: 1px solid #edcbd2;
+}
+
+.legend-today {
+    border: 2px solid #991b30;
+}
+
+
+
+/* Tablet and smaller laptop layout */
+
+@media screen and (max-width: 1000px) {
+
+    .events-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .events-sidebar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+
+}
+
+
+/* Mobile phone layout */
+
+@media screen and (max-width: 650px) {
+
+    .events-heading h1 {
+        font-size: 27px;
+    }
+
+    .events-sidebar {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .events-sidebar > section {
+        width: 100%;
+    }
+
+    .my-event-card {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .my-event-date {
+        width: 55px;
+        min-width: 55px;
+        min-height: 75px;
+    }
+
+    .my-event-date strong {
+        font-size: 23px;
+    }
+
+    .my-event-content h2 {
+        font-size: 17px;
+    }
+
+    .my-event-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .my-event-actions button {
+        width: 100%;
+    }
+
+    .calendar-dropdown-menu {
+        right: 0;
+        left: auto;
+    }
+
+    .events-tab {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    /* ------------ Leaving club pop up confirmation ----- */
+    .leave-dialog {
+        border: none;
+        border-radius: 14px;
+        padding: 0;
+        width: min(420px, 90vw);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    /* the dark layer behind it */
+    .leave-dialog::backdrop {
+        background: rgba(0, 0, 0, 0.45);
+    }
+
+    .leave-dialog form {
+        padding: 28px;
+    }
+
+    .leave-dialog h2 {
+        margin: 0 0 10px;
+        font-size: 22px;
+        color: #222;
+    }
+
+    .leave-dialog p {
+        margin: 0 0 24px;
+        color: #555;
+        line-height: 1.4;
+    }
+
+    .leave-dialog-buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+    }
+}
+
 /* ===== MY ADDITION: edit club page spacing + font fix ===== */
 
 /* Space between the stacked fields (name box -> description label) */

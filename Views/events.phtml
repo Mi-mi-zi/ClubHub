@@ -1,0 +1,486 @@
+<?php require('template/header.phtml'); ?>
+
+    <main class="container events-page">
+
+        <!-- Events welcome banner -->
+        <section class="events-heading">
+
+            <div class="events-heading-content">
+
+                <p class="events-heading-label">
+
+                    CONNECT · PARTICIPATE · EXPLORE
+
+                </p>
+
+                <h1>My events</h1>
+
+                <p class="events-heading-description">
+
+                    Discover upcoming events, get involved and make
+                    new connections across AJ Bell.
+
+                </p>
+
+            </div>
+
+            <!-- Calendar decoration -->
+            <div class="events-heading-icon" aria-hidden="true">
+
+                <svg width="105" height="105" viewBox="0 0 120 120"
+                     fill="none" stroke="currentColor" stroke-width="2.5">
+
+                    <rect x="16" y="25" width="88" height="80" rx="10"/>
+
+                    <path d="M16 46 H104 M36 15 V34 M84 15 V34"
+                          stroke-linecap="round"/>
+
+                    <rect x="29" y="57" width="9" height="8" rx="2"/>
+                    <rect x="46" y="57" width="9" height="8" rx="2"/>
+                    <rect x="63" y="57" width="9" height="8" rx="2"/>
+                    <rect x="80" y="57" width="9" height="8" rx="2"/>
+
+                    <rect x="29" y="72" width="9" height="8" rx="2"/>
+                    <rect x="46" y="72" width="9" height="8" rx="2"/>
+                    <rect x="63" y="72" width="9" height="8" rx="2"/>
+                    <rect x="80" y="72" width="9" height="8" rx="2"/>
+
+                    <rect x="29" y="87" width="9" height="8" rx="2"/>
+                    <rect x="46" y="87" width="9" height="8" rx="2"/>
+                    <rect x="63" y="87" width="9" height="8" rx="2"/>
+
+                </svg>
+
+            </div>
+
+        </section>
+
+        <!-- Filter tabs -->
+        <nav class="events-tabs" aria-label="Filter events">
+
+            <a href="events.php?filter=all&amp;month=<?php echo htmlspecialchars($view->month); ?>"
+               class="events-tab <?php echo $view->filter == 'all' ? 'active' : ''; ?>">
+
+                All upcoming (<?php echo $view->counts['all']; ?>)
+
+            </a>
+
+            <a href="events.php?filter=going&amp;month=<?php echo htmlspecialchars($view->month); ?>"
+               class="events-tab <?php echo $view->filter == 'going' ? 'active' : ''; ?>">
+
+                Going (<?php echo $view->counts['going']; ?>)
+
+            </a>
+
+            <a href="events.php?filter=myclubs&amp;month=<?php echo htmlspecialchars($view->month); ?>"
+               class="events-tab <?php echo $view->filter == 'myclubs' ? 'active' : ''; ?>">
+
+                My clubs (<?php echo $view->counts['myclubs']; ?>)
+
+            </a>
+
+        </nav>
+
+        <!-- Events and calendar -->
+        <div class="events-layout">
+
+            <!-- Upcoming events -->
+            <section class="events-list">
+
+                <!-- Message displayed when there are no events -->
+                <?php if (empty($view->events)) { ?>
+
+                    <div class="panel">
+
+                        <p>No upcoming events to display.</p>
+
+                    </div>
+
+                <?php } ?>
+
+                <!-- Displays each event -->
+                <?php foreach ($view->events as $event) { ?>
+
+                    <?php
+                    $eventDate = strtotime($event['starts_at']);
+                    $isGoing = !empty($event['is_going']);
+
+                    // Checks if the event has reached capacity
+                    $isFull = $event['capacity'] !== null &&
+                        $event['going'] >= $event['capacity'];
+                    ?>
+
+                    <article class="my-event-card">
+
+                        <!-- Event date -->
+                        <div class="my-event-date <?php if ($isGoing) { echo 'going-date'; } ?>">
+
+                            <small>
+
+                                <?php echo strtoupper(date('M', $eventDate)); ?>
+
+                            </small>
+
+                            <strong>
+
+                                <?php echo date('j', $eventDate); ?>
+
+                            </strong>
+
+                            <small>
+
+                                <?php echo strtoupper(date('D', $eventDate)); ?>
+
+                            </small>
+
+                        </div>
+
+                        <!-- Event information -->
+                        <div class="my-event-content">
+
+                            <div class="my-event-top">
+
+                            <span class="my-event-club">
+
+                                <?php echo htmlspecialchars($event['club_name']); ?>
+
+                            </span>
+
+                                <!-- Attendance status -->
+                                <?php if ($isGoing) { ?>
+
+                                    <span class="event-going-status">
+
+                                    You're going
+
+                                </span>
+
+                                <?php } elseif ($isFull) { ?>
+
+                                    <span class="event-full-status">
+
+                                    Full
+
+                                </span>
+
+                                <?php } ?>
+
+                            </div>
+
+                            <!-- Event title -->
+                            <h2>
+
+                                <?php echo htmlspecialchars($event['title']); ?>
+
+                            </h2>
+
+                            <!-- Event details -->
+                            <div class="my-event-details">
+
+                            <span>
+
+                                <?php echo date('H:i', $eventDate); ?>
+
+                            </span>
+
+                                <span>
+
+                                <?php echo htmlspecialchars($event['location']); ?>
+
+                            </span>
+
+                                <span>
+
+                                <?php if ($event['capacity'] === null) { ?>
+
+                                    <?php echo $event['going']; ?> going · No limit
+
+                                <?php } else { ?>
+
+                                    <?php echo $event['going']; ?> of
+                                    <?php echo $event['capacity']; ?> going
+
+                                <?php } ?>
+
+                            </span>
+
+                            </div>
+
+                            <!-- Event action buttons -->
+                            <div class="my-event-actions">
+
+                                <form method="post"
+                                      action="events.php?filter=<?php echo htmlspecialchars($view->filter); ?>&amp;month=<?php echo htmlspecialchars($view->month); ?>">
+
+                                    <input type="hidden"
+                                           name="eventId"
+                                           value="<?php echo (int) $event['id']; ?>">
+
+                                    <!-- keeps same tab and month after page reloads -->
+                                    <input type="hidden"
+                                           name="filter"
+                                           value="<?php echo htmlspecialchars($view->filter); ?>">
+
+                                    <input type="hidden"
+                                           name="month"
+                                           value="<?php echo htmlspecialchars($view->month); ?>">
+
+                                    <!-- Security token -->
+                                    <?php if (isset($view->csrfToken)) { ?>
+
+                                        <input type="hidden"
+                                               name="csrf_token"
+                                               value="<?php echo htmlspecialchars($view->csrfToken); ?>">
+
+                                    <?php } ?>
+
+                                    <!-- Displays the correct attendance button -->
+                                    <?php if ($isGoing) { ?>
+
+                                        <button type="submit"
+                                                name="cancelAttendance"
+                                                class="secondary-button">
+
+                                            Can't go
+
+                                        </button>
+
+                                    <?php } elseif ($isFull) { ?>
+
+                                        <button type="button"
+                                                class="event-full-button"
+                                                disabled>
+
+                                            Event full
+
+                                        </button>
+
+                                    <?php } else { ?>
+
+                                        <button type="submit"
+                                                name="attendEvent"
+                                                class="primary-button">
+
+                                            I'm going
+
+                                        </button>
+
+                                    <?php } ?>
+
+                                </form>
+
+                                <!-- opens teams with the event added -->
+                                <a href="<?php echo htmlspecialchars($event['teams_url']); ?>"
+                                   target="_blank"
+                                   rel="noopener"
+                                   class="secondary-button">
+
+                                    Add to Teams
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                <?php } ?>
+
+            </section>
+
+            <!-- Right-hand side -->
+            <aside class="events-sidebar">
+
+                <!-- Monthly calendar -->
+                <section class="panel events-calendar">
+
+                    <?php
+
+                    // Calculates the selected month
+                    $monthStart = DateTime::createFromFormat(
+                        '!Y-m',
+                        $view->month
+                    );
+
+                    if (!$monthStart) {
+                        $monthStart = new DateTime('first day of this month');
+                    }
+
+                    // Calculates the previous month
+                    $previousMonth = clone $monthStart;
+                    $previousMonth->modify('-1 month');
+
+                    // Calculates the next month
+                    $nextMonth = clone $monthStart;
+                    $nextMonth->modify('+1 month');
+
+                    // Retrieves the number of days and starting weekday
+                    $daysInMonth = (int) $monthStart->format('t');
+                    $firstDay = (int) $monthStart->format('N');
+
+                    // Today's date
+                    $today = date('Y-m-d');
+
+                    // Stores event dates for the calendar
+                    $eventDays = [];
+                    $goingDays = [];
+
+                    foreach ($view->calendarEvents ?? $view->events as $event) {
+
+                        $date = date(
+                            'Y-m-d',
+                            strtotime($event['starts_at'])
+                        );
+
+                        $eventDays[] = $date;
+
+                        if (!empty($event['is_going'])) {
+                            $goingDays[] = $date;
+                        }
+                    }
+
+                    ?>
+
+                    <!-- Calendar heading -->
+                    <div class="calendar-heading">
+
+                        <a href="events.php?filter=<?php echo htmlspecialchars($view->filter); ?>&amp;month=<?php echo $previousMonth->format('Y-m'); ?>"
+                           class="calendar-arrow"
+                           aria-label="Previous month">
+
+                            &lsaquo;
+
+                        </a>
+
+                        <h2>
+
+                            <?php echo $monthStart->format('F Y'); ?>
+
+                        </h2>
+
+                        <a href="events.php?filter=<?php echo htmlspecialchars($view->filter); ?>&amp;month=<?php echo $nextMonth->format('Y-m'); ?>"
+                           class="calendar-arrow"
+                           aria-label="Next month">
+
+                            &rsaquo;
+
+                        </a>
+
+                    </div>
+
+                    <!-- Calendar days -->
+                    <div class="calendar-grid">
+
+                        <span class="calendar-weekday">MON</span>
+                        <span class="calendar-weekday">TUE</span>
+                        <span class="calendar-weekday">WED</span>
+                        <span class="calendar-weekday">THU</span>
+                        <span class="calendar-weekday">FRI</span>
+                        <span class="calendar-weekday">SAT</span>
+                        <span class="calendar-weekday">SUN</span>
+
+                        <!-- Days from the previous month -->
+                        <?php
+                        $previousMonthDays = (int) $previousMonth->format('t');
+                        ?>
+
+                        <?php for ($i = $firstDay - 1; $i > 0; $i--) { ?>
+
+                            <span class="calendar-day other-month">
+
+                            <?php echo $previousMonthDays - $i + 1; ?>
+
+                        </span>
+
+                        <?php } ?>
+
+                        <!-- Days in the selected month -->
+                        <?php for ($day = 1; $day <= $daysInMonth; $day++) { ?>
+
+                            <?php
+
+                            $date = $monthStart->format('Y-m') . '-' .
+                                str_pad($day, 2, '0', STR_PAD_LEFT);
+
+                            $dayClass = '';
+
+                            // Highlights events the user is attending
+                            if (in_array($date, $goingDays)) {
+                                $dayClass = 'calendar-going';
+
+                            } elseif (in_array($date, $eventDays)) {
+                                $dayClass = 'calendar-event';
+                            }
+
+                            // Highlights today's date
+                            if ($date === $today) {
+                                $dayClass .= ' calendar-today';
+                            }
+
+                            ?>
+
+                            <span class="calendar-day <?php echo $dayClass; ?>">
+
+                            <?php echo $day; ?>
+
+                        </span>
+
+                        <?php } ?>
+
+                        <!-- Days from the next month -->
+                        <?php
+                        $remainingDays = (7 - (($firstDay - 1 + $daysInMonth) % 7)) % 7;
+                        ?>
+
+                        <?php for ($i = 1; $i <= $remainingDays; $i++) { ?>
+
+                            <span class="calendar-day other-month">
+
+                            <?php echo $i; ?>
+
+                        </span>
+
+                        <?php } ?>
+
+                    </div>
+
+                    <!-- Calendar colour guide -->
+                    <div class="calendar-legend">
+
+                    <span>
+
+                        <i class="legend-dot legend-going"></i>
+
+                        You're going
+
+                    </span>
+
+                        <span>
+
+                        <i class="legend-dot legend-event"></i>
+
+                        Event
+
+                    </span>
+
+                        <span>
+
+                        <i class="legend-dot legend-today"></i>
+
+                        Today
+
+                    </span>
+
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+<?php require('template/footer.phtml'); ?>
+
+
