@@ -5,10 +5,8 @@ session_start();
 require_once('Models/ClubDataSet.php');
 require_once('Models/UserDataSet.php');
 
-// no login so use a fixed user for now
-$currentUserId = 3;
 
-// TEMP: no login yet, so pick a test user.
+
 // Default is Sarah (id 1). Add &as=2 to the URL to be Tom (the Climbing Club leader).
 // Replace these lines with Auth::requireLogin() once Auth.php exists.
 $userId = 1;

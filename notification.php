@@ -8,7 +8,7 @@ session_start();
 require_once('Models/NotificationDataSet.php');
 
 // no login so use a fixed user for now
-$currentUserId = 1;
+$currentUserId = 3;
 
 $notificationDataSet = new NotificationDataSet();
 
