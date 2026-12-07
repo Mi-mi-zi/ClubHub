@@ -756,6 +756,1010 @@ footer {
     }
 }
 
+/* Leader dashboard page */
+
+/*Success message*/
+.leader-success-message{
+    background-color: #e9f5ec;
+    border: 1px solid #c2dfcb;
+    color: #24754b;
+    border-radius: 9px;
+    padding: 15px 20px;
+    margin-bottom: 22px;
+    font-weight: bold;
+}
+
+/*error message*/
+.leader-error-message {
+    background-color: #fff1f3;
+    border: 1px solid #f0d0d6;
+    color: #991b30;
+    border-radius: 9px;
+    padding: 15px 20px;
+    margin-bottom:22px;
+    font-weight: bold;
+}
+
+
+/* Main dashboard heading */
+
+.leader-banner-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.leader-view-link {
+    display: inline-block;
+    background-color: white;
+    color: #991b30;
+    border-radius: 8px;
+    padding: 13px 20px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.leader-view-link:hover {
+    background-color: #fae9ec;
+}
+
+
+/* Quick navigation links */
+
+.leader-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.leader-quick-links a {
+    background-color: #b5374b;
+    border: 1px solid #d37a89;
+    color: white;
+    border-radius: 7px;
+    padding: 11px 17px;
+    font-size: 13px;
+}
+
+.leader-quick-links a:hover {
+    background-color: white;
+    color: #991b30;
+}
+
+
+/* Club details and event creation layout */
+
+.leader-management-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+.leader-panel {
+    margin-bottom: 25px;
+    min-width: 0;
+    scroll-margin-top: 20px;
+}
+
+
+/* Dark red section headings */
+
+.leader-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #991b30;
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin-bottom: 22px;
+    gap: 15px;
+}
+
+.leader-section-heading h2 {
+    color: white;
+    font-size: 22px;
+    margin: 0;
+}
+
+.leader-section-heading p {
+    color: #ffe7eb;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 7px 0 0;
+}
+
+.leader-section-heading span {
+    font-size: 23px;
+}
+
+
+/* Club and event forms */
+
+.leader-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.leader-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.leader-form-group label {
+    font-size: 14px;
+    color: #292929;
+    font-weight: bold;
+}
+
+
+/* Input boxes and description */
+
+.leader-form-group input,
+.leader-form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    background-color: white;
+    color: #292929;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+}
+
+.leader-form-group textarea {
+    resize: vertical;
+    line-height: 1.6;
+    min-height: 110px;
+}
+
+.leader-form-group input:focus,
+.leader-form-group textarea:focus {
+    outline: 2px solid #d6a0aa;
+    border-color: #991b30;
+}
+
+.leader-form-group small {
+    color: #666666;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* Event date and time */
+
+.leader-date-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+
+/* Full width form buttons */
+
+.leader-full-button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 5px;
+}
+
+
+/* Existing events */
+
+.leader-event-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.leader-event-card {
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.leader-event-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+}
+
+.leader-event-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.leader-event-details h3 {
+    color: #292929;
+    font-size: 17px;
+    margin: 0 0 10px;
+}
+
+.leader-event-details p {
+    color: #666666;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 5px 0;
+}
+
+.leader-event-details .leader-registration-text {
+    color: #24754b;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+
+/* Shows how many event places are booked */
+
+.event-capacity-bar {
+    display: block;
+    width: 100%;
+    height: 10px;
+    accent-color: #991b30;
+    margin: 12px 0 0;
+}
+
+.event-capacity-bar::-webkit-progress-bar {
+    background-color: #eeeeee;
+    border-radius: 10px;
+}
+
+.event-capacity-bar::-webkit-progress-value {
+    background-color: #991b30;
+    border-radius: 10px;
+}
+
+
+/* Event management buttons */
+
+.leader-event-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid #eeeeee;
+    padding-top: 17px;
+    margin-top: 20px;
+}
+
+.leader-event-actions button {
+    font-size: 12px;
+    padding: 9px 12px;
+}
+
+
+/* Remove member and cancel event buttons */
+
+.leader-remove-button {
+    background-color: #fff1f3;
+    border: 1px solid #edcbd2;
+    border-radius: 7px;
+    color: #991b30;
+    padding: 9px 13px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.leader-remove-button:hover {
+    background-color: #991b30;
+    color: white;
+}
+
+
+/* Member search */
+
+.leader-member-search {
+    margin-bottom: 22px;
+}
+
+.leader-member-search input {
+    width: 100%;
+    max-width: 400px;
+    background-color: #f6f6f7;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 13px 15px;
+    color: #292929;
+}
+
+
+/* Message when no information is available */
+
+.leader-empty-message {
+    background-color: #f6f6f7;
+    color: #666666;
+    border-radius: 8px;
+    padding: 15px;
+    line-height: 1.6;
+}
+
+
+/* Member table */
+
+.leader-table-container {
+    overflow-x: auto;
+}
+
+.leader-member-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.leader-member-table th {
+    background-color: #f6f6f7;
+    color: #454545;
+    font-size: 13px;
+    padding: 15px;
+    white-space: nowrap;
+}
+
+.leader-member-table td {
+    padding: 15px;
+    border-bottom: 1px solid #eeeeee;
+    color: #666666;
+    font-size: 13px;
+}
+
+.leader-member-table tbody tr:hover {
+    background-color: #fffafb;
+}
+
+
+/* Member profile information */
+
+.leader-member-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.leader-member-name strong {
+    color: #292929;
+}
+
+.leader-member-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #fae9ec;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Leader and member labels */
+
+.leader-role-tag {
+    display: inline-block;
+    background-color: #fae9ec;
+    color: #991b30;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 6px 12px;
+}
+
+.member-role-tag {
+    display: inline-block;
+    background-color: #e9f5ec;
+    color: #24754b;
+    border-radius: 20px;
+    font-size: 12px;
+    padding: 6px 12px;
+}
+
+
+/* Buttons waiting for backend functionality */
+
+.leader-page button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.leader-page .leader-remove-button:disabled:hover {
+    background-color: #fff1f3;
+    color: #991b30;
+}
+
+
+/* Layout for smaller laptops and tablets */
+
+@media screen and (max-width: 1000px) {
+
+    .leader-management-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .leader-event-list {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* Layout for mobile phones */
+
+@media screen and (max-width: 650px) {
+
+    .leader-banner-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .leader-view-link {
+        margin-bottom: 15px;
+    }
+
+    .leader-quick-links {
+        gap: 8px;
+    }
+
+    .leader-quick-links a {
+        font-size: 12px;
+        padding: 9px 12px;
+    }
+
+    .leader-section-heading h2 {
+        font-size: 20px;
+    }
+
+    .leader-date-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .leader-event-card {
+        padding: 15px;
+    }
+
+    .leader-event-actions {
+        gap: 8px;
+    }
+
+    .leader-event-actions button {
+        flex: 1;
+    }
+
+    .leader-member-table {
+        min-width: 600px;
+    }
+}
+/*View club page*/
+
+
+
+    /* Link back to the homepage */
+
+.back-link {
+    display: inline-block;
+    color: #b51e36;
+    font-weight: bold;
+    margin-bottom: 22px;
+}
+
+    .back-link:hover {
+        text-decoration: underline;
+    }
+
+
+    /* Arranges the club details and join card */
+
+    .club-top-section {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 25px;
+        margin-bottom: 22px;
+    }
+
+
+    /* Main club information card */
+
+    .club-information {
+        background-color: white;
+        border: 1px solid #e5e5e5;
+        border-radius: 13px;
+        padding: 25px;
+    }
+
+    .club-introduction {
+        display: flex;
+        align-items: flex-start;
+        gap: 23px;
+    }
+
+
+    /* Club image */
+
+    .club-profile-image {
+        width: 160px;
+        height: 160px;
+        flex-shrink: 0;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 65px;
+    }
+
+
+    /* Club name and description */
+
+    .club-introduction-details {
+        flex: 1;
+    }
+
+    .club-introduction-details h1 {
+        color: #292929;
+        font-size: 30px;
+        margin: 0 0 14px;
+    }
+
+    .club-profile-description {
+        color: #666666;
+        line-height: 1.7;
+        font-size: 15px;
+        margin: 0 0 18px;
+    }
+
+
+    /* Membership statistics */
+
+    .club-statistics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+        border-top: 1px solid #eeeeee;
+        padding-top: 23px;
+        margin-top: 23px;
+    }
+
+    .club-statistic strong {
+        color: #991b30;
+        font-size: 21px;
+    }
+
+    .club-statistic p {
+        color: #666666;
+        font-size: 13px;
+        margin: 6px 0 0;
+    }
+
+    .club-leader {
+        color: #666666;
+        font-size: 13px;
+        margin: 22px 0 0;
+    }
+
+    .club-leader strong {
+        color: #292929;
+    }
+
+
+    /* Separate join club card */
+
+    .join-club-panel {
+        background-color: white;
+        border: 1px solid #e5e5e5;
+        border-radius: 13px;
+        padding: 30px;
+        min-height: 300px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .join-club-icon {
+        width: 65px;
+        height: 65px;
+        background-color: #fae9ec;
+        color: #991b30;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        margin-bottom: 18px;
+    }
+
+    .join-club-panel h2 {
+        color: #991b30;
+        font-size: 24px;
+        margin: 0 0 12px;
+    }
+
+    .join-club-panel p {
+        color: #666666;
+        line-height: 1.7;
+        margin: 0 0 22px;
+    }
+
+    .join-club-panel .primary-button {
+        width: 100%;
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    .join-club-panel small {
+        color: #666666;
+        margin-top: 13px;
+    }
+
+
+    /* Message for visitors */
+
+    .visitor-message {
+        background-color: #fff1f3;
+        border: 1px solid #f0d0d6;
+        border-radius: 9px;
+        color: #991b30;
+        padding: 15px 20px;
+        margin-bottom: 25px;
+    }
+
+    .visitor-message p {
+        margin: 0;
+        line-height: 1.6;
+    }
+
+
+    /* Places the chat on the left and events on the right */
+
+    .club-bottom-section {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 25px;
+        align-items: stretch;
+    }
+
+
+    /* Club chat */
+
+    .club-chat-panel {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 450px;
+    }
+
+    .chat-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: #991b30;
+        color: white;
+        border-radius: 10px;
+        padding: 15px 18px;
+        margin-bottom: 20px;
+    }
+
+    .chat-heading h2 {
+        margin: 0;
+        color: white;
+    }
+
+    .chat-heading span {
+        font-size: 22px;
+        color: white;
+    }
+
+
+    /* Area containing all messages */
+
+    .chat-messages {
+        flex: 1;
+        min-height: 230px;
+        max-height: 450px;
+        overflow-y: auto;
+    }
+
+
+    /* Individual chat message */
+
+    .chat-message {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .chat-avatar {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        background-color: #fae9ec;
+        color: #991b30;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 12px;
+    }
+
+    .chat-message-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .chat-message-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 6px;
+    }
+
+    .chat-message-header strong {
+        color: #292929;
+    }
+
+    .chat-message-header span {
+        color: #666666;
+        font-size: 12px;
+    }
+
+    .chat-message-content p {
+        color: #454545;
+        line-height: 1.6;
+        margin: 0;
+        overflow-wrap: break-word;
+    }
+
+    /*"Disappearing messages are on" note, centres like a system message*/
+    .chat-system-note{
+        text-align: center;
+        font-size: 12px;
+        color: #666666;
+        background-color: #f6f6f7;
+        border-radius: 8px;
+        padding: 8px 12px;
+        margin: 10px 0;
+    }
+
+    .chat-system-note a{
+        color: #991b30;
+        font-weight: bold;
+    }
+
+
+    /* Shown instead of the message input for visitors */
+
+    .chat-join-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        border: 1px dashed #cccccc;
+        background-color: #f6f6f7;
+        border-radius: 9px;
+        padding: 17px;
+        margin-top: 20px;
+    }
+
+    .chat-join-box p {
+        color: #666666;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+
+    /* Upcoming events section */
+
+    .club-events-panel {
+        min-width: 0;
+    }
+
+    .club-events-panel h2 {
+        color: #292929;
+    }
+
+
+    /* Individual event card */
+
+    .club-event-card {
+        background-color: #fcfcfc;
+        border: 1px solid #e5e5e5;
+        border-radius: 10px;
+        padding: 15px;
+        margin-top: 18px;
+    }
+
+    .club-event-information {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+    }
+
+    .club-event-card .event-date {
+        min-width: 55px;
+        padding: 12px 8px;
+    }
+
+    .club-event-card .event-date strong {
+        margin: 5px 0;
+    }
+
+    .club-event-card .event-details {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .club-event-card .event-details h3 {
+        line-height: 1.4;
+    }
+
+    .club-event-card .event-details p {
+        line-height: 1.5;
+    }
+
+
+    /* Disabled RSVP button for visitors */
+
+    .rsvp-button {
+        width: 100%;
+        padding: 11px;
+        margin-top: 15px;
+        background-color: #f1f1f1;
+        color: #666666;
+        border: 1px solid #dddddd;
+        border-radius: 7px;
+        cursor: not-allowed;
+    }
+
+
+    /* Layout for tablets and smaller laptops */
+
+    @media screen and (max-width: 1000px) {
+
+        .club-top-section {
+            grid-template-columns: 1fr;
+        }
+
+        .club-bottom-section {
+            grid-template-columns: 1fr;
+        }
+
+        .join-club-panel {
+            min-height: 250px;
+        }
+
+        .join-club-panel .primary-button {
+            max-width: 350px;
+        }
+
+    }
+
+
+    /* Layout for mobile phones */
+
+    @media screen and (max-width: 650px) {
+
+        .club-information {
+            padding: 18px;
+        }
+
+        .club-introduction {
+            flex-direction: column;
+        }
+
+        .club-profile-image {
+            width: 100%;
+            height: 160px;
+        }
+
+        .club-introduction-details h1 {
+            font-size: 25px;
+        }
+
+        .club-statistics {
+            gap: 10px;
+        }
+
+        .club-statistic strong {
+            font-size: 17px;
+        }
+
+        .club-top-section,
+        .club-bottom-section {
+            gap: 15px;
+        }
+
+        .join-club-panel {
+            padding: 23px;
+        }
+
+        .chat-join-box {
+            flex-direction: column;
+            align-items: stretch;
+            text-align: center;
+        }
+
+        .chat-message-header {
+            gap: 5px;
+        }
+
+    }
+    /*Club chat: new parts (disclaimer, send, errors)*/
+
+    /*Messages are not private warning*/
+    .chat-disclaimer {
+        background-color: #fff8e6;
+        border-left: 4px solid #e0a800;
+        color: #5c4500;
+        border-radius: 6px;
+        padding: 10px 14px;
+        font-size: 13px;
+        line-height: 1.5;
+        margin: 0 0 18px;
+    }
+
+    /*Error after a failed post*/
+    .chat-error {
+        background-color: #fff1f3;
+        border: 1px solid #f0d0d6;
+        color: #991b30;
+        border-radius: 9px;
+        padding: 12px 15px;
+        font-weight: bold;
+        margin: 15px 0 0;
+    }
+
+    /*Type box + Send button (members only)*/
+    .chat-form{
+        display: flex;
+        align-items: flex-end;
+        gap: 10px;
+        border-top: 1px solid #eeeeee;
+        padding-top: 18px;
+        margin-top: 20px;
+    }
+
+    .chat-form textarea {
+        flex: 1;
+        min-width: 0;
+        resize: vertical;
+        padding: 12px 14px;
+        border: 1px solid #dddddd;
+        border-radius: 9px;
+        font-family: inherit;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .chat-form textarea:focus{
+        outline: 2px solid #f0d0d6;
+        border-color: #991b30;
+    }
+
+    /*Small grey hint under the form*/
+    .chat-hint {
+        color: #666666;
+        font-size: 12px;
+        margin: 7px 0 0;
+    }
+
+    /*Phones: stack the box and button*/
+    @media screen and (max-width: 650px){
+        .chat-form {
+            flex-direction: column;
+            align-items: stretch;
+        }
+    }
+
+
+
+
+
+
 /* ===================================
    View club page
    =================================== */
@@ -865,6 +1869,40 @@ footer {
 
 .club-leader strong {
     color: #292929;
+}
+
+.club-switcher {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #ffffff;
+    border: 1px solid #e4e4e4;
+    border-radius: 16px;
+    padding: 16px 24px;
+    margin-bottom: 24px;
+}
+
+.club-switcher label {
+    font-weight: 700;
+    font-size: 16px;
+    color: #222222;
+}
+
+.club-switcher select {
+    font: inherit;
+    font-size: 16px;
+    padding: 12px 40px 12px 16px;
+    border: 1px solid #d6d6d6;
+    border-radius: 12px;
+    background-color: #ffffff;
+    color: #222222;
+    cursor: pointer;
+    min-width: 220px;
+}
+
+.club-switcher select:focus {
+    outline: 2px solid #991b30;
+    outline-offset: 2px;
 }
 
 
@@ -1849,7 +2887,8 @@ footer {
     font-weight: bold;
 }
 
-.edit-form-group input {
+.edit-form-group input,
+.edit-form-group select {
     width: 100%;
     box-sizing: border-box;
     background-color: white;
@@ -1860,7 +2899,8 @@ footer {
     font-size: 14px;
 }
 
-.edit-form-group input:focus {
+.edit-form-group input:focus,
+.edit-form-group select:focus {
     outline: 2px solid #d6a0aa;
     border-color: #991b30;
 }
@@ -3096,3 +4136,4 @@ a.primary-button {
     }
 
 }
+

@@ -36,7 +36,8 @@ class UserDataSet {
     /*
      * save the edit profile form. department and email are not changed here
      */
-    public function updateProfile($userId, $name, $location, $interests, $vibeTags, $picturePath = null) {
+    public function updateProfile($userId, $name, $location, $interests, $vibeTags, $picturePath = null)
+    {
         $sql = "UPDATE users SET name = :name, location = :location, interests = :interests, vibe_tags = :vibeTags";
         if ($picturePath != null) {
             $sql .= ", profile_picture = :picture";
@@ -54,5 +55,17 @@ class UserDataSet {
         $statement->bindValue(':userId', $userId, PDO::PARAM_INT);
         $statement->execute();
     }
+
+        /*
+         * save the disappearing messages setting ('off', '24h', or '7d')
+         * */
+        public function updateDisappearing($userId, $setting)
+        {
+            $statement = $this->_bdHandle->prepare("UPDATE users SET disappearing = :setting WHERE id = :userId");
+            $statement->bindValue(':setting', $setting);
+            $statement->bindValue(':userId', $userId, PDO::PARAM_INT);
+            $statement->execute();
+        }
+
 
 }
