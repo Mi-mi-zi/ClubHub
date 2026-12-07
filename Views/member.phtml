@@ -40,18 +40,17 @@
                     <div class="member-buttons">
                         <a href="view_club.php?id=<?php echo $club->getId(); ?>" class="primary-button">See upcoming events</a>
 
-<!--                        <form method="post" onsubmit="return confirm('Leave --><?php //echo htmlspecialchars(addslashes($club->getName())); ?>
-                            <form method="post" action="club_action.php" onsubmit="return confirm('Leave <?php echo htmlspecialchars(addslashes(($club->getName()))); ?>?');">
-                            <input type="hidden" name="clubId" value="<?php echo $club->getId(); ?>">
-                                <input type="hidden" name="returnTo" value="member.php">
-                            <button type="submit" name="leaveButton" class="secondary-button">Leave club</button>
-                        </form>
+                        <!-- opens the pop up and says which club was clicked -->
+                        <button type="button"
+                                class="secondary-button leave-open"
+                                data-club-id="<?php echo $club->getId(); ?>"
+                                data-club-name="<?php echo htmlspecialchars($club->getName()); ?>">
+                            Leave Club
+                        </button>
                     </div>
                 </div>
             </div>
-
         <?php } ?>
-
     </div>
 
 <?php require('template/footer.phtml'); ?>

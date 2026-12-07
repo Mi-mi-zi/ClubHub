@@ -61,7 +61,7 @@ class UserDataSet {
          * */
         public function updateDisappearing($userId, $setting)
         {
-            $statement = $this->_bdHandle->prepare("UPDATE users SET disappearing = :setting WHERE id = :userId");
+            $statement = $this->_dbHandle->prepare("UPDATE users SET disappearing = :setting WHERE id = :userId");
             $statement->bindValue(':setting', $setting);
             $statement->bindValue(':userId', $userId, PDO::PARAM_INT);
             $statement->execute();

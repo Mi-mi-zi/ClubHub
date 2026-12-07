@@ -10,5 +10,58 @@
 
 </footer>
 
+<?php if (!empty($_SESSION['toast'])) { ?>
+    <div class="toast" role="status"><?php echo htmlspecialchars($_SESSION['toast']); ?></div>
+    <?php unset($_SESSION['toast']); // deletes it so it only shows once ?>
+<?php } ?>
+
+<!-- shared "are you sure?" pop up for every leave button -->
+<dialog id="leave-dialog" class="leave-dialog" aria-labelledby="leave-dialog-title">
+
+    <!-- this form is what actually leaves the club -->
+    <form method="post" action="club_action.php">
+        <h2 id="leave-dialog-title">Leave <span id="leave-dialog-club"></span>?</h2>
+        <p>Your RSVPs to this clubs upcoming events will be cancelled. You can join again at any time</p>
+
+        <!-- all three are filled in by the script below when a leave button is clicked -->
+        <input type="hidden" name="clubId" id="leave-dialog-club-id">
+        <input type="hidden" name="returnTo" id="leave-dialog-club-return-to">
+
+        <div class="leave-dialog-buttons">
+            <button type="button" class="secondary-button" id="leave-dialog-cancel">Cancel</button>
+            <button type="submit" name="leaveButton" class="primary-button">Leave</button>
+        </div>
+    </form>
+</dialog>
+
+<script>
+    const leaveDialog = document.getElementById('leave-dialog');
+
+    // any button with class="leave-open" on the page opens the pop up
+    document.querySelectorAll('.leave-open').forEach(function (button) {
+        button.addEventListener('click', function () {
+            // copy this club's details from the button into the pop up
+            document.getElementById('leave-dialog-club').textContent = button.dataset.clubName;
+            document.getElementById('leave-dialog-club-id').value = button.dataset.clubId;
+            // page to come back to (falls back to member.php if the button didn't say)
+            var thisPage = window.location.pathname.split('/').pop() + window.location.search;
+            document.getElementById('leave-dialog-club-return-to').value = button.dataset.returnTo || thisPage;
+            leaveDialog.showModal();
+        });
+    });
+
+    // Cancel button closes the pop up
+    document.getElementById('leave-dialog-cancel').addEventListener('click', function () {
+        leaveDialog.close();
+    });
+
+    // clicking the dark background also closes it (Esc works too)
+    leaveDialog.addEventListener('click', function (e) {
+        if (e.target === leaveDialog) leaveDialog.close();
+    });
+</script>
+<!-- prevents page from reloading everytime a link is clicked -->
+<script src="js/keep-scroll.js"></script>
+
 </body>
 </html>

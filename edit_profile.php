@@ -7,14 +7,14 @@
  */
 
 session_start();
-
+require_once('current_user.php');
 require_once('Models/UserDataSet.php');
 
 $view = new stdClass();
 $view->pageTitle = 'Edit Profile';
 $view->activePage = 'profile';
 
-$currentUserId = 1;
+
 
 $userDataSet = new UserDataSet();
 

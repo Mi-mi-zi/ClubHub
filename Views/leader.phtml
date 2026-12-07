@@ -1,7 +1,5 @@
 <?php require('template/header.phtml');?>
 
-
-
     <main class="container leader-page">
 
 
@@ -451,7 +449,7 @@
                 <!-- Displays each event -->
                 <?php foreach ($events as $event) { ?>
 
-                    <article class="leader-event-card">
+                    <article class="leader-event-card" id="event-<?php echo (int) $event['id']; ?>">
 
                         <div class="leader-event-top">
 
@@ -537,34 +535,106 @@
                         </div>
 
                         <!-- Event management buttons -->
+                        <?php
+                        $editingThis = ((int) ($_GET['edit'] ?? 0) === (int) $event['id']);
+                        $viewingThis = ((int) ($_GET['attendees'] ?? 0) === (int) $event['id']);
+                        $eventUrl = 'leader.php?id=' . (int) $club['id'];
+                        $eventAnchor = '#event-' . (int) $event['id'];?>
+
                         <div class="leader-event-actions">
 
-                            <button type="button"
-                                    class="secondary-button"
-                                    disabled>
+                            <?php if ($viewingThis) { ?>
 
-                                View attendees
+                                <a href="<?php echo $eventUrl . $eventAnchor; ?>"
+                                   class="secondary-button">Hide attendees</a>
 
-                            </button>
+                            <?php } else { ?>
 
-                            <button type="button"
-                                    class="secondary-button"
-                                    disabled>
+                                <a href="<?php echo $eventUrl . '&attendees=' . (int) $event['id'] . $eventAnchor; ?>"
+                                class="secondary-button">View attendees (<?php echo count($event['attendees']); ?>)</a>
 
-                                Edit event
+                            <?php } ?>
 
-                            </button>
+                            <?php if ($editingThis) { ?>
 
-                            <button type="button"
-                                    class="leader-remove-button"
-                                    disabled>
+                                <a href="<?php echo $eventUrl . $eventAnchor; ?>"
+                                   class="secondary-button">Close editor</a>
 
-                                Cancel event
+                            <?php } else { ?>
 
-                            </button>
+                                <a href="<?php echo $eventUrl . '&edit=' . (int) $event['id'] . $eventAnchor; ?>"
+                                   class="secondary-button">Edit event</a>
+
+                            <?php } ?>
+
+                            <form method="post" action="leader.php"
+                                  onsubmit="return confirm('Cancel this event? Everyone who registered will be told.');">
+                                <input type="hidden" name="action" value="cancel_event">
+                                <input type="hidden" name="club_id" value="<?php echo (int) $club['id']; ?>">
+                                <input type="hidden" name="event_id" value="<?php echo (int) $event['id']; ?>">
+                                <button type="button" class="leader-remove-button cancel-event-open"
+                                        data-event-id="<?php echo (int) $event['id']; ?>"
+                                        data-event-title="<?php echo htmlspecialchars($event['title']); ?>">Cancel event</button>
+                            </form>
 
                         </div>
 
+                        <?php if ($viewingThis) { ?>
+                            <div class="leader-event-panel">
+                                <?php if (count($event['attendees']) === 0) { ?>
+                                    <p>Nobody has registered yet.</p>
+
+                                <?php } else { ?>
+                                    <ul class="leader-attendee-list">
+                                        <?php foreach ($event['attendees'] as $attendee) { ?>
+                                            <li>
+                                                <strong><?php echo htmlspecialchars($attendee['name']); ?></strong>
+                                                . <?php echo htmlspecialchars($attendee['department']); ?>
+                                            </li>
+                                        <?php } ?>
+                                    </ul>
+                                <?php } ?>
+                            </div>
+                        <?php } ?>
+
+                        <?php if ($editingThis) { ?>
+                            <div class="leader-event-panel">
+                                <form method="post" action="leader.php" class="leader-form">
+                                    <input type="hidden" name="action" value="update_event">
+                                    <input type="hidden" name="club_id" value="<?php echo (int) $club['id']; ?>">
+                                    <input type="hidden" name="event_id" value="<?php echo (int) $event['id']; ?>">
+
+                                    <div class="leader-form-group">
+                                        <label>Event name</label>
+                                        <input type="text" name="title" maxlength="100" required value="<?php echo htmlspecialchars($event['title']); ?>">
+                                    </div>
+
+                                    <div class="leader-date-grid">
+                                        <div class="leader-form-group">
+                                            <label>Date</label>
+                                            <input type="date" name="event_date" required value="<?php echo substr($event['starts_at'], 0, 10); ?>">
+                                        </div>
+                                        <div class="leader-form-group">
+                                            <label>Time</label>
+                                            <input type="time" name="event_time" required value="<?php echo substr($event['starts_at'], 11, 5); ?>">
+                                        </div>
+                                    </div>
+
+                                    <div class="leader-form-group">
+                                        <label>Location</label>
+                                        <input type="text" name="location" required value="<?php echo htmlspecialchars($event['location']); ?>">
+                                    </div>
+
+                                    <div class="leader-form-group">
+                                        <label>Maximum capacity</label>
+                                        <input type="number" name="capacity" min="1" placeholder="No limit" value="<?php echo $event['capacity'] === null ? '' : (int) $event['capacity']; ?>">
+                                        <small>Blank = unlimited. Can't be lower than the <?php echo (int) $event['going']; ?> already going.</small>
+                                    </div>
+
+                                    <button type="submit" class="primary-button leader-full-button">Save event</button>
+                                </form>
+                            </div>
+                        <?php } ?>
                     </article>
 
                 <?php } ?>
@@ -736,5 +806,53 @@
         <?php require 'Views/chat.phtml'; ?>
 
     </main>
+
+<! -- pop-up for cancelling an event (same look as the leave club pop-up) -->
+<dialog id="cancel-event-dialog" class="leave-dialog" aria-labelledby="cancel-event-heading">
+
+    <form method="post" action="leader.php">
+        <h2 id="cancel-event-heading">Cancel event?</h2>
+        <p>Everyone who registered will be told. This can't be undone.</p>
+
+
+        <input type="hidden" name="action" value="cancel_event">
+        <input type="hidden" name="club_id" value="<?php echo (int) $club['id']; ?>">
+        <input type="hidden" name="event_id" id="cancel-event-id" value="">
+
+        <div class="leave-dialog-buttons">
+            <button type="button" class="secondary-button" id="cancel-event-close">Keep event</button>
+            <button type="submit" class="primary-button">Cancel event</button>
+        </div>
+    </form>
+</dialog>
+
+<script>
+    // everything is wrapped in a function so its variables stay private
+    // and can't clash with the leave pop-up script in footer.phtml
+    (function () {
+
+        // find the cancel-event pop-up (the <dialog> above) and keep it in a variable
+        var dialog = document.getElementById('cancel-event-dialog');
+
+        //if this page as no pop-up, stay here
+        // so the rest of the script doesn't cause errors
+        if (!dialog) { return; }
+
+        // each cancel event button fills in which event was clicked, then opens the pop-up
+        document.querySelectorAll('.cancel-event-open').forEach(function (button) {
+            button.addEventListener('click', function () {
+                document.getElementById('cancel-event-id').value = button.dataset.eventId;
+                document.getElementById('cancel-event-heading').textContent =
+                    'Cancel ' + button.dataset.eventTitle + '?';
+                dialog.showModal();
+            });
+        });
+
+        document.getElementById('cancel-event-close').addEventListener('click', function () {
+            dialog.close();
+        });
+
+    })();
+</script>
 
 <?php require('template/footer.phtml');

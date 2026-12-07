@@ -147,12 +147,6 @@ foreach ($view->clubs as $club) {
 
                         </div>
 
-<!--                        <form method="post" action="index.php">-->
-<!--                            <input type="hidden" name="clubId" value="--><?php //echo (int) $club['id']; ?><!--">-->
-<!--                            <button type="submit" name="joinButton" class="secondary-button">+ Join</button>-->
-<!---->
-<!--                        </form>-->
-
                             <form method="post" action="club_action.php">
                                 <input type="hidden" name="clubId" value="<?php echo (int) $club['id']; ?>">
                                 <input type="hidden" name="returnTo" value="<?php echo htmlspecialchars(basename($_SERVER['SCRIPT_NAME']) . (empty($_SERVER['QUERY_STRING']) ? '' : '?' . $_SERVER['QUERY_STRING'])); ?>">
@@ -269,7 +263,7 @@ foreach ($view->clubs as $club) {
                     <p>No events this week.</p>
                 <?php } ?>
 
-                <a href="#" class="panel-link">
+                <a href="events.php" class="panel-link">
 
                     View all events →
 
@@ -423,15 +417,7 @@ foreach ($view->clubs as $club) {
                                     View club →
                                 </a>
 
-                                <!-- Climbing Club has a view page for now -->
-<!--                                --><?php //if ($club->isMember()) { ?>
-<!--                                    <button type="button" class="joined-button" disabled> Joined ✓</button>-->
-<!--                                --><?php //} else { ?>
-<!--                                    <form method="post" action="index.php">-->
-<!--                                        <input type="hidden" name="clubId" value="--><?php //echo (int) $club->getId(); ?><!--">-->
-<!--                                        <button type="submit" name="joinButton" class="primary-button">+ Join</button>-->
-<!--                                    </form>-->
-<!--                                --><?php //} ?>
+                                <!-- Leave/Join Button -->
                                 <?php require('Views/club_action.phtml'); ?>
 
                             </div>

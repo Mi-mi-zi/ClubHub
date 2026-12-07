@@ -1,10 +1,11 @@
 <?php
 
 session_start();
+require_once('current_user.php');
 require_once('Models/ClubDataSet.php');
 
 
-$userId = 1; //uses the same test user as the page the message came from
+
 if (isset($_SESSION['user_id'])){
     $userId = (int) $_SESSION['user_id'];
 }
