@@ -112,4 +112,24 @@ class NotificationDataSet extends DataSet
         $statement = $this->_dbHandle->prepare($sql);
         $statement->execute([$type, $clubId, $eventId, $message, $link, $now, $clubId, $exceptUserId]);
     }
+
+
+    /*
+     * Send one notification to one user (e.g. removed from a club, made leader).
+     * $type must be the one the notifications table allows, so it picks the bell icon:
+     * 'club_created shows a star, 'event_cancelled' shows an X
+     * */
+    public function notifyUser(int $userId, string $type, int $clubId, string $message, string $link){
+
+        $statement = $this->_dbHandle->prepare(
+            "INSERT INTO notifications (user_id, type, club_id, message, link, created_at)
+                   VALUES (:userId, :type, :clubId, :message, :link, :createdAt)");
+        $statement->bindValue(':userId', $userId, PDO::PARAM_INT);
+        $statement->bindValue(':type', $type);
+        $statement->bindValue(':clubId', $clubId, PDO::PARAM_INT);
+        $statement->bindValue(':message', $message);
+        $statement->bindValue(':link', $link);
+        $statement->bindValue(':createdAt', gmdate('Y-m-d H:i:s'));
+        $statement->execute();
+    }
 }
