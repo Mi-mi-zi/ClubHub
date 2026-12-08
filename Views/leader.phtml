@@ -665,7 +665,21 @@
 
             </div>
 
-            <!-- Member search -->
+            <!-- Member search: reloads the page showing only matching members (like discover) -->
+            <form method="get" action="leader.php#manage-members" class="leader-member-search">
+                <!--Keeps us on this club's dashboard-->
+                <input type="hidden" name="id" value="<?php echo (int) $club['id']; ?>">
+
+                <input type="search"
+                    name="member_search"
+                    aria-label="Search club members"
+                    placeholder="Search by name or department..."
+                    value="<?php echo htmlspecialchars($memberSearch); ?>">
+                <button type="submit" class="secondary-button">Search</button>
+                <?php if ($memberSearch !== '') { ?>
+                    <a href="leader.php?id=<?php echo (int) $club['id']; ?>#manage-members" class="leader-clear-search">Clear</a>
+                <?php } ?>
+            </form>
             <div class="leader-member-search">
 
                 <input type="search"
@@ -777,14 +791,24 @@
                                     —
 
                                 <?php } else { ?>
+                                    <div class="leader-member-actions">
+                                        <button type="button"
+                                            class="secondary-button member-action-open"
+                                            data-action="transfer_leader"
+                                            data-member-id="<?php echo (int) $member['id']; ?>"
+                                            data-member-name="<?php echo htmlspecialchars($member['name']); ?>">
+                                         Make leader
+                                        </button>
 
-                                    <button type="button"
-                                            class="leader-remove-button"
-                                            disabled>
+                                        <button type="button"
+                                        class="leader-remove-button member-action-open"
+                                        data-action="remove_member"
+                                        data-member-id="<?php echo (int) $member['id']; ?>"
+                                        data-member-name="<?php echo htmlspecialchars($member['name']); ?>">
+                                    Remove
+                                        </button>
 
-                                        Remove
-
-                                    </button>
+                                    </div>
 
                                 <?php } ?>
 
@@ -807,7 +831,7 @@
 
     </main>
 
-<! -- pop-up for cancelling an event (same look as the leave club pop-up) -->
+<!-- pop-up for cancelling an event (same look as the leave club pop-up) -->
 <dialog id="cancel-event-dialog" class="leave-dialog" aria-labelledby="cancel-event-heading">
 
     <form method="post" action="leader.php">
@@ -854,5 +878,59 @@
 
     })();
 </script>
+
+<!-- pop-up for removing a member or making them the leader-->
+<dialog id="member-action-dialog" class="leave-dialog" aria-labelledby="member-action-heading">
+    <form method="post" action="leader.php">
+        <h2 id="member-action-heading"></h2>
+        <p id="member-action-text"></p>
+
+        <input type="hidden" name="action" id="member-action-type">
+        <input type="hidden" name="club_id" value="<?php echo (int) $club['id']; ?>">
+        <input type="hidden" name="member_id" id="member-action-id">
+
+        <div class="leave-dialog-buttons">
+            <button type="button" class="secondary-button" id="member-action-close">Cancel</button>
+            <button type="submit" class="primary-button" id="member-action-confirm">Confirm</button>
+        </div>
+    </form>
+</dialog>
+
+<script>
+    //wrapped in a function so its variables can't clash with the other pop-up script
+    (function () {
+        var dialog = document.getElementById('member-action-dialog');
+        if (!dialog) { return; }
+
+        // each Remove / Make leader button fills in the pop-up, then opens it
+        document.querySelectorAll('.member-action-open').forEach(function (button) {
+            button.addEventListener('click', function () {
+                var name = button.dataset.memberName;
+                document.getElementById('member-action-type').value = button.dataset.action;
+                document.getElementById('member-action-id').value = button.dataset.memberId;
+
+                if (button.dataset.action === 'transfer_leader') {
+                    document.getElementById('member-action-heading').textContent = 'Make ' + name + ' the leader?';
+                    document.getElementById('member-action-text').textContent =
+                        'You will become a normal member and will no longer be able to manage this club.';
+                    document.getElementById('member-action-confirm').textContent = 'Make leader';
+                } else {
+                    document.getElementById('member-action-heading').textContent = 'Remove ' + name + '?';
+                    document.getElementById('member-action-text').textContent =
+                        'They will be removed from the club and their RSVPs to upcoming events will be cancelled. They can join again later.';
+                    document.getElementById('member-action-confirm').textContent = 'Remove';
+                }
+                dialog.showModal();
+            });
+        });
+        document.getElementById('member-action-close').addEventListener('click', function () {
+            dialog.close();
+        });
+    })();
+</script>
+
+
+
+
 
 <?php require('template/footer.phtml');

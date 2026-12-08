@@ -17,6 +17,7 @@ require_once('current_user.php');
 require_once('Models/ClubDataSet.php');
 require_once('Models/EventsDataSet.php');
 require_once('Models/UserDataSet.php');
+require_once('Models/NotificationDataSet.php');
 
 
 //which club: (from the link, or from the hidden field when a form is submitted
@@ -30,10 +31,13 @@ if (isset($_POST['club_id'])){
 
 $clubDataSet = new ClubDataSet();
 $eventsDataSet = new EventsDataSet();
+$notificationDataSet = new NotificationDataSet();
+$userDataSet = new UserDataSet();
 
 
 $ledClubs = $clubDataSet->fetchLedClubs($userId);
 if (count($ledClubs) === 0) {
+    $_SESSION['toast'] = "You don't lead any clubs yet. Start one from the Discover page.";
     header('Location: index.php');
     exit;
 }
@@ -52,8 +56,9 @@ if ($clubData === null){
 
 //Only the header may manager the club (checked on the server, not just by hiding links)
 if($clubData->getLeaderId() != $userId){
-    http_response_code(403);
-    exit('Only the club leader can manage this club');
+    $_SESSION['toast'] = 'Only the club leader can manage this club.';
+    header('Location: view_club.php?id=' . $clubId);
+    exit;
 }
 
 //Handles the forms (POST), then redirect back so a refresh doesn't resubmit
@@ -167,6 +172,42 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
         }
     }
 
+    //remove a member, or hand the club over to another member
+    if ($action === 'remove_member' || $action === 'transfer_leader') {
+        $memberId = 0;
+        if (isset($_POST['member_id'])) {
+            $memberId = (int)$_POST['member_id'];
+        }
+
+        //fetchClub with the member's id tells us if they're in this club
+        $memberClub = $clubDataSet->fetchClub($clubId, $memberId);
+        $memberUser = $userDataSet->fetchUser($memberId);
+
+        if ($memberId === 0 || $memberId === $userId || $memberClub === null
+            || !$memberClub->isMember() || $memberUser === null) {
+
+            $_SESSION['flash_error'] = 'That member could not be found.';
+        } elseif ($action === 'remove_member') {
+            $clubDataSet->leaveClub($clubId, $memberId);
+            $notificationDataSet->notifyUser($memberId, 'event_cancelled', $clubId,
+            'You have been removed from ' . $clubData->getName() . '.',
+                    'view_club.php?id=' . $clubId);
+            $_SESSION['flash_success'] = $memberUser->getName() . ' has been removed from the club.';
+        } elseif
+        ($clubDataSet->transferLeadership($clubId, $memberId)) {
+            $notificationDataSet->notifyUser($memberId, 'club_created', $clubId,
+            'You are now the leader of ' . $clubData->getName() . '.',
+                'leader.php?id=' . $clubId);
+            //they're no longer the leader, so the dashboard would block them: go to the club page
+            $_SESSION['toast'] = $memberUser->getName() . ' is now the leader of ' . $clubData->getName() . '.';
+            header('Location: view_club.php?id=' . $clubId);
+            exit;
+        } else {
+            $_SESSION['flash_error'] = 'Leadership could not be transferred.';
+        }
+    }
+
+
     header('Location: leader.php?id=' . $clubId);
     exit;
 }
@@ -203,6 +244,23 @@ foreach ($eventsDataSet->fetchClubEvents($clubId) as $event){
 //members (leader first)
 $members = $clubDataSet->fetchMembers($clubId);
 
+//member search box: keep only members whose name or department contains the search text
+$memberSearch = '';
+if (isset($_GET['member_search'])){
+    $memberSearch = trim($_GET['member_search']);
+}
+if ($memberSearch !== ''){
+    $matchingMembers = [];
+    foreach ($members as $member){
+        if (stripos($member['name'], $memberSearch)!== false
+            || stripos($member['department'], $memberSearch) !== false) {
+            $matchingMembers[] = $member;
+        }
+
+    }
+    $members = $matchingMembers;
+}
+
 //one-off messages from the last form submit
 $successMessage = '';
 $errorMessage = '';
@@ -218,7 +276,6 @@ if (isset($_SESSION['flash_error'])){
 $view = new stdClass();
 $view->pageTitle = 'Manage ' . $club['name'];
 $view->activePage = 'leader';
-$userDataSet = new UserDataSet();
 $view->user = $userDataSet->fetchUser($userId);
 
 
