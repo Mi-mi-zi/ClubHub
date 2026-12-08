@@ -62,6 +62,27 @@ CREATE TABLE users (
     created_at  TEXT NOT NULL
 );
 
+-- one row per discussion (the "Create post" form)
+CREATE TABLE forum_posts (
+                             id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                             club_id     INTEGER NOT NULL REFERENCES clubs(id),
+                             user_id     INTEGER NOT NULL REFERENCES users(id),     -- who wrote it
+                             category    TEXT NOT NULL CHECK (category IN ('General discussion', 'Advice & tips', 'Questions', 'Club ideas')),
+                             title       TEXT NOT NULL CHECK (length(title) BETWEEN 1 AND 150),
+                             body        TEXT NOT NULL CHECK (length(body) BETWEEN 1 AND 5000),
+                             created_at  TEXT NOT NULL                                -- UTC, like every other table
+);
+
+-- one row per reply to a discussion
+CREATE TABLE forum_replies (
+                               id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                               post_id     INTEGER NOT NULL REFERENCES forum_posts(id),
+                               user_id     INTEGER NOT NULL REFERENCES users(id),
+                               body        TEXT NOT NULL CHECK (length(body) BETWEEN 1 AND 2000),
+                               created_at  TEXT NOT NULL
+);
+
+
 CREATE INDEX idx_attendance_event ON attendance(event_id);
 
 CREATE INDEX idx_events_club ON events(club_id);
@@ -71,3 +92,7 @@ CREATE INDEX idx_memberships_club ON memberships(club_id);
 CREATE INDEX idx_messages_club ON messages(club_id);
 
 CREATE INDEX idx_notifications_user ON notifications(user_id, is_read);
+
+CREATE INDEX idx_forum_posts_club ON forum_posts(club_id);
+
+CREATE INDEX idx_forum_replies_post ON forum_replies(post_id);
