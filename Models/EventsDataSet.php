@@ -22,7 +22,7 @@ class EventsDataSet {
         $statement = $this->_dbHandle->prepare(
             $this->_select . " WHERE e.starts_at BETWEEN :now AND :weekAhead ORDER BY e.starts_at LIMIT :limit");
         // events happening now and 7 seven days from now
-        $statement->bindVAlue(':now', gmdate('Y-m-d H:i:s'), PDO::PARAM_STR);
+        $statement->bindValue(':now', gmdate('Y-m-d H:i:s'), PDO::PARAM_STR);
         $statement->bindValue(':weekAhead', gmdate('Y-m-d H:i:s', strtotime('+7 days')), PDO::PARAM_STR);
         $statement->bindValue(':limit', $limit, PDO::PARAM_INT);
         $statement->execute();

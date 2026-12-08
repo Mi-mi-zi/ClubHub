@@ -9,6 +9,7 @@
 session_start();
 require_once('current_user.php');
 require_once('Models/UserDataSet.php');
+require_once('Models/InterestDataSet.php');
 
 $view = new stdClass();
 $view->pageTitle = 'Edit Profile';
@@ -27,8 +28,9 @@ if ($user === null) {
 
 $view->user = $user;
 
-//options shown as checkboxes
-$view->availableInterests = [ 'Sport and fitness', 'Games', 'Reading', 'Creative', 'Outdoors', 'Social'];
+//interest checkboxes come from the database, so an interest added by user is shown to everyone
+$interestDataSet = new InterestDataSet();
+$view->availableInterests = $interestDataSet->fetchAllNames();
 
 $view->availableTags = ['Easy-going', 'Creative', 'Competitive', 'Coffee lover', 'Adventurous',
     'Introvert', 'Extrovert', 'Team player', 'Early bird', 'Night owl',
@@ -58,8 +60,37 @@ if (isset($_POST['saveProfile'])) {
     $name = trim($_POST['name']) ?? '';
     $location = trim($_POST['location']) ?? '';
 
-    $interests = array_values(array_intersect($view->availableInterests,(array) ($_POST['interests'] ?? [])));
-    $tags = array_values(array_intersect($view->availableTags,(array) ($_POST['personal_tags'] ?? [])));
+    //interests: the ticked boxes, plus anything typed into the 'add you own interest' box
+    $submittedInterests = (array) ($_POST['interests'] ?? []);
+    if (trim($_POST['new_interest'] ?? '') !== '') {
+        $submittedInterests[] = trim($_POST['new_interest']);
+    }
+
+    $known = array_map('mb_strtolower', $view->availableInterests); //lower case so 'games' matches 'Games'
+    $interests = [];  //interests that already exist in the database
+    $pendingInterests = []; //brand new ones - only saved if the whole form is valid
+    foreach ($submittedInterests as $raw) {
+        $interest = preg_replace('/\s+/u', ' ', trim((string) $raw)); //collapse extra spaces
+        if ($interest === '') {
+            continue;
+        }
+        $index = array_search(mb_strtolower($interest), $known, true);
+        if ($index !== false) {
+            $interests[] = $view->availableInterests[$index];
+        } elseif (!preg_match('/^[\p{L}\p{N} \'&-]{2,30}$/u', $interest)) {
+            //no commas: interests are stored as comma separated text
+            $view->errors[] = "New interests must be 2-30 characters: letters, numbers, spaces, - ' or &.";
+        } else {
+            $pendingInterests[mb_strtolower($interest)] = $interest;  //keyed by lower case so 'Chess' and chess count once
+        }
+    }
+
+    if (count($pendingInterests) > 3) {
+        $view->errors[] = "You can create up to 3 new interests.";
+    }
+    $interests = array_values(array_unique(array_merge($interests, array_values($pendingInterests))));
+
+    $tags = array_values(array_intersect($view->availableTags, (array) ($_POST['personal_tags'] ?? [])));
 
     //only accept one of our options, so nothing else can be saved
     $disappearing = 'off';
@@ -102,10 +133,21 @@ if (isset($_POST['saveProfile'])) {
     }
 
     if (empty($view->errors)) {
+        //create the new interests in the shared table (findOrCreate gives back the stored spelling)
+        $interests = array_values(array_unique(array_map(
+            function ($interest) use ($interestDataSet, $currentUserId, $pendingInterests) {
+                return isset($pendingInterests[mb_strtolower($interest)])
+                    ? $interestDataSet->findOrCreate($interest, $currentUserId) : $interest;}, $interests)));
+
         $userDataSet->updateProfile($currentUserId, $name, $location, $interests, $tags, $picturePath);
         $userDataSet->updateDisappearing($currentUserId, $disappearing);
         header('Location: edit_profile.php?saved=1');
         exit;
+    }
+
+    //something was wrong: show the new (not yet showed) interests as ticked boxes so nothing typed is lost
+    foreach ($pendingInterests as $newInterest) {
+        $view->availableInterests[] = $newInterest;
     }
 
     //something was wrong: show what they typed, not saved values

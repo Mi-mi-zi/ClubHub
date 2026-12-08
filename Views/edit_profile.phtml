@@ -25,16 +25,16 @@ require("template/header.phtml");
 
         <!-- Saved message -->
         <?php if ($view->saved) { ?>
-                <style>
-                    /*pop-up fixed to the top right of the screen */
-                    .save-toast {
-                        position: fixed; top: 24px; z-index: 9999;
-                        background: #1e7b3a; color: #fff; padding: 16px 24px;
-                        border-radius: 12px; font-weight: 700;
-                        box-shadow: 0 6px 20px rgba(0,0,0,0,25);
-                        transition: opacity 0.4s;
-                    }
-                </style>
+            <style>
+                /*pop-up fixed to the top right of the screen */
+                .save-toast {
+                    position: fixed; top: 24px; z-index: 9999;
+                    background: #1e7b3a; color: #fff; padding: 16px 24px;
+                    border-radius: 12px; font-weight: 700;
+                    box-shadow: 0 6px 20px rgba(0,0,0,0,25);
+                    transition: opacity 0.4s;
+                }
+            </style>
             <div class="save-toast" id="save-toast" role="status">
                 &#10003; Your changes have been saved.
             </div>
@@ -54,7 +54,7 @@ require("template/header.phtml");
                 <ul>
                     <?php foreach ($view->errors as $error) { ?>
                         <li><?php echo htmlspecialchars($error); ?></li>
-                        <?php } ?>
+                    <?php } ?>
                 </ul>
             </div>
         <?php } ?>
@@ -83,8 +83,8 @@ require("template/header.phtml");
 
                         <?php if ($view->picture) { ?>
                             <img src="<?php echo htmlspecialchars($view->picture); ?>?v=<?php echo (int) @filemtime($view->picture); ?>"
-                            alt="Your profile picture"
-                            style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                                 alt="Your profile picture"
+                                 style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
                         <?php } else { ?>
                             👤
                         <?php } ?>
@@ -180,11 +180,11 @@ require("template/header.phtml");
 
                 <p class="edit-section-description">
 
-                    Select the interests that appeal to you.
+                    Select the interests that appeal to you. Can't see yours? Add it below and everyone will be able to pick it
 
                 </p>
 
-                <div class="edit-interest-options">
+                <div class="edit-interest-options" id="interest-options">
 
                     <!-- Displays all available interests -->
                     <?php foreach ($view->availableInterests as $interest) { ?>
@@ -197,7 +197,7 @@ require("template/header.phtml");
 
                                     <?php if (in_array($interest, $view->form['interests'])) { echo 'checked'; } ?>>
 
-                                <span>
+                            <span>
 
                                 <?php echo htmlspecialchars($interest); ?>
 
@@ -208,6 +208,16 @@ require("template/header.phtml");
                     <?php } ?>
 
                 </div>
+
+                <!-- add new interest tags -->
+                <div class="add-tag-row">
+
+                    <input type="text" id="new-interest-input" name="new_interest" maxlength="30" placeholder="Add you own interest (e.g Photography)">
+
+                    <button type="button" id="add-interest-button" class="secondary-button">Add interest</button>
+                </div>
+
+                <p class="add-tag-message" id="add-interest-message"></p>
 
             </section>
 
@@ -267,10 +277,10 @@ require("template/header.phtml");
                     <label for="disappearing">Disappearing messages</label>
                     <select id="disappearing" name="disappearing">
                         <?php foreach ($view->disappearingOptions as $value => $label) { ?>
-                        <option value="<?php echo htmlspecialchars($value); ?>"
-                                <?php if ($view->disappearing === $value) { echo 'selected'; } ?>>
+                            <option value="<?php echo htmlspecialchars($value); ?>"
+                                    <?php if ($view->disappearing === $value) { echo 'selected'; } ?>>
                                 <?php echo htmlspecialchars($label); ?>
-                        </option>
+                            </option>
                         <?php } ?>
                     </select>
                     <small>When this is on, new messages you send are removed after this time. Messages you've already sent stay as they are.</small>
@@ -313,18 +323,63 @@ require("template/header.phtml");
 
     </main>
 
-<script>
-    //stops more than 5 personal tags being ticked
-    var tagBoxes = document.querySelectorAll('input[name="personal_tags[]"]');
-    tagBoxes.forEach(function (box) {
-        box.addEventListener('change', function () {
-            var ticked = document.querySelectorAll('input[name="personal_tags[]"]:checked').length;
-            if (ticked > 5) {
-                box.checked = false;
-            }
+    <script>
+        //stops more than 5 personal tags being ticked
+        var tagBoxes = document.querySelectorAll('input[name="personal_tags[]"]');
+        tagBoxes.forEach(function (box) {
+            box.addEventListener('change', function () {
+                var ticked = document.querySelectorAll('input[name="personal_tags[]"]:checked').length;
+                if (ticked > 5) {
+                    box.checked = false;
+                }
+            });
         });
-    });
-</script>
+
+        // 'Add interest' button: puts the typed interest into the list as a ticked box without reloading
+        // It is only saved to the database when 'Save changes' is pressed
+        var interestList = document.getElementById('interest-options');
+        var interestInput = document.getElementById('new-interest-input');
+        var interestMessage = document.getElementById('add-interest-message');
+
+        function addInterest() {
+            var test = interestInput.value.replace(/\s+/g, ' ').trim();
+            interestMessage.textContent = '';
+            if (text === '') { return; }
+            if (!/^[\p{L}\p{N} '&-]{2,30}$/u.test(text)) {
+                interestMessage.textContent = "Must be 2-30 characters: letters, number, spaces, -' or &.";
+                return;
+            }
+            // already in the list (ignoring capitals)? just tick it instead of adding a copy
+            var boxes = interestList.querySelectorAll('input[name="interests[]"]');
+            for (var i = 0; i < boxes.length; i++) {
+                if (boxes[i].value.toLowerCase() === text.toLowerCase()) {
+                    boxes[i].checked = true;
+                    interestInput.value = '';
+                    return;
+                }
+            }
+            // build the same markup the PHP loop makes (.value / textContent keep it safe from HTML)
+            var label = document.createElement('label');
+            label.className = 'Selectable-interest'; // same class the PHP loop uses for interests
+            var box = document.createElement('input');
+            box.type = 'checkbox';
+            box.name = 'interests[]';
+            box.value = text;
+            box.checked = true;
+            var span = document.createElement('span');
+            span.textContent = text;
+            label.appendChild(box);
+            label.appendChild(span);
+            interestList.appendChild(label);
+            interestInput.value = '';
+        }
+
+        document.getElementById('add-interest-button').addEventListener('click', addInterest);
+        // Enter in the box adds the interest instead of submitting the whole form
+        interestInput.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') { event.preventDefault(); addInterest(); }
+        });
+    </script>
 
 
 <?php require("template/footer.phtml"); ?>

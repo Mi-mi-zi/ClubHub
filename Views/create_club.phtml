@@ -63,20 +63,33 @@
                 <p>Help colleagues find your club.</p>
             </div>
 
-            <p class="edit-section-description">Choose one to three tags that fit.</p>
+            <p class="edit-section-description">
+                Choose one to three tags that fit. Can't see yours? Add it below and everyone will be able to use it</p>
 
-            <div class="edit-interest-options">
+            <div class="edit-interest-options" id="club-tag-options">
 
                 <?php foreach ($view->availableTags as $tag) { ?>
                     <label class="selectable-interest">
                         <input type="checkbox"
                                name="tags[]"
                                value="<?php echo htmlspecialchars($tag); ?>"
-                            <?php if (in_array($tag, $view->form['tags'])) { echo "checked"; }?>>
+                                <?php if (in_array($tag, $view->form['tags'])) { echo "checked"; }?>>
                         <span><?php echo htmlspecialchars($tag); ?></span>
                     </label>
                 <?php } ?>
             </div>
+
+            <!-- Add your own tag: saved to the shored interests table when the club is created -->
+            <div class="add-tag-row">
+                <input type="text"
+                       id="new-tag-input"
+                       name="new_tag"
+                       maxlength="30"
+                       placeholder="Add your own tag (e.g. Photography)">
+                <button type="button" id="add-tag-button" class="secondary-button">Add tag</button>
+            </div>
+
+            <p class="add-tag-message" id="add-tag-message"></p>
 
         </section>
 
@@ -97,14 +110,66 @@
 </main>
 
 <script>
-    //stops more than three tags being ticked
-    document.querySelectorAll('input[name="tags[]"]').forEach(function (box) {
-        box.addEventListener('change', function () {
-            var ticked = document.querySelectorAll('input[name="tags[]"]:checked').length;
-            if (ticked > 3) {
-                box.checked = false;
+
+    var tagList = document.getElementById('club-tag-options');
+    var tagInput = document.getElementById('new-tag-input');
+    var tagMessage = document.getElementById('add-tag-message');
+    var maxTags = 3;
+
+    //stops more than three tags being ticked (also covers tags added by the button below)
+    tagList.addEventListener('change', function (event) {
+        if (event.target.name !== 'tags[]') { return; }
+        if (tagList.querySelectorAll('input[name="tags[]"]:checked').length > maxTags) {
+            event.target.checked = false;
+        }
+    });
+
+    //'Add tag' button: puts the typed tag into the list as a ticked box without reloading.
+    //It is only saved to the database when 'Create club' is pressed.
+    function addTag() {
+        var test = tagInput.value.replace(/\s+/g, ' ').trim();
+        tagMessage.textContent = '';
+        if (text === '') { return; }
+        if (!/^[\p{L}\p{N} '&-]{2,30}$/u.test(text)) {
+            tagMessage.textContent = "Must be 2-30 characters: letters, number, spaces, -' or &.";
+            return;
+        }
+        // already in the list (ignoring capitals)? just tick it instead of adding a copy
+        var boxes = tagList.querySelectorAll('input[name="tags[]"]');
+        for (var i = 0; i < boxes.length; i++) {
+            if (boxes[i].value.toLowerCase() === text.toLowerCase()) {
+                if (tagList.querySelectorAll('input[name="tags[]"]:checked').length >= maxTags && !boxes[i].checked) {
+                    tagMessage.textContent = 'You already have ' + maxTags + ' selected. Untick one first.';
+                    return;
+                }
+                boxes[i].checked = true;
+                tagInput.value = '';
+                return;
             }
-        });
+        }
+        if (tagList.querySelectorAll('input[name="tags[]"]:checked'.length >= maxTags) {
+            tagMessage.textContent = 'You already have ' + maxTags + ' selected. Untick one first.';
+            return;
+        })
+        var label = document.createElement('label');
+        label.className = 'Selectable-interest'; // same class the PHP loop uses for interests
+        var box = document.createElement('input');
+        box.type = 'checkbox';
+        box.name = 'tags[]';
+        box.value = text;
+        box.checked = true;
+        var span = document.createElement('span');
+        span.textContent = text;
+        label.appendChild(box);
+        label.appendChild(span);
+        tagList.appendChild(label);
+        tagInput.value = '';
+    }
+
+    document.getElementById('add-tag-button').addEventListener('click', addTag);
+    // Enter in the box adds the tag instead of submitting the whole form
+    tagInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') { event.preventDefault(); addTag(); }
     });
 </script>
 
