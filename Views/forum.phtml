@@ -1,0 +1,787 @@
+<?php
+
+// Includes the shared header and navigation bar
+require('template/header.phtml');
+
+?>
+
+    <main class="container forum-page">
+
+        <!-- Uses the club ID to return to the correct club page -->
+        <a href="view_club.php?id=<?php echo $view->club->getId(); ?>"
+           class="back-link">
+            <!--  &larr Gets the name of the current club so the back link
+                 changes depending on which club the user is viewing -->
+            &larr; Back to <?php echo htmlspecialchars($view->club->getName()); ?>
+
+        </a>
+
+        <!-- Welcome banner for the forum -->
+        <section class="forum-banner">
+
+            <div class="forum-banner-content">
+
+                <p class="forum-banner-label">
+                    <!--  &middot Uses centred dots to separate the words and make
+                         the banner text look clearer and more organised -->
+                    CONNECT &middot; SHARE &middot; DISCUSS
+
+                </p>
+
+                <!-- Gets the club name so the heading changes for each club -->
+                <h1>
+
+                    <?php echo htmlspecialchars($view->club->getName()); ?> forum
+
+                </h1>
+
+                <p class="forum-banner-description">
+
+                    Share your experiences, ask questions and start meaningful
+                    conversations with your club community.
+
+                </p>
+
+                <!-- Displays the number of members and discussions in the club -->
+                <div class="forum-banner-stats">
+
+                <span>
+
+                    <?php echo $view->club->getMemberCount(); ?> club members
+
+                </span>
+
+                    <span>
+
+                    <?php echo (int) $view->postCount; ?> discussions
+
+                </span>
+
+                </div>
+
+            </div>
+
+            <!-- Decorative icon for the welcome banner -->
+            <div class="forum-banner-icon" aria-hidden="true">
+
+                💬
+
+            </div>
+
+        </section>
+
+        <!-- Checks if the user is a member or the leader of the club -->
+        <!-- Displays a different message depending on their membership -->
+        <?php if ($view->isMember || $view->isLeader) { ?>
+
+            <div class="forum-notice">
+
+                <div>
+
+                    <strong>Welcome to the club forum</strong>
+
+                    <p>
+
+                        All AJ Bell colleagues can read discussions.
+                        Only club members can create posts and reply.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        <?php } else { ?>
+
+            <!-- Visitors can read discussions but need to join before replying -->
+            <div class="forum-notice forum-visitor-notice">
+
+                <div>
+
+                    <strong>You're viewing this forum as a visitor</strong>
+
+                    <p>
+
+                        Join the club to start discussions and reply to posts.
+
+                    </p>
+
+                </div>
+
+                <!-- Takes the user back to the club page where they can join -->
+                <form method="post" action="club_action.php">
+                    <input type="hidden" name="clubId" value="<?php echo (int) $view->club->getId(); ?>">
+                    <input type="hidden" name="returnTo" value="forum.php?id=<?php echo (int) $view->club->getId(); ?>">
+                    <button type="submit" name="joinButton" class="primary-button">Join Club</button>
+                </form>
+
+            </div>
+
+        <?php } ?>
+
+        <!-- Displays a message if an action was successful -->
+        <?php if (!empty($view->successMessage)) { ?>
+
+            <div class="forum-success-message">
+
+                <?php echo htmlspecialchars($view->successMessage); ?>
+
+            </div>
+
+        <?php } ?>
+
+        <!-- Displays an error message if something went wrong -->
+        <?php if (!empty($view->errorMessage)) { ?>
+
+            <div class="forum-error-message">
+
+                <?php echo htmlspecialchars($view->errorMessage); ?>
+
+            </div>
+
+        <?php } ?>
+
+        <!-- Heading for the discussions section -->
+        <div class="forum-discussions-heading">
+
+            <div>
+
+                <h2>Discussions</h2>
+
+                <p>See what your club community is talking about.</p>
+
+            </div>
+
+        </div>
+
+        <!-- Only members and club leaders can access the create post form -->
+        <?php if ($view->isMember || $view->isLeader) { ?>
+
+            <!-- Uses details and summary to open and close the form
+                 without needing JavaScript -->
+            <details class="forum-create-post">
+
+                <summary class="primary-button">
+
+                    + Create post
+
+                </summary>
+
+                <!-- Form for starting a new discussion -->
+                <section class="panel forum-create-panel">
+
+                    <div class="forum-section-heading">
+
+                        <h2>Create a discussion</h2>
+
+                        <p>Start a conversation with your club.</p>
+
+                    </div>
+
+                    <!-- Uses POST to submit the discussion to the controller.
+                         The club ID identifies which club the post belongs to -->
+                    <form method="post"
+                          action="forum.php?id=<?php echo $view->club->getId(); ?>">
+
+                        <!-- Identifies the action being requested -->
+                        <input type="hidden"
+                               name="action"
+                               value="create_post">
+
+                        <!-- Passes the security token to the controller
+                             to check that the form submission is valid -->
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="<?php echo htmlspecialchars($view->csrfToken); ?>">
+
+                        <!-- Input field for the discussion title -->
+                        <div class="forum-form-group">
+
+                            <label for="post-title">Post title</label>
+
+                            <!-- Limits the title to 150 characters and makes
+                                 sure it is not left empty -->
+                            <input type="text"
+                                   id="post-title"
+                                   name="title"
+                                   placeholder="Give your discussion a title"
+                                   maxlength="150"
+                                   required>
+
+                        </div>
+
+                        <!-- Allows the user to choose a discussion category -->
+                        <div class="forum-form-group">
+
+                            <label for="post-category">Category</label>
+
+                            <select id="post-category" name="category">
+
+                                <option value="General discussion">
+
+                                    General discussion
+
+                                </option>
+                                <!-- Allows the user to select Advice & tips as their post category.
+                                     Uses &amp to display the symbol correctly in HTML -->
+                                <option value="Advice &amp; tips">
+
+                                    Advice &amp; tips
+
+                                </option>
+
+                                <option value="Questions">
+
+                                    Questions
+
+                                </option>
+
+                                <option value="Club ideas">
+
+                                    Club ideas
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Main content of the discussion -->
+                        <div class="forum-form-group">
+
+                            <label for="post-body">Your post</label>
+
+                            <!-- Uses a textarea instead of a normal input
+                                 to allow longer messages and multiple lines -->
+                            <textarea id="post-body"
+                                      name="body"
+                                      rows="6"
+                                      maxlength="5000"
+                                      placeholder="Share something with your club..."
+                                      required></textarea>
+
+                            <small>
+
+                                Remember to keep discussions friendly
+                                and respectful.
+
+                            </small>
+
+                        </div>
+
+                        <!-- Buttons for cancelling or publishing a post -->
+                        <div class="forum-form-actions">
+
+                            <!-- Returns to the forum without submitting the form -->
+                            <a href="forum.php?id=<?php echo $view->club->getId(); ?>"
+                               class="secondary-button">
+
+                                Cancel
+
+                            </a>
+
+                            <!-- Sends the discussion details to the controller -->
+                            <button type="submit" class="primary-button">
+
+                                Publish post
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+            </details>
+
+        <?php } ?>
+
+        <!-- Search bar and discussion filters -->
+        <section class="panel forum-search-panel">
+
+            <!-- Uses GET so the search and filter values are passed through the URL -->
+            <form method="get"
+                  action="forum.php"
+                  class="forum-search-form">
+
+                <!-- Keeps the club ID when searching so the user
+                     stays within the same club forum -->
+                <input type="hidden"
+                       name="id"
+                       value="<?php echo $view->club->getId(); ?>">
+
+                <!-- Keeps the current filter when submitting a search -->
+                <input type="hidden"
+                       name="filter"
+                       value="<?php echo htmlspecialchars($view->filter); ?>">
+
+                <!-- Keeps the search text visible after the page reloads -->
+                <input type="search"
+                       name="search"
+                       aria-label="Search forum discussions"
+                       placeholder="Search forum discussions..."
+                       value="<?php echo htmlspecialchars($view->search); ?>">
+
+                <button type="submit" class="primary-button">
+
+                    Search
+
+                </button>
+
+            </form>
+
+            <!-- Allows the user to filter the discussions -->
+            <nav class="forum-filters">
+
+                <!-- Passes the club ID, filter and search through the URL.
+                     Uses the active class to highlight the selected filter &amp
+                      displays symbols correctly-->
+                <a href="forum.php?id=<?php echo $view->club->getId(); ?>&amp;filter=all&amp;search=<?php echo urlencode($view->search); ?>"
+                   class="forum-filter <?php if ($view->filter === 'all') { echo 'active'; } ?>">
+
+                    All posts
+
+                </a>
+
+                <!-- Filters posts created by the current user -->
+                <!-- Uses urlencode to convert spaces and special characters
+                   so the search value can be passed safely through the URL -->
+                <a href="forum.php?id=<?php echo $view->club->getId(); ?>&amp;filter=mine&amp;search=<?php echo urlencode($view->search); ?>"
+                   class="forum-filter <?php if ($view->filter === 'mine') { echo 'active'; } ?>">
+
+                    My posts
+
+                </a>
+
+                <!-- Filters posts belonging to the Advice and tips category -->
+                <a href="forum.php?id=<?php echo $view->club->getId(); ?>&amp;filter=advice&amp;search=<?php echo urlencode($view->search); ?>"
+                   class="forum-filter <?php if ($view->filter === 'advice') { echo 'active'; } ?>">
+
+                    Advice &amp; tips
+
+                </a>
+
+            </nav>
+
+        </section>
+
+        <!-- Section containing the forum discussions -->
+        <section class="forum-posts">
+
+            <!-- Checks if the posts array is empty and displays
+                 a message instead of leaving the section blank -->
+            <?php if (empty($view->posts)) { ?>
+
+                <div class="panel forum-empty">
+
+                    <div class="forum-empty-icon" aria-hidden="true">
+
+                        💬
+
+                    </div>
+
+                    <h2>No discussions to display</h2>
+
+                    <p>
+
+                        There are no posts matching your current search or filter.
+
+                    </p>
+
+                    <!-- Encourages club members to start a discussion -->
+                    <?php if ($view->isMember || $view->isLeader) { ?>
+
+                        <p>Why not start a new conversation?</p>
+
+                    <?php } ?>
+
+                </div>
+
+            <?php } ?>
+
+            <!-- Loops through each discussion passed from the controller -->
+            <?php foreach ($view->posts as $post) { ?>
+
+                <?php
+
+                // Empty string used to store the initials of the author
+                $initials = '';
+
+                // Splits the full name into separate words using spaces
+                foreach (explode(' ', $post['name']) as $part) {
+
+                    // Ignores empty parts of the name
+                    if ($part !== '') {
+
+                        // Takes the first letter of each word and converts
+                        // it into uppercase to create the initials
+                        $initials .= strtoupper(substr($part, 0, 1));
+
+                    }
+
+                }
+
+                ?>
+
+                <!-- Creates a separate card for each discussion.
+                     The post ID gives each card a unique identifier -->
+                <article class="forum-post"
+                         id="post-<?php echo (int) $post['id']; ?>">
+
+                    <!-- Information about the person who created the post -->
+                    <div class="forum-post-header">
+
+                        <div class="forum-author">
+
+                            <!-- Uses the author's initials as a profile icon -->
+                            <div class="forum-avatar">
+
+                                <?php echo htmlspecialchars($initials); ?>
+
+                            </div>
+
+                            <div class="forum-author-details">
+
+                                <div class="forum-author-name">
+
+                                    <strong>
+
+                                        <?php echo htmlspecialchars($post['name']); ?>
+
+                                    </strong>
+
+                                    <!-- Compares the author's ID with the club leader's
+                                         ID to check if the leader created the post -->
+                                    <?php if ($post['user_id'] == $view->club->getLeaderId()) { ?>
+
+                                        <span class="forum-leader-tag">
+
+                                        Club leader
+
+                                    </span>
+
+                                    <?php } ?>
+
+                                </div>
+
+                                <!-- Displays the department and date of the post -->
+                                <p>
+
+                                    <?php echo htmlspecialchars($post['department']); ?>
+
+                                    &middot;
+
+                                    <!-- Converts the stored date into a readable format -->
+                                    <!-- Uses strtotime to convert the stored date into a timestamp
+                                    and date() to display it in a format that is easier to read -->
+                                    <?php echo date('j M Y, H:i', strtotime($post['created_at'])); ?>
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Only displays the moderation options to the club leader -->
+                        <?php if ($view->isLeader) { ?>
+
+                            <!-- Expandable menu for removing a discussion -->
+                            <details class="forum-moderation">
+
+                                <summary aria-label="Post moderation options">
+                                    <!-- Uses &hellip - horizontal elipses to display three dots which the club
+                                 leader can click to access options -->
+
+                                    &hellip;
+
+                                </summary>
+
+                                <!-- Asks for confirmation to prevent posts
+                                     from being removed accidentally -->
+                                <div class="forum-remove-box">
+
+                                    <h3>Remove this post?</h3>
+
+                                    <p>
+
+                                        Are you sure you want to remove this
+                                        discussion and its replies?
+
+                                    </p>
+
+                                    <!-- Sends the remove request to the controller -->
+                                    <form method="post"
+                                          action="forum.php?id=<?php echo $view->club->getId(); ?>">
+
+                                        <!-- Identifies the request as a delete action -->
+                                        <input type="hidden"
+                                               name="action"
+                                               value="delete_post">
+
+                                        <!-- Passes the post ID so the controller knows
+                                             which discussion needs to be removed -->
+                                        <input type="hidden"
+                                               name="post_id"
+                                               value="<?php echo (int) $post['id']; ?>">
+
+                                        <!-- Security token used to validate the request -->
+                                        <input type="hidden"
+                                               name="csrf_token"
+                                               value="<?php echo htmlspecialchars($view->csrfToken); ?>">
+
+                                        <div class="forum-form-actions">
+
+                                            <a href="forum.php?id=<?php echo $view->club->getId(); ?>"
+                                               class="secondary-button">
+
+                                                Cancel
+
+                                            </a>
+
+                                            <button type="submit"
+                                                    class="forum-remove-button">
+
+                                                Remove post
+
+                                            </button>
+
+                                        </div>
+
+                                    </form>
+
+                                </div>
+
+                            </details>
+
+                        <?php } ?>
+
+                    </div>
+
+                    <!-- Displays the category selected when creating the post -->
+                    <div class="forum-post-category">
+
+                        <?php echo htmlspecialchars($post['category']); ?>
+
+                    </div>
+
+                    <!-- Displays the title of the discussion -->
+                    <h2 class="forum-post-title">
+
+                        <?php echo htmlspecialchars($post['title']); ?>
+
+                    </h2>
+
+                    <!-- Uses htmlspecialchars to display the content safely.
+                         nl2br keeps the line breaks entered by the user -->
+                    <p class="forum-post-body">
+
+                        <?php echo nl2br(htmlspecialchars($post['body'])); ?>
+
+                    </p>
+
+                    <?php
+
+                    // Gets the replies belonging to the current discussion.
+                    // Uses an empty array if there are no replies provided.
+                    $replies = $post['replies'] ?? [];
+
+                    ?>
+
+                    <!-- Allows the replies section to expand and collapse
+                         without needing JavaScript -->
+                    <details class="forum-replies">
+
+                        <summary class="forum-replies-summary">
+
+                        <span>
+
+                            💬 <?php echo count($replies); ?>
+
+                            <!-- Changes the wording depending on the number of replies -->
+                            <?php if (count($replies) === 1) { ?>
+
+                                reply
+
+                            <?php } else { ?>
+
+                                replies
+
+                            <?php } ?>
+
+                        </span>
+
+                            <!-- Members can reply while visitors can only view replies -->
+                            <?php if ($view->isMember || $view->isLeader) { ?>
+                                <!-- Uses &rarr to display a right arrow, indicating
+                                     that the user can navigate to another page or section -->
+                                <span>Reply &rarr;</span>
+
+                            <?php } else { ?>
+
+                                <span>View replies &rarr;</span>
+
+                            <?php } ?>
+
+                        </summary>
+
+                        <!-- Contains the replies belonging to the current post -->
+                        <div class="forum-replies-content">
+
+                            <h3>Replies</h3>
+
+                            <!-- Displays a message if nobody has replied yet -->
+                            <?php if (empty($replies)) { ?>
+
+                                <p class="forum-no-replies">
+
+                                    No replies yet.
+
+                                </p>
+
+                            <?php } ?>
+
+                            <!-- Loops through each reply belonging to the discussion -->
+                            <?php foreach ($replies as $reply) { ?>
+
+                                <?php
+
+                                // Empty string used to store the reply author's initials
+                                $replyInitials = '';
+
+                                // Separates the full name into individual words
+                                foreach (explode(' ', $reply['name']) as $part) {
+
+                                    // Checks that the word is not empty
+                                    if ($part !== '') {
+
+                                        // Takes the first letter of each word and
+                                        // converts it to uppercase for the profile icon
+                                        $replyInitials .= strtoupper(substr($part, 0, 1));
+
+                                    }
+
+                                }
+
+                                ?>
+
+                                <!-- Creates a separate section for each reply -->
+                                <div class="forum-reply">
+
+                                    <!-- Displays the initials of the person replying -->
+                                    <div class="forum-reply-avatar">
+
+                                        <?php echo htmlspecialchars($replyInitials); ?>
+
+                                    </div>
+
+                                    <div class="forum-reply-details">
+
+                                        <!-- Displays the author's name and reply date -->
+                                        <div class="forum-reply-heading">
+
+                                            <strong>
+
+                                                <?php echo htmlspecialchars($reply['name']); ?>
+
+                                            </strong>
+
+                                            <small>
+
+                                                <?php echo date('j M Y, H:i', strtotime($reply['created_at'])); ?>
+
+                                            </small>
+
+                                        </div>
+
+                                        <!-- Displays the reply safely and keeps any line breaks
+                                             entered by the user to make the message easier to read -->
+                                        <p>
+
+                                            <?php echo nl2br(htmlspecialchars($reply['body'])); ?>
+
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            <?php } ?>
+
+                            <!-- Checks if the user is a member or leader
+                                 before displaying the reply form -->
+                            <?php if ($view->isMember || $view->isLeader) { ?>
+
+                                <!-- Sends the reply to the controller using POST -->
+                                <form method="post"
+                                      action="forum.php?id=<?php echo $view->club->getId(); ?>"
+                                      class="forum-reply-form">
+
+                                    <!-- Identifies the action as a reply request -->
+                                    <input type="hidden"
+                                           name="action"
+                                           value="create_reply">
+
+                                    <!-- Passes the post ID so the reply is linked
+                                         to the correct discussion -->
+                                    <input type="hidden"
+                                           name="post_id"
+                                           value="<?php echo (int) $post['id']; ?>">
+
+                                    <!-- Passes the security token for verification -->
+                                    <input type="hidden"
+                                           name="csrf_token"
+                                           value="<?php echo htmlspecialchars($view->csrfToken); ?>">
+
+                                    <!-- Allows the user to write a reply
+                                         with a maximum of 2000 characters -->
+                                    <textarea name="body"
+                                              rows="3"
+                                              maxlength="2000"
+                                              aria-label="Write a reply"
+                                              placeholder="Write a reply..."
+                                              required></textarea>
+
+                                    <div class="forum-form-actions">
+
+                                        <button type="submit"
+                                                class="primary-button">
+
+                                            Post reply
+
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                            <?php } else { ?>
+
+                                <!-- Displays a message instead of the reply form
+                                     if the user has not joined the club -->
+                                <div class="forum-locked-reply">
+
+                                    🔒 Join the club to reply to this discussion.
+
+                                </div>
+
+                            <?php } ?>
+
+                        </div>
+
+                    </details>
+
+                </article>
+
+            <?php } ?>
+
+        </section>
+
+    </main>
+
+<?php
+
+// Includes the shared footer
+require('template/footer.phtml');
+
+?>

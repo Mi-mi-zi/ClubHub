@@ -1,3 +1,7 @@
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+
 /* General page styling */
 
 * {
@@ -34,6 +38,82 @@ select:focus-visible {
     outline-offset: 3px;
 }
 
+/* ============================================================
+   PAGE LAYOUT
+   ============================================================ */
+
+/* Main page container */
+
+.container {
+    max-width: 1450px;
+    margin: auto;
+    padding: 30px 5%;
+}
+
+/* Main content area (opened in header.phtml, closed in footer.phtml) */
+
+.page {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 28px 42px 48px;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+/* Buttons used across the page */
+
+.primary-button {
+    background-color: #b51e36;
+    border: 1px solid #b51e36;
+    color: white;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.primary-button:hover {
+    background-color: #991b30;
+    border-color: #991b30;
+}
+
+.secondary-button {
+    background-color: white;
+    border: 1px solid #d6a0aa;
+    color: #991b30;
+    border-radius: 8px;
+    padding: 9px 15px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.secondary-button:hover {
+    background-color: #fff1f3;
+}
+
+.joined-button {
+    background-color: #e9f5ec;
+    border: 1px solid #c2dfcb;
+    color: #24754b;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-weight: bold;
+    cursor: default;
+}
+
+/* Link styled as a button, e.g. <a class="primary-button"> */
+
+a.primary-button {
+    display: inline-block;      /* lets the padding apply properly to a link */
+    text-align: center;
+    text-decoration: none;      /* no underline */
+}
+
+/* ============================================================
+   HEADER AND NAVIGATION
+   ============================================================ */
 
 /* Navigation bar */
 
@@ -72,6 +152,9 @@ select:focus-visible {
 .nav-links a {
     color: #666666;
     padding: 10px 0;
+    display: inline-block;
+    line-height: 1.4;
+    border-bottom: 3px solid transparent;
 }
 
 .nav-links a:hover {
@@ -81,7 +164,7 @@ select:focus-visible {
 .nav-links .active {
     color: #b51e36;
     font-weight: bold;
-    border-bottom: 3px solid #b51e36;
+    border-bottom-color: #b51e36;
 }
 
 .nav-right {
@@ -89,7 +172,6 @@ select:focus-visible {
     align-items: center;
     gap: 22px;
 }
-
 
 /* Notifications and user profile */
 
@@ -145,3323 +227,12 @@ a.profile {
     color: inherit;
 }
 
-
-/* Main page container */
-
-.container {
-    max-width: 1450px;
-    margin: auto;
-    padding: 30px 5%;
-}
-
-
-/* Welcome banner */
-
-.welcome-banner {
-    background-color: #991b30;
-    border-radius: 15px;
-    padding: 40px;
-    color: white;
-}
-
-.welcome-label {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #f6cbd2;
-    font-weight: bold;
-    margin: 0 0 16px;
-}
-
-.welcome-banner h1 {
-    font-size: 36px;
-    margin: 0 0 12px;
-}
-
-.welcome-description {
-    color: #ffe7eb;
-    line-height: 1.7;
-    font-size: 15px;
-    margin: 0 0 25px;
-}
-
-.welcome-actions {
-    display: flex;
-    gap: 12px;
-    max-width: 750px;
-}
-
-.welcome-actions input {
-    flex: 1;
-    min-width: 0;
-    padding: 14px;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    background-color: white;
-}
-
-.welcome-actions .primary-button {
-    background-color: white;
-    border-color: white;
-    color: #991b30;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.welcome-actions .primary-button:hover {
-    background-color: #fae9ec;
-    border-color: #fae9ec;
-}
-
-
-/* Buttons used across the page */
-
-.primary-button {
-    background-color: #b51e36;
-    border: 1px solid #b51e36;
-    color: white;
-    border-radius: 8px;
-    padding: 11px 20px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-.primary-button:hover {
-    background-color: #991b30;
-    border-color: #991b30;
-}
-
-.secondary-button {
-    background-color: white;
-    border: 1px solid #d6a0aa;
-    color: #991b30;
-    border-radius: 8px;
-    padding: 9px 15px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-.secondary-button:hover {
-    background-color: #fff1f3;
-}
-
-.joined-button {
-    background-color: #e9f5ec;
-    border: 1px solid #c2dfcb;
-    color: #24754b;
-    border-radius: 8px;
-    padding: 11px 20px;
-    font-weight: bold;
-    cursor: default;
-}
-
-
-/* Overview cards below the welcome banner */
-
-.overview {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    margin-top: 22px;
-    margin-bottom: 30px;
-}
-
-.overview-card {
-    display: flex;
-    align-items: center;
-    gap: 17px;
-    background-color: white;
-    border: 1px solid #e5e5e5;
-    border-radius: 12px;
-    padding: 23px;
-}
-
-.overview-icon {
-    width: 53px;
-    height: 53px;
-    background-color: #fae9ec;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 24px;
-    color: #b51e36;
-}
-
-.overview-card h2 {
-    margin: 0 0 5px;
-    font-size: 28px;
-    color: #991b30;
-}
-
-.overview-card p {
-    margin: 0;
-    color: #666666;
-}
-
-
-/* Recommended clubs and upcoming events */
-
-.personal-section {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
-    margin-bottom: 40px;
-}
-
-.panel {
-    background-color: white;
-    border: 1px solid #e5e5e5;
-    border-radius: 13px;
-    padding: 25px;
-}
-
-.panel h2 {
-    color: #991b30;
-    margin: 0 0 9px;
-    font-size: 21px;
-}
-
-.panel-description {
-    color: #666666;
-    line-height: 1.5;
-    margin: 0 0 15px;
-}
-
-
-/* Recommended club information */
-
-.suggestion {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 18px 0;
-    border-bottom: 1px solid #eeeeee;
-}
-
-.suggestion-image {
-    width: 55px;
-    height: 55px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 25px;
-}
-
-.suggestion-details {
-    flex: 1;
-}
-
-.suggestion-details h3 {
-    font-size: 15px;
-    margin: 0 0 6px;
-}
-
-.suggestion-details p {
-    color: #666666;
-    font-size: 13px;
-    margin: 0;
-}
-
-.recommendation-note {
-    background-color: #fff1f3;
-    border-radius: 10px;
-    padding: 18px;
-    margin-top: 25px;
-}
-
-.recommendation-note h3 {
-    font-size: 15px;
-    color: #991b30;
-    margin: 0 0 9px;
-}
-
-.recommendation-note p {
-    color: #666666;
-    line-height: 1.7;
-    margin: 0;
-}
-
-
-/* Upcoming events */
-
-.event {
-    display: flex;
-    align-items: flex-start;
-    gap: 15px;
-    padding: 18px 0;
-    border-bottom: 1px solid #eeeeee;
-}
-
-.event-date {
-    background-color: #fae9ec;
-    color: #991b30;
-    border-radius: 9px;
-    min-width: 55px;
-    text-align: center;
-    padding: 10px;
-}
-
-.event-date small {
-    display: block;
-    font-size: 10px;
-    font-weight: bold;
-}
-
-.event-date strong {
-    display: block;
-    font-size: 24px;
-    margin-top: 4px;
-}
-
-.event-details h3 {
-    margin: 0 0 7px;
-    font-size: 15px;
-}
-
-.event-details p {
-    font-size: 13px;
-    color: #666666;
-    margin: 5px 0;
-}
-
-.event-details .places-left {
-    color: #24754b;
-    font-weight: bold;
-}
-
-.panel-link {
-    color: #b51e36;
-    font-weight: bold;
-    display: inline-block;
-    margin-top: 20px;
-}
-
-.panel-link:hover {
-    text-decoration: underline;
-}
-
-
-/* Discover clubs heading */
-
-.section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 22px;
-}
-
-.section-heading h2 {
-    font-size: 27px;
-    color: #292929;
-    margin: 0 0 8px;
-}
-
-.section-heading p {
-    margin: 0;
-    color: #666666;
-}
-
-.sort-section {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #666666;
-}
-
-.sort-section select {
-    background-color: white;
-    border: 1px solid #e5e5e5;
-    border-radius: 7px;
-    color: #454545;
-    padding: 10px;
-}
-
-
-/* Club category buttons */
-
-.categories {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-bottom: 20px;
-}
-
-.category-button {
-    background-color: white;
-    border: 1px solid #e5e5e5;
-    border-radius: 25px;
-    color: #555555;
-    padding: 10px 17px;
-}
-
-.category-button:hover {
-    background-color: #fff1f3;
-    color: #b51e36;
-}
-
-.category-button.active {
-    background-color: #b51e36;
-    border-color: #b51e36;
-    color: white;
-}
-
-.results-count {
-    color: #666666;
-    font-size: 13px;
-    margin-bottom: 17px;
-}
-
-
-/* Arranges the clubs into rows */
-
-.club-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 23px;
-}
-
-
-/* Individual club card */
-
-.club-card {
-    display: flex;
-    flex-direction: column;
-    background-color: white;
-    border: 1px solid #e5e5e5;
-    border-radius: 13px;
-    overflow: hidden;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.03);
-    transition: box-shadow 0.2s;
-}
-
-.club-card:hover {
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
-}
-
-.club-image {
-    height: 150px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 50px;
-}
-
-
-/* Temporary club image colours */
-
-.climbing {
-    background-color: #dcebe4;
-}
-
-.games {
-    background-color: #fff0d7;
-}
-
-.books {
-    background-color: #eee5fa;
-}
-
-.running {
-    background-color: #dceef8;
-}
-
-.coding {
-    background-color: #e0e7ff;
-}
-
-.music {
-    background-color: #fbe3ec;
-}
-
-
-/* Information inside each club card */
-
-.club-content {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: 20px;
-}
-
-.club-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-bottom: 12px;
-}
-
-.category-tag {
-    color: #991b30;
-    background-color: #fae9ec;
-    border-radius: 15px;
-    font-size: 11px;
-    font-weight: bold;
-    padding: 6px 10px;
-}
-
-.extra-tag {
-    color: #24754b;
-    background-color: #e9f5ec;
-    border-radius: 15px;
-    font-size: 11px;
-    padding: 6px 10px;
-}
-
-.club-content h3 {
-    color: #292929;
-    font-size: 19px;
-    margin: 0 0 10px;
-}
-
-.club-description {
-    color: #666666;
-    line-height: 1.7;
-    margin: 0 0 18px;
-}
-
-.club-details {
-    margin-top: auto;
-    color: #666666;
-    font-size: 13px;
-}
-
-.club-details p {
-    line-height: 1.5;
-    margin: 7px 0;
-}
-
-
-/* Club action buttons */
-
-.card-actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-top: 1px solid #eeeeee;
-    padding-top: 15px;
-    margin-top: 14px;
-    gap: 10px;
-}
-
-.view-button {
-    border: none;
-    background-color: transparent;
-    color: #b51e36;
-    font-weight: bold;
-    padding: 10px 0;
-}
-
-.view-button:hover {
-    text-decoration: underline;
-}
-
-
-/* Footer */
-
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #666666;
-    font-size: 12px;
-    border-top: 1px solid #e5e5e5;
-    margin-top: 20px;
-}
-
-
-/* Layout for tablets and smaller laptops */
-
-@media screen and (max-width: 1000px) {
-
-    .club-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .navbar {
-        flex-wrap: wrap;
-    }
-
-    .nav-links {
-        gap: 20px;
-    }
-
-    .overview-card {
-        padding: 15px;
-    }
-
-    .personal-section {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-/* Layout for mobile phones */
-
-@media screen and (max-width: 650px) {
-
-    .navbar {
-        gap: 15px;
-    }
-
-    .nav-links {
-        width: 100%;
-        order: 3;
-        justify-content: space-between;
-    }
-
-    .profile-info {
-        display: none;
-    }
-
-    .container {
-        padding: 20px 4%;
-    }
-
-    .welcome-banner {
-        padding: 25px;
-    }
-
-    .welcome-banner h1 {
-        font-size: 28px;
-    }
-
-    .welcome-actions {
-        flex-direction: column;
-    }
-
-    .overview {
-        grid-template-columns: 1fr;
-        gap: 10px;
-    }
-
-    .personal-section {
-        gap: 15px;
-        margin-bottom: 30px;
-    }
-
-    .section-heading {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .club-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .club-image {
-        height: 140px;
-    }
-
-    .panel {
-        padding: 18px;
-    }
-}
-
-/* Leader dashboard page */
-
-/*Success message*/
-.leader-success-message{
-    background-color: #e9f5ec;
-    border: 1px solid #c2dfcb;
-    color: #24754b;
-    border-radius: 9px;
-    padding: 15px 20px;
-    margin-bottom: 22px;
-    font-weight: bold;
-}
-
-/*error message*/
-.leader-error-message {
-    background-color: #fff1f3;
-    border: 1px solid #f0d0d6;
-    color: #991b30;
-    border-radius: 9px;
-    padding: 15px 20px;
-    margin-bottom:22px;
-    font-weight: bold;
-}
-
-
-/* Main dashboard heading */
-
-.leader-banner-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.leader-view-link {
-    display: inline-block;
-    background-color: white;
-    color: #991b30;
-    border-radius: 8px;
-    padding: 13px 20px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-.leader-view-link:hover {
-    background-color: #fae9ec;
-}
-
-
-/* Quick navigation links */
-
-.leader-quick-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.leader-quick-links a {
-    background-color: #b5374b;
-    border: 1px solid #d37a89;
-    color: white;
-    border-radius: 7px;
-    padding: 11px 17px;
-    font-size: 13px;
-}
-
-.leader-quick-links a:hover {
-    background-color: white;
-    color: #991b30;
-}
-
-
-/* Club details and event creation layout */
-
-.leader-management-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px;
-    align-items: stretch;
-}
-
-.leader-panel {
-    margin-bottom: 25px;
-    min-width: 0;
-    scroll-margin-top: 20px;
-}
-
-
-/* Dark red section headings */
-
-.leader-section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background-color: #991b30;
-    border-radius: 10px;
-    padding: 15px 18px;
-    margin-bottom: 22px;
-    gap: 15px;
-}
-
-.leader-section-heading h2 {
-    color: white;
-    font-size: 22px;
-    margin: 0;
-}
-
-.leader-section-heading p {
-    color: #ffe7eb;
-    font-size: 13px;
-    line-height: 1.5;
-    margin: 7px 0 0;
-}
-
-.leader-section-heading span {
-    font-size: 23px;
-}
-
-
-/* Club and event forms */
-
-.leader-form {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-}
-
-.leader-form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.leader-form-group label {
-    font-size: 14px;
-    color: #292929;
-    font-weight: bold;
-}
-
-
-/* Input boxes and description */
-
-.leader-form-group input,
-.leader-form-group textarea {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1px solid #d9d9d9;
-    border-radius: 8px;
-    background-color: white;
-    color: #292929;
-    font-size: 14px;
-    font-family: Arial, sans-serif;
-}
-
-.leader-form-group textarea {
-    resize: vertical;
-    line-height: 1.6;
-    min-height: 110px;
-}
-
-.leader-form-group input:focus,
-.leader-form-group textarea:focus {
-    outline: 2px solid #d6a0aa;
-    border-color: #991b30;
-}
-
-.leader-form-group small {
-    color: #666666;
-    font-size: 12px;
-    line-height: 1.5;
-}
-
-
-/* Event date and time */
-
-.leader-date-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
-}
-
-
-/* Full width form buttons */
-
-.leader-full-button {
-    width: 100%;
-    padding: 13px;
-    margin-top: 5px;
-}
-
-
-/* Existing events */
-
-.leader-event-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.leader-event-card {
-    background-color: white;
-    border: 1px solid #e5e5e5;
-    border-radius: 12px;
-    padding: 20px;
-}
-
-.leader-event-top {
-    display: flex;
-    align-items: flex-start;
-    gap: 17px;
-}
-
-.leader-event-details {
-    flex: 1;
-    min-width: 0;
-}
-
-.leader-event-details h3 {
-    color: #292929;
-    font-size: 17px;
-    margin: 0 0 10px;
-}
-
-.leader-event-details p {
-    color: #666666;
-    font-size: 13px;
-    line-height: 1.6;
-    margin: 5px 0;
-}
-
-.leader-event-details .leader-registration-text {
-    color: #24754b;
-    font-weight: bold;
-    margin-top: 12px;
-}
-
-
-/* Shows how many event places are booked */
-
-.event-capacity-bar {
-    display: block;
-    width: 100%;
-    height: 10px;
-    accent-color: #991b30;
-    margin: 12px 0 0;
-}
-
-.event-capacity-bar::-webkit-progress-bar {
-    background-color: #eeeeee;
-    border-radius: 10px;
-}
-
-.event-capacity-bar::-webkit-progress-value {
-    background-color: #991b30;
-    border-radius: 10px;
-}
-
-
-/* Event management buttons */
-
-.leader-event-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    border-top: 1px solid #eeeeee;
-    padding-top: 17px;
-    margin-top: 20px;
-}
-
-.leader-event-actions button {
-    font-size: 12px;
-    padding: 9px 12px;
-}
-
-
-/* Remove member and cancel event buttons */
-
-.leader-remove-button {
-    background-color: #fff1f3;
-    border: 1px solid #edcbd2;
-    border-radius: 7px;
-    color: #991b30;
-    padding: 9px 13px;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.leader-remove-button:hover {
-    background-color: #991b30;
-    color: white;
-}
-
-
-/* Member search */
-
-.leader-member-search {
-    margin-bottom: 22px;
-}
-
-.leader-member-search input {
-    width: 100%;
-    max-width: 400px;
-    background-color: #f6f6f7;
-    border: 1px solid #e5e5e5;
-    border-radius: 8px;
-    padding: 13px 15px;
-    color: #292929;
-}
-
-
-/* Message when no information is available */
-
-.leader-empty-message {
-    background-color: #f6f6f7;
-    color: #666666;
-    border-radius: 8px;
-    padding: 15px;
-    line-height: 1.6;
-}
-
-
-/* Member table */
-
-.leader-table-container {
-    overflow-x: auto;
-}
-
-.leader-member-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-}
-
-.leader-member-table th {
-    background-color: #f6f6f7;
-    color: #454545;
-    font-size: 13px;
-    padding: 15px;
-    white-space: nowrap;
-}
-
-.leader-member-table td {
-    padding: 15px;
-    border-bottom: 1px solid #eeeeee;
-    color: #666666;
-    font-size: 13px;
-}
-
-.leader-member-table tbody tr:hover {
-    background-color: #fffafb;
-}
-
-
-/* Member profile information */
-
-.leader-member-name {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    white-space: nowrap;
-}
-
-.leader-member-name strong {
-    color: #292929;
-}
-
-.leader-member-avatar {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background-color: #fae9ec;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-
-/* Leader and member labels */
-
-.leader-role-tag {
-    display: inline-block;
-    background-color: #fae9ec;
-    color: #991b30;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
-    padding: 6px 12px;
-}
-
-.member-role-tag {
-    display: inline-block;
-    background-color: #e9f5ec;
-    color: #24754b;
-    border-radius: 20px;
-    font-size: 12px;
-    padding: 6px 12px;
-}
-
-
-/* Buttons waiting for backend functionality */
-
-.leader-page button:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
-}
-
-.leader-page .leader-remove-button:disabled:hover {
-    background-color: #fff1f3;
-    color: #991b30;
-}
-
-
-/* Layout for smaller laptops and tablets */
-
-@media screen and (max-width: 1000px) {
-
-    .leader-management-grid {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .leader-event-list {
-        grid-template-columns: 1fr;
-    }
-
-}
-
-
-/* Layout for mobile phones */
-
-@media screen and (max-width: 650px) {
-
-    .leader-banner-content {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .leader-view-link {
-        margin-bottom: 15px;
-    }
-
-    .leader-quick-links {
-        gap: 8px;
-    }
-
-    .leader-quick-links a {
-        font-size: 12px;
-        padding: 9px 12px;
-    }
-
-    .leader-section-heading h2 {
-        font-size: 20px;
-    }
-
-    .leader-date-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .leader-event-card {
-        padding: 15px;
-    }
-
-    .leader-event-actions {
-        gap: 8px;
-    }
-
-    .leader-event-actions button {
-        flex: 1;
-    }
-
-    .leader-member-table {
-        min-width: 600px;
-    }
-}
-/*View club page*/
-
-
-
-    /* Link back to the homepage */
-
-.back-link {
-    display: inline-block;
-    color: #b51e36;
-    font-weight: bold;
-    margin-bottom: 22px;
-}
-
-    .back-link:hover {
-        text-decoration: underline;
-    }
-
-
-    /* Arranges the club details and join card */
-
-    .club-top-section {
-        display: grid;
-        grid-template-columns: 2fr 1fr;
-        gap: 25px;
-        margin-bottom: 22px;
-    }
-
-
-    /* Main club information card */
-
-    .club-information {
-        background-color: white;
-        border: 1px solid #e5e5e5;
-        border-radius: 13px;
-        padding: 25px;
-    }
-
-    .club-introduction {
-        display: flex;
-        align-items: flex-start;
-        gap: 23px;
-    }
-
-
-    /* Club image */
-
-    .club-profile-image {
-        width: 160px;
-        height: 160px;
-        flex-shrink: 0;
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 65px;
-    }
-
-
-    /* Club name and description */
-
-    .club-introduction-details {
-        flex: 1;
-    }
-
-    .club-introduction-details h1 {
-        color: #292929;
-        font-size: 30px;
-        margin: 0 0 14px;
-    }
-
-    .club-profile-description {
-        color: #666666;
-        line-height: 1.7;
-        font-size: 15px;
-        margin: 0 0 18px;
-    }
-
-
-    /* Membership statistics */
-
-    .club-statistics {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 15px;
-        border-top: 1px solid #eeeeee;
-        padding-top: 23px;
-        margin-top: 23px;
-    }
-
-    .club-statistic strong {
-        color: #991b30;
-        font-size: 21px;
-    }
-
-    .club-statistic p {
-        color: #666666;
-        font-size: 13px;
-        margin: 6px 0 0;
-    }
-
-    .club-leader {
-        color: #666666;
-        font-size: 13px;
-        margin: 22px 0 0;
-    }
-
-    .club-leader strong {
-        color: #292929;
-    }
-
-
-    /* Separate join club card */
-
-    .join-club-panel {
-        background-color: white;
-        border: 1px solid #e5e5e5;
-        border-radius: 13px;
-        padding: 30px;
-        min-height: 300px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-    }
-
-    .join-club-icon {
-        width: 65px;
-        height: 65px;
-        background-color: #fae9ec;
-        color: #991b30;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 30px;
-        margin-bottom: 18px;
-    }
-
-    .join-club-panel h2 {
-        color: #991b30;
-        font-size: 24px;
-        margin: 0 0 12px;
-    }
-
-    .join-club-panel p {
-        color: #666666;
-        line-height: 1.7;
-        margin: 0 0 22px;
-    }
-
-    .join-club-panel .primary-button {
-        width: 100%;
-        padding: 14px;
-        font-size: 15px;
-    }
-
-    .join-club-panel small {
-        color: #666666;
-        margin-top: 13px;
-    }
-
-    .join-club-panel.is-member .join-club-icon {
-        background: #d1e7dd;
-        color: #198754;
-    }
-
-    .join-club-panel.is-member h2 {
-        color: #198754;
-    }
-
-
-    /* Message for visitors */
-
-    .visitor-message {
-        background-color: #fff1f3;
-        border: 1px solid #f0d0d6;
-        border-radius: 9px;
-        color: #991b30;
-        padding: 15px 20px;
-        margin-bottom: 25px;
-    }
-
-    .visitor-message p {
-        margin: 0;
-        line-height: 1.6;
-    }
-
-
-    /* Places the chat on the left and events on the right */
-
-    .club-bottom-section {
-        display: grid;
-        grid-template-columns: 2fr 1fr;
-        gap: 25px;
-        align-items: stretch;
-    }
-
-
-    /* Club chat */
-
-    .club-chat-panel {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-        min-height: 450px;
-    }
-
-    .chat-heading {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        background-color: #991b30;
-        color: white;
-        border-radius: 10px;
-        padding: 15px 18px;
-        margin-bottom: 20px;
-    }
-
-    .chat-heading h2 {
-        margin: 0;
-        color: white;
-    }
-
-    .chat-heading span {
-        font-size: 22px;
-        color: white;
-    }
-
-
-    /* Area containing all messages */
-
-    .chat-messages {
-        flex: 1;
-        min-height: 230px;
-        max-height: 450px;
-        overflow-y: auto;
-    }
-
-
-    /* Individual chat message */
-
-    .chat-message {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-        margin-bottom: 25px;
-    }
-
-    .chat-avatar {
-        width: 40px;
-        height: 40px;
-        flex-shrink: 0;
-        background-color: #fae9ec;
-        color: #991b30;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: bold;
-        font-size: 12px;
-    }
-
-    .chat-message-content {
-        flex: 1;
-        min-width: 0;
-    }
-
-    .chat-message-header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 7px;
-        margin-bottom: 6px;
-    }
-
-    .chat-message-header strong {
-        color: #292929;
-    }
-
-    .chat-message-header span {
-        color: #666666;
-        font-size: 12px;
-    }
-
-    .chat-message-content p {
-        color: #454545;
-        line-height: 1.6;
-        margin: 0;
-        overflow-wrap: break-word;
-    }
-
-    /*"Disappearing messages are on" note, centres like a system message*/
-    .chat-system-note{
-        text-align: center;
-        font-size: 12px;
-        color: #666666;
-        background-color: #f6f6f7;
-        border-radius: 8px;
-        padding: 8px 12px;
-        margin: 10px 0;
-    }
-
-    .chat-system-note a{
-        color: #991b30;
-        font-weight: bold;
-    }
-
-
-    /* Shown instead of the message input for visitors */
-
-    .chat-join-box {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 15px;
-        border: 1px dashed #cccccc;
-        background-color: #f6f6f7;
-        border-radius: 9px;
-        padding: 17px;
-        margin-top: 20px;
-    }
-
-    .chat-join-box p {
-        color: #666666;
-        margin: 0;
-        line-height: 1.5;
-    }
-
-
-    /* Upcoming events section */
-
-    .club-events-panel {
-        min-width: 0;
-    }
-
-    .club-events-panel h2 {
-        color: #292929;
-    }
-
-
-    /* Individual event card */
-
-    .club-event-card {
-        background-color: #fcfcfc;
-        border: 1px solid #e5e5e5;
-        border-radius: 10px;
-        padding: 15px;
-        margin-top: 18px;
-    }
-
-    .club-event-information {
-        display: flex;
-        align-items: flex-start;
-        gap: 13px;
-    }
-
-    .club-event-card .event-date {
-        min-width: 55px;
-        padding: 12px 8px;
-    }
-
-    .club-event-card .event-date strong {
-        margin: 5px 0;
-    }
-
-    .club-event-card .event-details {
-        flex: 1;
-        min-width: 0;
-    }
-
-    .club-event-card .event-details h3 {
-        line-height: 1.4;
-    }
-
-    .club-event-card .event-details p {
-        line-height: 1.5;
-    }
-
-
-    /* Disabled RSVP button for visitors */
-
-    .rsvp-button {
-        width: 100%;
-        padding: 11px;
-        margin-top: 15px;
-        background-color: #f1f1f1;
-        color: #666666;
-        border: 1px solid #dddddd;
-        border-radius: 7px;
-        cursor: not-allowed;
-    }
-
-
-    /* Layout for tablets and smaller laptops */
-
-    @media screen and (max-width: 1000px) {
-
-        .club-top-section {
-            grid-template-columns: 1fr;
-        }
-
-        .club-bottom-section {
-            grid-template-columns: 1fr;
-        }
-
-        .join-club-panel {
-            min-height: 250px;
-        }
-
-        .join-club-panel .primary-button {
-            max-width: 350px;
-        }
-
-    }
-
-
-    /* Layout for mobile phones */
-
-    @media screen and (max-width: 650px) {
-
-        .club-information {
-            padding: 18px;
-        }
-
-        .club-introduction {
-            flex-direction: column;
-        }
-
-        .club-profile-image {
-            width: 100%;
-            height: 160px;
-        }
-
-        .club-introduction-details h1 {
-            font-size: 25px;
-        }
-
-        .club-statistics {
-            gap: 10px;
-        }
-
-        .club-statistic strong {
-            font-size: 17px;
-        }
-
-        .club-top-section,
-        .club-bottom-section {
-            gap: 15px;
-        }
-
-        .join-club-panel {
-            padding: 23px;
-        }
-
-        .chat-join-box {
-            flex-direction: column;
-            align-items: stretch;
-            text-align: center;
-        }
-
-        .chat-message-header {
-            gap: 5px;
-        }
-
-    }
-    /*Club chat: new parts (disclaimer, send, errors)*/
-
-    /*Messages are not private warning*/
-    .chat-disclaimer {
-        background-color: #fff8e6;
-        border-left: 4px solid #e0a800;
-        color: #5c4500;
-        border-radius: 6px;
-        padding: 10px 14px;
-        font-size: 13px;
-        line-height: 1.5;
-        margin: 0 0 18px;
-    }
-
-    /*Error after a failed post*/
-    .chat-error {
-        background-color: #fff1f3;
-        border: 1px solid #f0d0d6;
-        color: #991b30;
-        border-radius: 9px;
-        padding: 12px 15px;
-        font-weight: bold;
-        margin: 15px 0 0;
-    }
-
-    /*Type box + Send button (members only)*/
-    .chat-form{
-        display: flex;
-        align-items: flex-end;
-        gap: 10px;
-        border-top: 1px solid #eeeeee;
-        padding-top: 18px;
-        margin-top: 20px;
-    }
-
-    .chat-form textarea {
-        flex: 1;
-        min-width: 0;
-        resize: vertical;
-        padding: 12px 14px;
-        border: 1px solid #dddddd;
-        border-radius: 9px;
-        font-family: inherit;
-        font-size: 14px;
-        line-height: 1.5;
-    }
-
-    .chat-form textarea:focus{
-        outline: 2px solid #f0d0d6;
-        border-color: #991b30;
-    }
-
-    /*Small grey hint under the form*/
-    .chat-hint {
-        color: #666666;
-        font-size: 12px;
-        margin: 7px 0 0;
-    }
-
-    /*Phones: stack the box and button*/
-    @media screen and (max-width: 650px){
-        .chat-form {
-            flex-direction: column;
-            align-items: stretch;
-        }
-    }
-
-
-
-
-
-
-/* ===================================
-   View club page
-   =================================== */
-
-
-/* Link back to the homepage */
-
-.back-link {
-    display: inline-block;
-    color: #b51e36;
-    font-weight: bold;
-    margin-bottom: 22px;
-}
-
-.back-link:hover {
-    text-decoration: underline;
-}
-
-
-/* Arranges the club details and join card */
-
-.club-top-section {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 25px;
-    margin-bottom: 22px;
-}
-
-
-/* Main club information card */
-
-.club-information {
-    background-color: white;
-    border: 1px solid #e5e5e5;
-    border-radius: 13px;
-    padding: 25px;
-}
-
-.club-introduction {
-    display: flex;
-    align-items: flex-start;
-    gap: 23px;
-}
-
-
-/* Club image */
-
-.club-profile-image {
-    width: 160px;
-    height: 160px;
-    flex-shrink: 0;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 65px;
-}
-
-
-/* Club name and description */
-
-.club-introduction-details {
-    flex: 1;
-}
-
-.club-introduction-details h1 {
-    color: #292929;
-    font-size: 30px;
-    margin: 0 0 14px;
-}
-
-.club-profile-description {
-    color: #666666;
-    line-height: 1.7;
-    font-size: 15px;
-    margin: 0 0 18px;
-}
-
-
-/* Membership statistics */
-
-.club-statistics {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 15px;
-    border-top: 1px solid #eeeeee;
-    padding-top: 23px;
-    margin-top: 23px;
-}
-
-.club-statistic strong {
-    color: #991b30;
-    font-size: 21px;
-}
-
-.club-statistic p {
-    color: #666666;
-    font-size: 13px;
-    margin: 6px 0 0;
-}
-
-.club-leader {
-    color: #666666;
-    font-size: 13px;
-    margin: 22px 0 0;
-}
-
-.club-leader strong {
-    color: #292929;
-}
-
-.club-switcher {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    background: #ffffff;
-    border: 1px solid #e4e4e4;
-    border-radius: 16px;
-    padding: 16px 24px;
-    margin-bottom: 24px;
-}
-
-.club-switcher label {
-    font-weight: 700;
-    font-size: 16px;
-    color: #222222;
-}
-
-.club-switcher select {
-    font: inherit;
-    font-size: 16px;
-    padding: 12px 40px 12px 16px;
-    border: 1px solid #d6d6d6;
-    border-radius: 12px;
-    background-color: #ffffff;
-    color: #222222;
-    cursor: pointer;
-    min-width: 220px;
-}
-
-.club-switcher select:focus {
-    outline: 2px solid #991b30;
-    outline-offset: 2px;
-}
-
-
-/* Separate join club card */
-
-.join-club-panel {
-    background-color: white;
-    border: 1px solid #e5e5e5;
-    border-radius: 13px;
-    padding: 30px;
-    min-height: 300px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
-
-.join-club-icon {
-    width: 65px;
-    height: 65px;
-    background-color: #fae9ec;
-    color: #991b30;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 30px;
-    margin-bottom: 18px;
-}
-
-.join-club-panel h2 {
-    color: #991b30;
-    font-size: 24px;
-    margin: 0 0 12px;
-}
-
-.join-club-panel p {
-    color: #666666;
-    line-height: 1.7;
-    margin: 0 0 22px;
-}
-
-.join-club-panel .primary-button {
-    width: 100%;
-    padding: 14px;
-    font-size: 15px;
-}
-
-.join-club-panel small {
-    color: #666666;
-    margin-top: 13px;
-}
-
-/* Message for visitors */
-
-.visitor-message {
-    background-color: #fff1f3;
-    border: 1px solid #f0d0d6;
-    border-radius: 9px;
-    color: #991b30;
-    padding: 15px 20px;
-    margin-bottom: 25px;
-}
-
-.visitor-message p {
-    margin: 0;
-    line-height: 1.6;
-}
-
-
-/* Places the chat on the left and events on the right */
-
-.club-bottom-section {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 25px;
-    align-items: stretch;
-}
-
-
-/* Club chat */
-
-.club-chat-panel {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 450px;
-}
-
-.chat-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background-color: #991b30;
-    color: white;
-    border-radius: 10px;
-    padding: 15px 18px;
-    margin-bottom: 20px;
-}
-
-.chat-heading h2 {
-    margin: 0;
-    color: white;
-}
-
-.chat-heading span {
-    font-size: 22px;
-    color: white;
-}
-
-/* Area containing all messages */
-
-.chat-messages {
-    flex: 1;
-    min-height: 230px;
-    max-height: 450px;
-    overflow-y: auto;
-}
-
-
-/* Individual chat message */
-
-.chat-message {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 25px;
-}
-
-.chat-avatar {
-    width: 40px;
-    height: 40px;
-    flex-shrink: 0;
-    background-color: #fae9ec;
-    color: #991b30;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    font-size: 12px;
-}
-
-.chat-message-content {
-    flex: 1;
-    min-width: 0;
-}
-
-.chat-message-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 7px;
-    margin-bottom: 6px;
-}
-
-.chat-message-header strong {
-    color: #292929;
-}
-
-.chat-message-header span {
-    color: #666666;
-    font-size: 12px;
-}
-
-.chat-message-content p {
-    color: #454545;
-    line-height: 1.6;
-    margin: 0;
-    overflow-wrap: break-word;
-}
-
-
-/* Shown instead of the message input for visitors */
-
-.chat-join-box {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    border: 1px dashed #cccccc;
-    background-color: #f6f6f7;
-    border-radius: 9px;
-    padding: 17px;
-    margin-top: 20px;
-}
-
-.chat-join-box p {
-    color: #666666;
-    margin: 0;
-    line-height: 1.5;
-}
-
-
-/* Upcoming events section */
-
-.club-events-panel {
-    min-width: 0;
-}
-
-.club-events-panel h2 {
-    color: #292929;
-}
-
-
-/* Individual event card */
-
-.club-event-card {
-    background-color: #fcfcfc;
-    border: 1px solid #e5e5e5;
-    border-radius: 10px;
-    padding: 15px;
-    margin-top: 18px;
-}
-
-.club-event-information {
-    display: flex;
-    align-items: flex-start;
-    gap: 13px;
-}
-
-.club-event-card .event-date {
-    min-width: 55px;
-    padding: 12px 8px;
-}
-
-.club-event-card .event-date strong {
-    margin: 5px 0;
-}
-
-.club-event-card .event-details {
-    flex: 1;
-    min-width: 0;
-}
-
-.club-event-card .event-details h3 {
-    line-height: 1.4;
-}
-
-.club-event-card .event-details p {
-    line-height: 1.5;
-}
-
-
-/* RSVP buttons on the View club events panel */
-.club-event-card form {
-    margin: 0;
-    width: 100%;
-}
-
-.rsvp-button:not(:disabled) {
-    background: #9b1b30;
-    color: #fff;
-    border-color: #9b1b30;
-    cursor: pointer;
-}
-
-.rsvp-button.going {
-    background: #d1e7dd;
-    color: #198754;
-    border-color: #198754;
-}
-
-/* Leader: event edit / attendee panels */
-.leader-event-actions form {
-    margin: 0;
-}
-
-.leader-event-panel {
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid #e5e5e5;
-}
-
-.leader-attendee-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.leader-attendee-list li {
-    padding: 0.4rem 0;
-    border-bottom: 1px solid #f0f0f0;
-}
-
-.leader-event-actions .secondary-button,
-.leader-event-actions .leader-remove-button {
-    flex: 0 0 auto;
-    width: auto;
-    white-space: nowrap;
-    overflow: visible;
-    text-overflow: clip;
-}
-
-/* Layout for tablets and smaller laptops */
-
-@media screen and (max-width: 1000px) {
-
-    .club-top-section {
-        grid-template-columns: 1fr;
-    }
-
-    .club-bottom-section {
-        grid-template-columns: 1fr;
-    }
-
-    .join-club-panel {
-        min-height: 250px;
-    }
-
-    .join-club-panel .primary-button {
-        max-width: 350px;
-    }
-
-}
-
-
-/* Layout for mobile phones */
-
-@media screen and (max-width: 650px) {
-
-    .club-information {
-        padding: 18px;
-    }
-
-    .club-introduction {
-        flex-direction: column;
-    }
-
-    .club-profile-image {
-        width: 100%;
-        height: 160px;
-    }
-
-    .club-introduction-details h1 {
-        font-size: 25px;
-    }
-
-    .club-statistics {
-        gap: 10px;
-    }
-
-    .club-statistic strong {
-        font-size: 17px;
-    }
-
-    .club-top-section,
-    .club-bottom-section {
-        gap: 15px;
-    }
-
-    .join-club-panel {
-        padding: 23px;
-    }
-
-    .chat-join-box {
-        flex-direction: column;
-        align-items: stretch;
-        text-align: center;
-    }
-
-    .chat-message-header {
-        gap: 5px;
-    }
-
-}
-
-/* Photography club image colour */
-
-.photography {
-    background-color: #fbe3ec;
-}
-
-/* Profile page */
-
-
-/* Profile page heading */
-
-.profile-page-title {
-    font-size: 28px;
-    color: #292929;
-    margin: 0 0 22px;
-}
-
-
-/* Main profile card */
-
-.user-profile-card {
-    background-color: white;
-    border: 1px solid #e5e5e5;
-    border-radius: 13px;
-    overflow: hidden;
-    margin-bottom: 30px;
-}
-
-
-/* Red banner above the profile */
-
-.profile-banner {
-    background-color: #991b30;
-    height: 100px;
-}
-
-
-/* Profile information layout */
-
-.user-profile-content {
-    padding: 30px;
-}
-
-.user-profile-top {
-    display: flex;
-    align-items: flex-start;
-    gap: 25px;
-}
-
-
-/* Circular profile picture */
-
-.user-profile-picture {
-    width: 130px;
-    height: 130px;
-    border: 4px solid white;
-    border-radius: 50%;
-    background-color: #fae9ec;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 55px;
-    flex-shrink: 0;
-}
-
-
-/* User details */
-
-.user-profile-details {
-    flex: 1;
-    min-width: 0;
-}
-
-.user-profile-details h2 {
-    color: #292929;
-    font-size: 28px;
-    margin: 0 0 10px;
-}
-
-.user-profile-meta {
-    color: #666666;
-    font-size: 14px;
-    line-height: 1.6;
-    margin: 0 0 12px;
-}
-
-.user-profile-details h3 {
-    font-size: 15px;
-    margin: 0 0 10px;
-}
-
-.empty-interests {
-    color: #666666;
-    font-size: 13px;
-    margin: 0;
-}
-
-
-/* General location of the user */
-
-.profile-location {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    color: #666666;
-    font-size: 14px;
-    margin-bottom: 22px;
-}
-
-.profile-location span {
-    font-size: 16px;
-}
-
-
-/* User vibe tags */
-
-.profile-vibe-section {
-    margin-top: 22px;
-}
-
-.vibe-description {
-    color: #666666;
-    font-size: 13px;
-    line-height: 1.5;
-    margin: 0 0 12px;
-}
-
-.vibe-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.vibe-tag {
-    background-color: #f5f0fa;
-    color: #73518e;
-    border: 1px solid #e5d8ef;
-    border-radius: 20px;
-    padding: 7px 13px;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-
-/* Edit profile button */
-
-.edit-profile-section {
-    width: 190px;
-    text-align: center;
-}
-
-.edit-profile-section .primary-button {
-    width: 100%;
-    padding: 13px;
-}
-
-.edit-profile-section p {
-    color: #666666;
-    font-size: 12px;
-    line-height: 1.6;
-    margin: 10px 0 0;
-}
-
-
-/* Joined clubs, upcoming events and achievements */
-
-.profile-statistics {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 40px;
-    border-top: 1px solid #eeeeee;
-    padding-top: 25px;
-    margin-top: 25px;
-}
-
-.profile-statistic {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.profile-statistic strong {
-    color: #991b30;
-    font-size: 25px;
-}
-
-.profile-statistic p {
-    color: #666666;
-    font-size: 13px;
-    margin: 5px 0 0;
-}
-
-
-/* Achievements section */
-
-.profile-achievements-section {
-    margin-bottom: 30px;
-}
-
-
-/* Dark red achievements header */
-
-.achievement-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background-color: #991b30;
-    border-radius: 10px;
-    padding: 15px 18px;
-    margin-bottom: 20px;
-    gap: 15px;
-}
-
-.achievement-heading h2 {
-    color: white;
-    font-size: 24px;
-    margin: 0 0 8px;
-}
-
-.achievement-heading p {
-    color: #ffe7eb;
-    margin: 0;
-}
-
-.achievement-heading span {
-    font-size: 25px;
-}
-
-
-/* Number of unlocked achievements */
-
-.achievement-count {
-    color: #666666;
-    font-size: 13px;
-    margin-bottom: 20px;
-}
-
-
-/* Arranges achievements into rows */
-
-.achievement-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-}
-
-
-/* Individual achievement card */
-
-.achievement-card {
-    background-color: white;
-    border: 1px solid #e5e5e5;
-    border-radius: 12px;
-    padding: 22px 15px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-.achievement-card:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-}
-
-
-/* Circular achievement icon */
-
-.achievement-icon {
-    width: 65px;
-    height: 65px;
-    background-color: #fff0d7;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 30px;
-    margin-bottom: 15px;
-}
-
-
-/* Achievement name and description */
-
-.achievement-card h3 {
-    color: #292929;
-    font-size: 15px;
-    margin: 0 0 10px;
-}
-
-.achievement-card p {
-    color: #666666;
-    font-size: 12px;
-    line-height: 1.6;
-    margin: 0 0 15px;
-}
-
-
-/* Unlocked achievement label */
-
-.achievement-unlocked {
-    color: #24754b;
-    background-color: #e9f5ec;
-    padding: 6px 12px;
-    border-radius: 15px;
-    font-size: 12px;
-    font-weight: bold;
-    margin-top: auto;
-}
-
-
-/* Locked achievement styling */
-
-.locked-achievement {
-    background-color: #fafafa;
-}
-
-.locked-achievement .achievement-icon {
-    background-color: #eeeeee;
-    filter: grayscale(100%);
-}
-
-.achievement-locked {
-    background-color: #eeeeee;
-    color: #666666;
-    border-radius: 15px;
-    padding: 6px 12px;
-    font-size: 12px;
-    margin-top: auto;
-}
-
-
-/* My clubs section */
-
-.profile-clubs-section {
-    margin-bottom: 30px;
-}
-
-
-/* Dark red header for My clubs */
-
-.profile-clubs-section .section-heading {
-    background-color: #991b30;
-    border-radius: 10px;
-    padding: 15px 18px;
-    margin-bottom: 25px;
-}
-
-.profile-clubs-section .section-heading h2 {
-    color: white;
-    font-size: 24px;
-}
-
-.profile-clubs-section .section-heading p {
-    color: #ffe7eb;
-}
-
-
-/* Find more clubs link */
-
-.find-clubs-link {
-    color: #b51e36;
-    font-weight: bold;
-}
-
-.profile-clubs-section .find-clubs-link {
-    color: white;
-}
-
-.find-clubs-link:hover {
-    text-decoration: underline;
-}
-
-
-/* Message when the user has no clubs */
-
-.empty-clubs-message {
-    color: #666666;
-    background-color: #f6f6f7;
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-}
-
-
-/* Club image placeholder */
-
-.profile-club-image {
-    background-color: #fae9ec;
-}
-
-
-/* Membership status */
-
-.membership-status {
-    color: #24754b;
-    font-size: 12px;
-    font-weight: bold;
-    margin: 0 0 12px;
-}
-
-
-/* View club button */
-
-.profile-view-button {
-    width: 100%;
-    display: block;
-    text-align: center;
-    padding: 11px;
-}
-
-
-/* Join another club card */
-
-.join-another-card {
-    background-color: #fffafb;
-    border: 2px dashed #d6a0aa;
-    border-radius: 13px;
-    min-height: 300px;
-    padding: 25px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
-
-.join-another-card:hover {
-    background-color: #fff1f3;
-    border-color: #b51e36;
-}
-
-.join-another-icon {
-    width: 60px;
-    height: 60px;
-    background-color: #fae9ec;
-    color: #991b30;
-    font-size: 35px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 18px;
-}
-
-.join-another-card h3 {
-    color: #991b30;
-    font-size: 18px;
-    margin: 0 0 10px;
-}
-
-.join-another-card p {
-    color: #666666;
-    line-height: 1.6;
-    margin: 0 0 18px;
-}
-
-.join-another-card span {
-    color: #b51e36;
-    font-weight: bold;
-    font-size: 13px;
-}
-
-
-/* Layout for tablets and smaller laptops */
-
-@media screen and (max-width: 1000px) {
-
-    .user-profile-top {
-        flex-wrap: wrap;
-    }
-
-    .edit-profile-section {
-        width: 100%;
-        text-align: left;
-    }
-
-    .edit-profile-section .primary-button {
-        max-width: 200px;
-    }
-
-    .achievement-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-}
-
-
-/* Layout for mobile phones */
-
-@media screen and (max-width: 650px) {
-
-    .profile-banner {
-        height: 75px;
-    }
-
-    .user-profile-content {
-        padding: 20px;
-    }
-
-    .user-profile-top {
-        flex-direction: column;
-    }
-
-    .user-profile-picture {
-        width: 100px;
-        height: 100px;
-        font-size: 40px;
-    }
-
-    .user-profile-details h2 {
-        font-size: 24px;
-    }
-
-    .profile-statistics {
-        gap: 20px;
-    }
-
-    .edit-profile-section {
-        width: 100%;
-    }
-
-    .edit-profile-section .primary-button {
-        max-width: none;
-    }
-
-    .achievement-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-    }
-
-    .achievement-card {
-        padding: 15px 10px;
-    }
-
-    .achievement-heading h2 {
-        font-size: 21px;
-    }
-
-    .join-another-card {
-        min-height: 230px;
-    }
-
-}
-/* Edit profile page */
-
-
-/* Page heading */
-
-.edit-profile-title {
-    margin: 20px 0 25px;
-}
-
-.edit-profile-title h1 {
-    color: #292929;
-    font-size: 28px;
-    margin: 0 0 10px;
-}
-
-.edit-profile-title p {
-    color: #666666;
-    font-size: 14px;
-    line-height: 1.6;
-    margin: 0;
-}
-
-
-/* Edit profile panels */
-
-.edit-profile-panel {
-    margin-bottom: 25px;
-}
-
-
-/* Dark red section headings */
-
-.edit-section-heading {
-    background-color: #991b30;
-    border-radius: 10px;
-    padding: 15px 18px;
-    margin-bottom: 25px;
-}
-
-.edit-section-heading h2 {
-    color: white;
-    font-size: 24px;
-    margin: 0 0 8px;
-}
-
-.edit-section-heading p {
-    color: #ffe7eb;
-    font-size: 13px;
-    margin: 0;
-}
-
-
-/* Profile picture section */
-
-.edit-picture-section {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    padding-bottom: 25px;
-    margin-bottom: 25px;
-    border-bottom: 1px solid #eeeeee;
-}
-
-.edit-picture-details h3 {
-    color: #292929;
-    font-size: 16px;
-    margin: 0 0 12px;
-}
-
-.edit-picture-details p {
-    color: #666666;
-    font-size: 12px;
-    margin: 10px 0;
-}
-
-.upload-picture-button {
-    display: inline-block;
-    cursor: pointer;
-    padding: 10px 18px;
-}
-
-.profile-picture-input {
-    display: block;
-    max-width: 100%;
-    font-size: 12px;
-    margin-top: 10px;
-}
-
-
-/* Personal information layout */
-
-.edit-details-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px;
-}
-
-.edit-form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.edit-form-group label {
-    color: #292929;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.edit-form-group input,
-.edit-form-group select {
-    width: 100%;
-    box-sizing: border-box;
-    background-color: white;
-    border: 1px solid #d9d9d9;
-    border-radius: 8px;
-    padding: 12px 14px;
-    color: #292929;
-    font-size: 14px;
-}
-
-.edit-form-group input:focus,
-.edit-form-group select:focus {
-    outline: 2px solid #d6a0aa;
-    border-color: #991b30;
-}
-
-.edit-form-group input[readonly] {
-    background-color: #f6f6f7;
-    color: #666666;
-}
-
-.edit-form-group small {
-    color: #666666;
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-.edit-location-field {
-    grid-column: 1 / -1;
-}
-
-
-/* Description underneath each heading */
-
-.edit-section-description {
-    color: #666666;
-    font-size: 14px;
-    margin: 0 0 20px;
-}
-
-
-/* Layout for selectable tags */
-
-.edit-interest-options,
-.edit-personal-options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-
-/* Selectable interest tags */
-
-.selectable-interest {
-    display: inline-block;
-    position: relative;
-    cursor: pointer;
-}
-
-.selectable-interest span {
-    display: inline-block;
-    background-color: #fae9ec;
-    border: 1px solid #edcbd2;
-    border-radius: 25px;
-    color: #991b30;
-    padding: 10px 17px;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.selectable-interest span:hover {
-    border-color: #991b30;
-}
-
-
-/* Selectable personal tags */
-
-.selectable-personal-tag {
-    display: inline-block;
-    position: relative;
-    cursor: pointer;
-}
-
-.selectable-personal-tag span {
-    display: inline-block;
-    background-color: #f5f0fa;
-    border: 1px solid #e5d8ef;
-    border-radius: 25px;
-    color: #73518e;
-    padding: 10px 17px;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.selectable-personal-tag span:hover {
-    border-color: #73518e;
-}
-
-
-/* Hides the standard checkbox appearance */
-
-.selectable-interest input,
-.selectable-personal-tag input {
-    position: absolute;
-    opacity: 0;
-}
-
-
-/* Selected interests become dark red */
-
-.selectable-interest input:checked + span {
-    background-color: #991b30;
-    border-color: #991b30;
-    color: white;
-}
-
-
-/* Selected personal tags become purple */
-
-.selectable-personal-tag input:checked + span {
-    background-color: #73518e;
-    border-color: #73518e;
-    color: white;
-}
-
-
-/* Adds a tick to selected tags */
-
-.selectable-interest input:checked + span::after,
-.selectable-personal-tag input:checked + span::after {
-    content: " ✓";
-}
-
-
-/* Shows focus when navigating using a keyboard */
-
-.selectable-interest input:focus + span,
-.selectable-personal-tag input:focus + span {
-    outline: 2px solid #292929;
-    outline-offset: 3px;
-}
-
-
-/* Save and cancel section */
-
-.edit-profile-actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 30px;
-}
-
-.edit-profile-actions p {
-    color: #666666;
-    font-size: 13px;
-    margin: 0;
-}
-
-.edit-action-buttons {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.edit-action-buttons .primary-button,
-.edit-action-buttons .secondary-button {
-    padding: 12px 22px;
-    text-align: center;
-}
-
-.edit-action-buttons button:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
-}
-
-
-/* Mobile layout */
-
-@media screen and (max-width: 650px) {
-
-    .edit-details-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .edit-picture-section {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .edit-section-heading h2 {
-        font-size: 21px;
-    }
-
-    .edit-profile-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .edit-action-buttons {
-        justify-content: flex-end;
-        flex-wrap: wrap;
-    }
-
-    .selectable-interest span,
-    .selectable-personal-tag span {
-        font-size: 12px;
-        padding: 9px 13px;
-    }
-
-}
-
-
-/* ===== ClubHub shared header (header.phtml) ===== */
-
-.site-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 24px;
-    padding: 12px 42px;
-    background: #fff;
-    border-bottom: 1px solid #dcdcd8;
-}
-
-.site-header .logo {
-    font-size: 21px;
-    font-weight: 700;
-    color: #1b1b1b;
-    text-decoration: none;
-}
-
-/* Discover / My clubs / My events */
-.main-nav {
-    display: flex;
-    gap: 8px;
-}
-
-.main-nav a {
-    padding: 10px 12px;
-    font-size: 17px;
-    color: #555;
-    text-decoration: none;
-}
-
-.main-nav a:hover {
-    color: #1b1b1b;
-}
-
-.main-nav a.active {
-    color: #1b1b1b;
-    font-weight: 500;
-    border-bottom: 2px solid #b51e36;
-}
-
-/* Search box */
-.search {
-    flex: 1 1 280px;
-}
-
-.search input {
-    width: 100%;
-    font: inherit;
-    font-size: 15px;
-    padding: 12px 16px;
-    border: 1px solid #b9b9b4;
-    border-radius: 8px;
-}
-
-/* Hides the "Search" label visually but keeps it for screen readers */
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-}
-
-/* Right side: Start a club button + user */
-.header-right {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-
-.btn {
-    display: block;
-    text-align: center;
-    font-weight: 600;
-    text-decoration: none;
-    border-radius: 6px;
-}
-
-.btn--primary {
-    background: #b51e36;
-    color: #fff;
-}
-
-.btn--primary:hover {
-    background: #991b30;
-    color: #fff;
-}
-
-.btn--header {
-    padding: 12px 18px;
-    font-size: 15px;
-}
-
-/* User name, department and initials circle */
-.user-chip {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #1b1b1b;
-    text-decoration: none;
-    padding: 4px 0;
-}
-
-.user-chip.active {
-    border-bottom: 2px solid #b51e36;
-}
-
-.user-chip__text {
-    display: flex;
-    flex-direction: column;
-    font-size: 14px;
-    line-height: 1.3;
-}
-
-.user-chip__text span {
-    color: #555;
-}
-
-.site-header .avatar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: #e4e4e1;
-    color: #555;
-}
-
-.avatar--small {
-    width: 38px;
-    height: 38px;
-    font-size: 13px;
-}
-
-/* Main content area (opened in header.phtml, closed in footer.phtml) */
-.page {
-    max-width: 1250px;
-    margin: 0 auto;
-    padding: 28px 42px 48px;
-}
-
-/* Header on small screens */
-@media screen and (max-width: 640px) {
-
-    .site-header,
-    .page {
-        padding-left: 16px;
-        padding-right: 16px;
-    }
-
-    .header-right {
-        margin-left: 0;
-        flex-wrap: wrap;
-    }
-}
-
-/* Keeps the Edit profile link styled as a button */
-
-.edit-profile-section .primary-button {
-    display: block;
-    box-sizing: border-box;
-    text-align: center;
-    text-decoration: none;
-}
-
-/* ===================================
-   Member page (member.phtml)
-   =================================== */
-
-
-/* Page heading */
-
-.member-page-heading {
-    margin-bottom: 22px;
-}
-
-.member-page-heading h1 {
-    color: #292929;
-    font-size: 28px;
-    margin: 0 0 8px;
-}
-
-.member-page-heading p {
-    color: #666666;
-    margin: 0;
-}
-
-
-/* One card per club */
-
-.member-card {
-    display: flex;
-    align-items: flex-start;
-    gap: 30px;
-    background-color: white;
-    border: 1px solid #e5e5e5;
-    border-radius: 13px;
-    padding: 30px;
-    margin-bottom: 20px;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.03);
-}
-
-
-/* Club image placeholder */
-
-.member-club-image {
-    width: 230px;
-    height: 170px;
-    flex-shrink: 0;
-    background-color: #fae9ec;
-    color: #991b30;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-}
-
-
-/* Club name, description and stats */
-
-.member-club-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.member-club-info h2 {
-    display: inline-block;
-    color: #292929;
-    font-size: 30px;
-    margin: 0;
-    vertical-align: middle;
-}
-
-.member-badge {
-    display: inline-block;
-    background-color: #e9f5ec;
-    color: #24754b;
-    font-size: 12px;
-    font-weight: bold;
-    padding: 5px 13px;
-    border-radius: 20px;
-    margin-left: 10px;
-    vertical-align: middle;
-}
-
-.member-description {
-    color: #666666;
-    font-size: 16px;
-    line-height: 1.6;
-    margin: 14px 0;
-}
-
-.member-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 25px;
-    color: #666666;
-}
-
-.member-stats strong {
-    color: #991b30;
-}
-
-
-/* See upcoming events and Leave club buttons */
-
-.member-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.member-buttons form {
-    margin: 0;
-}
-
-.member-buttons .primary-button,
-.member-buttons .secondary-button {
-    display: inline-block;
-    padding: 11px 20px;
-}
-
-
-/* Message when the user isn't a member of any clubs */
-
-.member-empty {
-    color: #666666;
-    background-color: white;
-    border: 1px solid #e5e5e5;
-    border-radius: 13px;
-    padding: 25px;
-}
-
-.member-empty a {
-    color: #b51e36;
-    font-weight: bold;
-}
-
-.member-empty a:hover {
-    text-decoration: underline;
-}
-
 /* My clubs dropdown in the navigation bar */
 
 .nav-dropdown {
     position: relative;
+    display: flex;
+    align-items: center;
 }
 
 .dropdown-arrow {
@@ -3470,6 +241,7 @@ footer {
 }
 
 /* Hidden until you hover over or tab to "My clubs" */
+
 .nav-dropdown-menu {
     display: none;
     position: absolute;
@@ -3491,11 +263,13 @@ footer {
 }
 
 /* Links inside the dropdown */
+
 .nav-links .nav-dropdown-menu a {
     display: block;
     padding: 10px 18px;
     color: #292929;
     white-space: nowrap;
+    border-bottom: 0;
 }
 
 .nav-links .nav-dropdown-menu a:hover {
@@ -3503,19 +277,15 @@ footer {
     color: #b51e36;
 }
 
-/* ---------- Bell notifications dropdown ----------
-   Paste at the bottom of css/my-style.css.
+/* Bell notifications dropdown.
    Uses the same .nav-dropdown / .nav-dropdown-menu classes as "My clubs". */
-
-.nav-dropdown {
-    position: relative;
-}
 
 .nav-dropdown-menu[hidden] {
     display: none;
 }
 
 /* bell button */
+
 .notif-dropdown .notification {
     position: relative;
     background: none;
@@ -3532,6 +302,7 @@ footer {
 }
 
 /* red unread count */
+
 .notif-badge {
     position: absolute;
     top: 0;
@@ -3549,6 +320,7 @@ footer {
 }
 
 /* the panel - lines up with the bell's right edge */
+
 .notif-menu {
     position: absolute;
     top: 100%;
@@ -3563,12 +335,6 @@ footer {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
     z-index: 100;
     padding: 0;
-}
-
-.notif-menu {
-    /* ...what's already there... */
-    left: auto;
-    right: 0;
     transform: none;
 }
 
@@ -3607,6 +373,7 @@ footer {
 }
 
 /* one notification */
+
 .notif-item {
     display: flex;
     align-items: flex-start;
@@ -3685,52 +452,635 @@ footer {
     margin: 0;
 }
 
-.nav-dropdown-menu {
-    display: none;
-}
-
-/* open while the button or anything inside the menu is clicked/focused */
 .nav-dropdown:focus-within .nav-dropdown-menu {
     display: block;
 }
 
-/* ===== MY ADDITION: edit club page spacing + font fix ===== */
+/* ============================================================
+   TOAST MESSAGE
+   ============================================================ */
 
-/* Space between the stacked fields (name box -> description label) */
-.edit-form-group {
-    margin-bottom: 24px;                /* gap under each field */
+/* ---------- quick message (toast) ---------- */
+
+.toast {
+    position: fixed;                 /* stays in place even when scrolling */
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);     /* centres it horizontally */
+    background: #9b1b30;
+    color: #fff;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    pointer-events: none;            /* can't be clicked, so it never gets in the way */
+    animation: toast-show 3.5s ease forwards;
 }
 
-/* Make the description box use the same normal font as the rest of the site */
-.edit-form-group textarea {
-    width: 100%;                        /* full width like the name box */
-    box-sizing: border-box;             /* padding stays inside the 100% width */
-    font-family: Arial, sans-serif;     /* normal font instead of monospace */
-    font-size: 14px;                    /* same size as the name box */
-    line-height: 1.6;                   /* easier to read multi-line text */
-    padding: 12px 14px;                 /* same inner spacing as the name box */
-    color: #292929;                     /* same text colour as the name box */
+/* slide up and fade in, stay for a bit, then fade out */
+
+@keyframes toast-show {
+    0%   { opacity: 0; bottom: 12px; }
+
+    10%  { opacity: 1; bottom: 32px; }
+
+    80%  { opacity: 1; bottom: 32px; }
+
+    100% { opacity: 0; bottom: 32px; visibility: hidden; }
+}
+
+/* ============================================================
+   DISCOVER PAGE
+   ============================================================ */
+
+/* Welcome banner */
+
+.welcome-banner {
+    background-color: #991b30;
+    border-radius: 15px;
+    padding: 40px;
+    color: white;
+}
+
+.welcome-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #f6cbd2;
+    font-weight: bold;
+    margin: 0 0 16px;
+}
+
+.welcome-banner h1 {
+    font-size: 36px;
+    margin: 0 0 12px;
+}
+
+.welcome-description {
+    color: #ffe7eb;
+    line-height: 1.7;
+    font-size: 15px;
+    margin: 0 0 25px;
+}
+
+.welcome-actions {
+    display: flex;
+    gap: 12px;
+    max-width: 750px;
+}
+
+.welcome-actions input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
     background-color: white;
-    border: 1px solid #d9d9d9;          /* soft grey border instead of thick black */
-    border-radius: 8px;                 /* rounded corners to match */
-    resize: vertical;                   /* only allow dragging taller, not wider */
 }
 
-/* Red outline when you click into the description box */
-.edit-form-group textarea:focus {
-    outline: 2px solid #d6a0aa;
-    border-color: #991b30;
+.welcome-actions .primary-button {
+    background-color: white;
+    border-color: white;
+    color: #991b30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-/* MY ADDITION: make link-buttons look the same as real buttons */
-a.primary-button {
-    display: inline-block;      /* lets the padding apply properly to a link */
+.welcome-actions .primary-button:hover {
+    background-color: #fae9ec;
+    border-color: #fae9ec;
+}
+
+/* Overview cards below the welcome banner */
+
+.overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 22px;
+    margin-bottom: 30px;
+}
+
+.overview-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 23px;
+}
+
+.overview-icon {
+    width: 53px;
+    height: 53px;
+    background-color: #fae9ec;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #b51e36;
+}
+
+.overview-card h2 {
+    margin: 0 0 5px;
+    font-size: 28px;
+    color: #991b30;
+}
+
+.overview-card p {
+    margin: 0;
+    color: #666666;
+}
+
+/* Recommended clubs and upcoming events */
+
+.personal-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.panel {
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 13px;
+    padding: 25px;
+}
+
+.panel h2 {
+    color: #991b30;
+    margin: 0 0 9px;
+    font-size: 21px;
+}
+
+.panel-description {
+    color: #666666;
+    line-height: 1.5;
+    margin: 0 0 15px;
+}
+
+/* Recommended club information */
+
+.suggestion {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 18px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.suggestion-image {
+    width: 55px;
+    height: 55px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.suggestion-details {
+    flex: 1;
+}
+
+.suggestion-details h3 {
+    font-size: 15px;
+    margin: 0 0 6px;
+}
+
+.suggestion-details p {
+    color: #666666;
+    font-size: 13px;
+    margin: 0;
+}
+
+.recommendation-note {
+    background-color: #fff1f3;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 25px;
+}
+
+.recommendation-note h3 {
+    font-size: 15px;
+    color: #991b30;
+    margin: 0 0 9px;
+}
+
+.recommendation-note p {
+    color: #666666;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Upcoming events */
+
+.event {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.event-date {
+    background-color: #fae9ec;
+    color: #991b30;
+    border-radius: 9px;
+    min-width: 55px;
     text-align: center;
-    text-decoration: none;      /* no underline */
+    padding: 10px;
 }
 
-/* Leader dashboard page */
+.event-date small {
+    display: block;
+    font-size: 10px;
+    font-weight: bold;
+}
 
+.event-date strong {
+    display: block;
+    font-size: 24px;
+    margin-top: 4px;
+}
+
+.event-details h3 {
+    margin: 0 0 7px;
+    font-size: 15px;
+}
+
+.event-details p {
+    font-size: 13px;
+    color: #666666;
+    margin: 5px 0;
+}
+
+.event-details .places-left {
+    color: #24754b;
+    font-weight: bold;
+}
+
+.panel-link {
+    color: #b51e36;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 20px;
+}
+
+.panel-link:hover {
+    text-decoration: underline;
+}
+
+/* Discover clubs heading */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    color: #292929;
+    margin: 0 0 8px;
+}
+
+.section-heading p {
+    margin: 0;
+    color: #666666;
+}
+
+.sort-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #666666;
+}
+
+.sort-section select {
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 7px;
+    color: #454545;
+    padding: 10px;
+}
+
+/* Club category buttons */
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.category-button {
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 25px;
+    color: #555555;
+    padding: 10px 17px;
+}
+
+.category-button:hover {
+    background-color: #fff1f3;
+    color: #b51e36;
+}
+
+.category-button.active {
+    background-color: #b51e36;
+    border-color: #b51e36;
+    color: white;
+}
+
+.results-count {
+    color: #666666;
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+/* Arranges the clubs into rows */
+
+.club-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 23px;
+}
+
+/* Individual club card */
+
+.club-card {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.03);
+    transition: box-shadow 0.2s;
+}
+
+.club-card:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+}
+
+.club-image {
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+}
+
+/* Temporary club image colours */
+
+.climbing {
+    background-color: #dcebe4;
+}
+
+.games {
+    background-color: #fff0d7;
+}
+
+.books {
+    background-color: #eee5fa;
+}
+
+.running {
+    background-color: #dceef8;
+}
+
+.coding {
+    background-color: #e0e7ff;
+}
+
+.music {
+    background-color: #fbe3ec;
+}
+
+/* Information inside each club card */
+
+.club-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px;
+}
+
+.club-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+}
+
+.category-tag {
+    color: #991b30;
+    background-color: #fae9ec;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 6px 10px;
+}
+
+.extra-tag {
+    color: #24754b;
+    background-color: #e9f5ec;
+    border-radius: 15px;
+    font-size: 11px;
+    padding: 6px 10px;
+}
+
+.club-content h3 {
+    color: #292929;
+    font-size: 19px;
+    margin: 0 0 10px;
+}
+
+.club-description {
+    color: #666666;
+    line-height: 1.7;
+    margin: 0 0 18px;
+}
+
+.club-details {
+    margin-top: auto;
+    color: #666666;
+    font-size: 13px;
+}
+
+.club-details p {
+    line-height: 1.5;
+    margin: 7px 0;
+}
+
+/* Club action buttons */
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #eeeeee;
+    padding-top: 15px;
+    margin-top: 14px;
+    gap: 10px;
+}
+
+.view-button {
+    border: none;
+    background-color: transparent;
+    color: #b51e36;
+    font-weight: bold;
+    padding: 10px 0;
+}
+
+.view-button:hover {
+    text-decoration: underline;
+}
+
+/* Photography club image colour */
+
+.photography {
+    background-color: #fbe3ec;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #666666;
+    font-size: 12px;
+    border-top: 1px solid #e5e5e5;
+    margin-top: 20px;
+}
+
+/* ============================================================
+   SHARED RESPONSIVE RULES (Discover and general layout)
+   ============================================================ */
+
+/* Layout for tablets and smaller laptops */
+
+@media screen and (max-width: 1000px) {
+    .club-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        gap: 20px;
+    }
+
+    .overview-card {
+        padding: 15px;
+    }
+
+    .personal-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Layout for mobile phones */
+
+@media screen and (max-width: 650px) {
+    .navbar {
+        gap: 15px;
+    }
+
+    .nav-links {
+        width: 100%;
+        order: 3;
+        justify-content: space-between;
+    }
+
+    .profile-info {
+        display: none;
+    }
+
+    .container {
+        padding: 20px 4%;
+    }
+
+    .welcome-banner {
+        padding: 25px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 28px;
+    }
+
+    .welcome-actions {
+        flex-direction: column;
+    }
+
+    .overview {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .personal-section {
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .club-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .club-image {
+        height: 140px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+}
+
+/* ============================================================
+   LEADER DASHBOARD
+   ============================================================ */
+
+/*Success message*/
+
+.leader-success-message{
+    background-color: #e9f5ec;
+    border: 1px solid #c2dfcb;
+    color: #24754b;
+    border-radius: 9px;
+    padding: 15px 20px;
+    margin-bottom: 22px;
+    font-weight: bold;
+}
+
+/*error message*/
+
+.leader-error-message {
+    background-color: #fff1f3;
+    border: 1px solid #f0d0d6;
+    color: #991b30;
+    border-radius: 9px;
+    padding: 15px 20px;
+    margin-bottom:22px;
+    font-weight: bold;
+}
 
 /* Main dashboard heading */
 
@@ -3755,7 +1105,6 @@ a.primary-button {
     background-color: #fae9ec;
 }
 
-
 /* Quick navigation links */
 
 .leader-quick-links {
@@ -3778,7 +1127,6 @@ a.primary-button {
     color: #991b30;
 }
 
-
 /* Club details and event creation layout */
 
 .leader-management-grid {
@@ -3793,7 +1141,6 @@ a.primary-button {
     min-width: 0;
     scroll-margin-top: 20px;
 }
-
 
 /* Dark red section headings */
 
@@ -3825,7 +1172,6 @@ a.primary-button {
     font-size: 23px;
 }
 
-
 /* Club and event forms */
 
 .leader-form {
@@ -3845,7 +1191,6 @@ a.primary-button {
     color: #292929;
     font-weight: bold;
 }
-
 
 /* Input boxes and description */
 
@@ -3879,7 +1224,6 @@ a.primary-button {
     line-height: 1.5;
 }
 
-
 /* Event date and time */
 
 .leader-date-grid {
@@ -3888,7 +1232,6 @@ a.primary-button {
     gap: 15px;
 }
 
-
 /* Full width form buttons */
 
 .leader-full-button {
@@ -3896,7 +1239,6 @@ a.primary-button {
     padding: 13px;
     margin-top: 5px;
 }
-
 
 /* Existing events */
 
@@ -3943,7 +1285,6 @@ a.primary-button {
     margin-top: 12px;
 }
 
-
 /* Shows how many event places are booked */
 
 .event-capacity-bar {
@@ -3964,7 +1305,6 @@ a.primary-button {
     border-radius: 10px;
 }
 
-
 /* Event management buttons */
 
 .leader-event-actions {
@@ -3982,7 +1322,6 @@ a.primary-button {
     padding: 9px 12px;
 }
 
-
 /* Remove member and cancel event buttons */
 
 .leader-remove-button {
@@ -3999,6 +1338,121 @@ a.primary-button {
     background-color: #991b30;
     color: white;
 }
+
+/* Member search */
+
+.leader-member-search {
+    margin-bottom: 22px;
+}
+
+.leader-member-search input {
+    width: 100%;
+    max-width: 400px;
+    background-color: #f6f6f7;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 13px 15px;
+    color: #292929;
+}
+
+/* Message when no information is available */
+
+.leader-empty-message {
+    background-color: #f6f6f7;
+    color: #666666;
+    border-radius: 8px;
+    padding: 15px;
+    line-height: 1.6;
+}
+
+/* Member table */
+
+.leader-table-container {
+    overflow-x: auto;
+}
+
+.leader-member-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.leader-member-table th {
+    background-color: #f6f6f7;
+    color: #454545;
+    font-size: 13px;
+    padding: 15px;
+    white-space: nowrap;
+}
+
+.leader-member-table td {
+    padding: 15px;
+    border-bottom: 1px solid #eeeeee;
+    color: #666666;
+    font-size: 13px;
+}
+
+.leader-member-table tbody tr:hover {
+    background-color: #fffafb;
+}
+
+/* Member profile information */
+
+.leader-member-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.leader-member-name strong {
+    color: #292929;
+}
+
+.leader-member-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #fae9ec;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Leader and member labels */
+
+.leader-role-tag {
+    display: inline-block;
+    background-color: #fae9ec;
+    color: #991b30;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 6px 12px;
+}
+
+.member-role-tag {
+    display: inline-block;
+    background-color: #e9f5ec;
+    color: #24754b;
+    border-radius: 20px;
+    font-size: 12px;
+    padding: 6px 12px;
+}
+
+/* Buttons waiting for backend functionality */
+
+.leader-page button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.leader-page .leader-remove-button:disabled:hover {
+    background-color: #fff1f3;
+    color: #991b30;
+}
+
+/* Club switcher (shown when a leader runs more than one club) */
 
 .club-switcher {
     display: flex;
@@ -4034,142 +1488,1616 @@ a.primary-button {
     outline-offset: 2px;
 }
 
-/* Member search */
+/* Leader: event edit / attendee panels */
 
-.leader-member-search {
+.leader-event-actions form {
+    margin: 0;
+}
+
+.leader-event-panel {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e5e5;
+}
+
+.leader-attendee-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.leader-attendee-list li {
+    padding: 0.4rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.leader-event-actions .secondary-button,
+.leader-event-actions .leader-remove-button {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+/* Layout for smaller laptops and tablets */
+
+@media screen and (max-width: 1000px) {
+    .leader-management-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .leader-event-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Layout for mobile phones */
+
+@media screen and (max-width: 650px) {
+    .leader-banner-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .leader-view-link {
+        margin-bottom: 15px;
+    }
+
+    .leader-quick-links {
+        gap: 8px;
+    }
+
+    .leader-quick-links a {
+        font-size: 12px;
+        padding: 9px 12px;
+    }
+
+    .leader-section-heading h2 {
+        font-size: 20px;
+    }
+
+    .leader-date-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .leader-event-card {
+        padding: 15px;
+    }
+
+    .leader-event-actions {
+        gap: 8px;
+    }
+
+    .leader-event-actions button {
+        flex: 1;
+    }
+
+    .leader-member-table {
+        min-width: 600px;
+    }
+}
+
+/* ============================================================
+   VIEW CLUB PAGE
+   ============================================================ */
+
+/* Link back to the homepage */
+
+.back-link {
+    display: inline-block;
+    color: #b51e36;
+    font-weight: bold;
     margin-bottom: 22px;
 }
 
-.leader-member-search input {
-    width: 100%;
-    max-width: 400px;
-    background-color: #f6f6f7;
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* Arranges the club details and join card */
+
+.club-top-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    margin-bottom: 22px;
+}
+
+/* Main club information card */
+
+.club-information {
+    background-color: white;
     border: 1px solid #e5e5e5;
-    border-radius: 8px;
-    padding: 13px 15px;
+    border-radius: 13px;
+    padding: 25px;
+}
+
+.club-introduction {
+    display: flex;
+    align-items: flex-start;
+    gap: 23px;
+}
+
+/* Club image */
+
+.club-profile-image {
+    width: 160px;
+    height: 160px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+}
+
+/* Club name and description */
+
+.club-introduction-details {
+    flex: 1;
+}
+
+.club-introduction-details h1 {
+    color: #292929;
+    font-size: 30px;
+    margin: 0 0 14px;
+}
+
+.club-profile-description {
+    color: #666666;
+    line-height: 1.7;
+    font-size: 15px;
+    margin: 0 0 18px;
+}
+
+/* Membership statistics */
+
+.club-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    border-top: 1px solid #eeeeee;
+    padding-top: 23px;
+    margin-top: 23px;
+}
+
+.club-statistic strong {
+    color: #991b30;
+    font-size: 21px;
+}
+
+.club-statistic p {
+    color: #666666;
+    font-size: 13px;
+    margin: 6px 0 0;
+}
+
+.club-leader {
+    color: #666666;
+    font-size: 13px;
+    margin: 22px 0 0;
+}
+
+.club-leader strong {
     color: #292929;
 }
 
+/* Separate join club card */
 
-/* Message when no information is available */
+.join-club-panel {
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 13px;
+    padding: 30px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
 
-.leader-empty-message {
-    background-color: #f6f6f7;
+.join-club-icon {
+    width: 65px;
+    height: 65px;
+    background-color: #fae9ec;
+    color: #991b30;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.join-club-panel h2 {
+    color: #991b30;
+    font-size: 24px;
+    margin: 0 0 12px;
+}
+
+.join-club-panel p {
     color: #666666;
-    border-radius: 8px;
-    padding: 15px;
+    line-height: 1.7;
+    margin: 0 0 22px;
+}
+
+.join-club-panel .primary-button {
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+}
+
+.join-club-panel small {
+    color: #666666;
+    margin-top: 13px;
+}
+
+.join-club-panel.is-member .join-club-icon {
+    background: #d1e7dd;
+    color: #198754;
+}
+
+.join-club-panel.is-member h2 {
+    color: #198754;
+}
+
+/* Message for visitors */
+
+.visitor-message {
+    background-color: #fff1f3;
+    border: 1px solid #f0d0d6;
+    border-radius: 9px;
+    color: #991b30;
+    padding: 15px 20px;
+    margin-bottom: 25px;
+}
+
+.visitor-message p {
+    margin: 0;
     line-height: 1.6;
 }
 
+/* Places the chat on the left and events on the right */
 
-/* Member table */
-
-.leader-table-container {
-    overflow-x: auto;
+.club-bottom-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    align-items: stretch;
 }
 
-.leader-member-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
+/* Club chat */
+
+.club-chat-panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 450px;
 }
 
-.leader-member-table th {
-    background-color: #f6f6f7;
-    color: #454545;
-    font-size: 13px;
-    padding: 15px;
-    white-space: nowrap;
-}
-
-.leader-member-table td {
-    padding: 15px;
-    border-bottom: 1px solid #eeeeee;
-    color: #666666;
-    font-size: 13px;
-}
-
-.leader-member-table tbody tr:hover {
-    background-color: #fffafb;
-}
-
-
-/* Member profile information */
-
-.leader-member-name {
+.chat-heading {
     display: flex;
     align-items: center;
-    gap: 10px;
-    white-space: nowrap;
+    justify-content: space-between;
+    background-color: #991b30;
+    color: white;
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin-bottom: 20px;
 }
 
-.leader-member-name strong {
+.chat-heading h2 {
+    margin: 0;
+    color: white;
+}
+
+.chat-heading span {
+    font-size: 22px;
+    color: white;
+}
+
+/* Area containing all messages */
+
+.chat-messages {
+    flex: 1;
+    min-height: 230px;
+    max-height: 450px;
+    overflow-y: auto;
+}
+
+/* Individual chat message */
+
+.chat-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.chat-avatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    background-color: #fae9ec;
+    color: #991b30;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.chat-message-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.chat-message-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 6px;
+}
+
+.chat-message-header strong {
     color: #292929;
 }
 
-.leader-member-avatar {
-    width: 38px;
-    height: 38px;
+.chat-message-header span {
+    color: #666666;
+    font-size: 12px;
+}
+
+.chat-message-content p {
+    color: #454545;
+    line-height: 1.6;
+    margin: 0;
+    overflow-wrap: break-word;
+}
+
+/*"Disappearing messages are on" note, centres like a system message*/
+
+.chat-system-note{
+    text-align: center;
+    font-size: 12px;
+    color: #666666;
+    background-color: #f6f6f7;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 10px 0;
+}
+
+.chat-system-note a{
+    color: #991b30;
+    font-weight: bold;
+}
+
+/* Shown instead of the message input for visitors */
+
+.chat-join-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border: 1px dashed #cccccc;
+    background-color: #f6f6f7;
+    border-radius: 9px;
+    padding: 17px;
+    margin-top: 20px;
+}
+
+.chat-join-box p {
+    color: #666666;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Upcoming events section */
+
+.club-events-panel {
+    min-width: 0;
+}
+
+.club-events-panel h2 {
+    color: #292929;
+}
+
+/* Individual event card */
+
+.club-event-card {
+    background-color: #fcfcfc;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 18px;
+}
+
+.club-event-information {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.club-event-card .event-date {
+    min-width: 55px;
+    padding: 12px 8px;
+}
+
+.club-event-card .event-date strong {
+    margin: 5px 0;
+}
+
+.club-event-card .event-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.club-event-card .event-details h3 {
+    line-height: 1.4;
+}
+
+.club-event-card .event-details p {
+    line-height: 1.5;
+}
+
+/* Disabled RSVP button for visitors */
+
+.rsvp-button {
+    width: 100%;
+    padding: 11px;
+    margin-top: 15px;
+    background-color: #f1f1f1;
+    color: #666666;
+    border: 1px solid #dddddd;
+    border-radius: 7px;
+    cursor: not-allowed;
+}
+
+/*Club chat: new parts (disclaimer, send, errors)*/
+
+/*Messages are not private warning*/
+
+.chat-disclaimer {
+    background-color: #fff8e6;
+    border-left: 4px solid #e0a800;
+    color: #5c4500;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 18px;
+}
+
+/*Error after a failed post*/
+
+.chat-error {
+    background-color: #fff1f3;
+    border: 1px solid #f0d0d6;
+    color: #991b30;
+    border-radius: 9px;
+    padding: 12px 15px;
+    font-weight: bold;
+    margin: 15px 0 0;
+}
+
+/*Type box + Send button (members only)*/
+
+.chat-form{
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    border-top: 1px solid #eeeeee;
+    padding-top: 18px;
+    margin-top: 20px;
+}
+
+.chat-form textarea {
+    flex: 1;
+    min-width: 0;
+    resize: vertical;
+    padding: 12px 14px;
+    border: 1px solid #dddddd;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.chat-form textarea:focus{
+    outline: 2px solid #f0d0d6;
+    border-color: #991b30;
+}
+
+/*Small grey hint under the form*/
+
+.chat-hint {
+    color: #666666;
+    font-size: 12px;
+    margin: 7px 0 0;
+}
+
+/* RSVP buttons on the View club events panel */
+
+.club-event-card form {
+    margin: 0;
+    width: 100%;
+}
+
+.rsvp-button:not(:disabled) {
+    background: #9b1b30;
+    color: #fff;
+    border-color: #9b1b30;
+    cursor: pointer;
+}
+
+.rsvp-button.going {
+    background: #d1e7dd;
+    color: #198754;
+    border-color: #198754;
+}
+
+/* Layout for tablets and smaller laptops */
+
+@media screen and (max-width: 1000px) {
+    .club-top-section {
+        grid-template-columns: 1fr;
+    }
+
+    .club-bottom-section {
+        grid-template-columns: 1fr;
+    }
+
+    .join-club-panel {
+        min-height: 250px;
+    }
+
+    .join-club-panel .primary-button {
+        max-width: 350px;
+    }
+}
+
+/* Layout for mobile phones */
+
+@media screen and (max-width: 650px) {
+    .club-information {
+        padding: 18px;
+    }
+
+    .club-introduction {
+        flex-direction: column;
+    }
+
+    .club-profile-image {
+        width: 100%;
+        height: 160px;
+    }
+
+    .club-introduction-details h1 {
+        font-size: 25px;
+    }
+
+    .club-statistics {
+        gap: 10px;
+    }
+
+    .club-statistic strong {
+        font-size: 17px;
+    }
+
+    .club-top-section,
+    .club-bottom-section {
+        gap: 15px;
+    }
+
+    .join-club-panel {
+        padding: 23px;
+    }
+
+    .chat-join-box {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .chat-message-header {
+        gap: 5px;
+    }
+}
+
+/*Phones: stack the box and button*/
+
+@media screen and (max-width: 650px) {
+    .chat-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* ============================================================
+   PROFILE PAGE
+   ============================================================ */
+
+/* Profile page heading */
+
+.profile-page-title {
+    font-size: 28px;
+    color: #292929;
+    margin: 0 0 22px;
+}
+
+/* Main profile card */
+
+.user-profile-card {
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 13px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+/* Red banner above the profile */
+
+.profile-banner {
+    background-color: #991b30;
+    height: 100px;
+}
+
+/* Profile information layout */
+
+.user-profile-content {
+    padding: 30px;
+}
+
+.user-profile-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+}
+
+/* Circular profile picture */
+
+.user-profile-picture {
+    width: 130px;
+    height: 130px;
+    border: 4px solid white;
     border-radius: 50%;
     background-color: #fae9ec;
     display: flex;
     align-items: center;
     justify-content: center;
+    font-size: 55px;
+    flex-shrink: 0;
 }
 
+/* User details */
 
-/* Leader and member labels */
+.user-profile-details {
+    flex: 1;
+    min-width: 0;
+}
 
-.leader-role-tag {
-    display: inline-block;
-    background-color: #fae9ec;
-    color: #991b30;
+.user-profile-details h2 {
+    color: #292929;
+    font-size: 28px;
+    margin: 0 0 10px;
+}
+
+.user-profile-meta {
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 12px;
+}
+
+.user-profile-details h3 {
+    font-size: 15px;
+    margin: 0 0 10px;
+}
+
+.empty-interests {
+    color: #666666;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* General location of the user */
+
+.profile-location {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #666666;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.profile-location span {
+    font-size: 16px;
+}
+
+/* User vibe tags */
+
+.profile-vibe-section {
+    margin-top: 22px;
+}
+
+.vibe-description {
+    color: #666666;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 12px;
+}
+
+.vibe-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.vibe-tag {
+    background-color: #f5f0fa;
+    color: #73518e;
+    border: 1px solid #e5d8ef;
     border-radius: 20px;
+    padding: 7px 13px;
     font-size: 12px;
     font-weight: bold;
-    padding: 6px 12px;
 }
 
-.member-role-tag {
-    display: inline-block;
-    background-color: #e9f5ec;
-    color: #24754b;
-    border-radius: 20px;
+/* Edit profile button (also covers the link version of the button) */
+
+.edit-profile-section {
+    width: 190px;
+    text-align: center;
+}
+
+.edit-profile-section .primary-button {
+    width: 100%;
+    padding: 13px;
+    display: block;
+    box-sizing: border-box;
+    text-align: center;
+    text-decoration: none;
+}
+
+.edit-profile-section p {
+    color: #666666;
     font-size: 12px;
-    padding: 6px 12px;
+    line-height: 1.6;
+    margin: 10px 0 0;
 }
 
+/* Joined clubs, upcoming events and achievements */
 
-/* Buttons waiting for backend functionality */
+.profile-statistics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    border-top: 1px solid #eeeeee;
+    padding-top: 25px;
+    margin-top: 25px;
+}
 
-.leader-page button:disabled {
+.profile-statistic {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-statistic strong {
+    color: #991b30;
+    font-size: 25px;
+}
+
+.profile-statistic p {
+    color: #666666;
+    font-size: 13px;
+    margin: 5px 0 0;
+}
+
+/* Achievements section */
+
+.profile-achievements-section {
+    margin-bottom: 30px;
+}
+
+/* Dark red achievements header */
+
+.achievement-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #991b30;
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.achievement-heading h2 {
+    color: white;
+    font-size: 24px;
+    margin: 0 0 8px;
+}
+
+.achievement-heading p {
+    color: #ffe7eb;
+    margin: 0;
+}
+
+.achievement-heading span {
+    font-size: 25px;
+}
+
+/* Number of unlocked achievements */
+
+.achievement-count {
+    color: #666666;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* Arranges achievements into rows */
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* Individual achievement card */
+
+.achievement-card {
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 22px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.achievement-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Circular achievement icon */
+
+.achievement-icon {
+    width: 65px;
+    height: 65px;
+    background-color: #fff0d7;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+/* Achievement name and description */
+
+.achievement-card h3 {
+    color: #292929;
+    font-size: 15px;
+    margin: 0 0 10px;
+}
+
+.achievement-card p {
+    color: #666666;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0 0 15px;
+}
+
+/* Unlocked achievement label */
+
+.achievement-unlocked {
+    color: #24754b;
+    background-color: #e9f5ec;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: auto;
+}
+
+/* Locked achievement styling */
+
+.locked-achievement {
+    background-color: #fafafa;
+}
+
+.locked-achievement .achievement-icon {
+    background-color: #eeeeee;
+    filter: grayscale(100%);
+}
+
+.achievement-locked {
+    background-color: #eeeeee;
+    color: #666666;
+    border-radius: 15px;
+    padding: 6px 12px;
+    font-size: 12px;
+    margin-top: auto;
+}
+
+/* My clubs section */
+
+.profile-clubs-section {
+    margin-bottom: 30px;
+}
+
+/* Dark red header for My clubs */
+
+.profile-clubs-section .section-heading {
+    background-color: #991b30;
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin-bottom: 25px;
+}
+
+.profile-clubs-section .section-heading h2 {
+    color: white;
+    font-size: 24px;
+}
+
+.profile-clubs-section .section-heading p {
+    color: #ffe7eb;
+}
+
+/* Find more clubs link */
+
+.find-clubs-link {
+    color: #b51e36;
+    font-weight: bold;
+}
+
+.profile-clubs-section .find-clubs-link {
+    color: white;
+}
+
+.find-clubs-link:hover {
+    text-decoration: underline;
+}
+
+/* Message when the user has no clubs */
+
+.empty-clubs-message {
+    color: #666666;
+    background-color: #f6f6f7;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Club image placeholder */
+
+.profile-club-image {
+    background-color: #fae9ec;
+}
+
+/* Membership status */
+
+.membership-status {
+    color: #24754b;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 0 0 12px;
+}
+
+/* View club button */
+
+.profile-view-button {
+    width: 100%;
+    display: block;
+    text-align: center;
+    padding: 11px;
+}
+
+/* Join another club card */
+
+.join-another-card {
+    background-color: #fffafb;
+    border: 2px dashed #d6a0aa;
+    border-radius: 13px;
+    min-height: 300px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.join-another-card:hover {
+    background-color: #fff1f3;
+    border-color: #b51e36;
+}
+
+.join-another-icon {
+    width: 60px;
+    height: 60px;
+    background-color: #fae9ec;
+    color: #991b30;
+    font-size: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.join-another-card h3 {
+    color: #991b30;
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.join-another-card p {
+    color: #666666;
+    line-height: 1.6;
+    margin: 0 0 18px;
+}
+
+.join-another-card span {
+    color: #b51e36;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* Layout for tablets and smaller laptops */
+
+@media screen and (max-width: 1000px) {
+    .user-profile-top {
+        flex-wrap: wrap;
+    }
+
+    .edit-profile-section {
+        width: 100%;
+        text-align: left;
+    }
+
+    .edit-profile-section .primary-button {
+        max-width: 200px;
+    }
+
+    .achievement-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Layout for mobile phones */
+
+@media screen and (max-width: 650px) {
+    .profile-banner {
+        height: 75px;
+    }
+
+    .user-profile-content {
+        padding: 20px;
+    }
+
+    .user-profile-top {
+        flex-direction: column;
+    }
+
+    .user-profile-picture {
+        width: 100px;
+        height: 100px;
+        font-size: 40px;
+    }
+
+    .user-profile-details h2 {
+        font-size: 24px;
+    }
+
+    .profile-statistics {
+        gap: 20px;
+    }
+
+    .edit-profile-section {
+        width: 100%;
+    }
+
+    .edit-profile-section .primary-button {
+        max-width: none;
+    }
+
+    .achievement-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .achievement-card {
+        padding: 15px 10px;
+    }
+
+    .achievement-heading h2 {
+        font-size: 21px;
+    }
+
+    .join-another-card {
+        min-height: 230px;
+    }
+}
+
+/* ============================================================
+   EDIT PROFILE / EDIT CLUB PAGE
+   ============================================================ */
+
+/* Page heading */
+
+.edit-profile-title {
+    margin: 20px 0 25px;
+}
+
+.edit-profile-title h1 {
+    color: #292929;
+    font-size: 28px;
+    margin: 0 0 10px;
+}
+
+.edit-profile-title p {
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Edit profile panels */
+
+.edit-profile-panel {
+    margin-bottom: 25px;
+}
+
+/* Dark red section headings */
+
+.edit-section-heading {
+    background-color: #991b30;
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin-bottom: 25px;
+}
+
+.edit-section-heading h2 {
+    color: white;
+    font-size: 24px;
+    margin: 0 0 8px;
+}
+
+.edit-section-heading p {
+    color: #ffe7eb;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Profile picture section */
+
+.edit-picture-section {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.edit-picture-details h3 {
+    color: #292929;
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+.edit-picture-details p {
+    color: #666666;
+    font-size: 12px;
+    margin: 10px 0;
+}
+
+.upload-picture-button {
+    display: inline-block;
+    cursor: pointer;
+    padding: 10px 18px;
+}
+
+.profile-picture-input {
+    display: block;
+    max-width: 100%;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* Personal information layout */
+
+.edit-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.edit-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 24px;   /* space between stacked fields */
+}
+
+.edit-form-group label {
+    color: #292929;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.edit-form-group input,
+.edit-form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: white;
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: #292929;
+    font-size: 14px;
+}
+
+.edit-form-group input:focus,
+.edit-form-group select:focus {
+    outline: 2px solid #d6a0aa;
+    border-color: #991b30;
+}
+
+.edit-form-group input[readonly] {
+    background-color: #f6f6f7;
+    color: #666666;
+}
+
+.edit-form-group small {
+    color: #666666;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.edit-location-field {
+    grid-column: 1 / -1;
+}
+
+/* Description underneath each heading */
+
+.edit-section-description {
+    color: #666666;
+    font-size: 14px;
+    margin: 0 0 20px;
+}
+
+/* Layout for selectable tags */
+
+.edit-interest-options,
+.edit-personal-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Selectable interest tags */
+
+.selectable-interest {
+    display: inline-block;
+    position: relative;
+    cursor: pointer;
+}
+
+.selectable-interest span {
+    display: inline-block;
+    background-color: #fae9ec;
+    border: 1px solid #edcbd2;
+    border-radius: 25px;
+    color: #991b30;
+    padding: 10px 17px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.selectable-interest span:hover {
+    border-color: #991b30;
+}
+
+/* Selectable personal tags */
+
+.selectable-personal-tag {
+    display: inline-block;
+    position: relative;
+    cursor: pointer;
+}
+
+.selectable-personal-tag span {
+    display: inline-block;
+    background-color: #f5f0fa;
+    border: 1px solid #e5d8ef;
+    border-radius: 25px;
+    color: #73518e;
+    padding: 10px 17px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.selectable-personal-tag span:hover {
+    border-color: #73518e;
+}
+
+/* Hides the standard checkbox appearance */
+
+.selectable-interest input,
+.selectable-personal-tag input {
+    position: absolute;
+    opacity: 0;
+}
+
+/* Selected interests become dark red */
+
+.selectable-interest input:checked + span {
+    background-color: #991b30;
+    border-color: #991b30;
+    color: white;
+}
+
+/* Selected personal tags become purple */
+
+.selectable-personal-tag input:checked + span {
+    background-color: #73518e;
+    border-color: #73518e;
+    color: white;
+}
+
+/* Adds a tick to selected tags */
+
+.selectable-interest input:checked + span::after,
+.selectable-personal-tag input:checked + span::after {
+    content: " ✓";
+}
+
+/* Shows focus when navigating using a keyboard */
+
+.selectable-interest input:focus + span,
+.selectable-personal-tag input:focus + span {
+    outline: 2px solid #292929;
+    outline-offset: 3px;
+}
+
+/* Save and cancel section */
+
+.edit-profile-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.edit-profile-actions p {
+    color: #666666;
+    font-size: 13px;
+    margin: 0;
+}
+
+.edit-action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.edit-action-buttons .primary-button,
+.edit-action-buttons .secondary-button {
+    padding: 12px 22px;
+    text-align: center;
+}
+
+.edit-action-buttons button:disabled {
     opacity: 0.65;
     cursor: not-allowed;
 }
 
-.leader-page .leader-remove-button:disabled:hover {
-    background-color: #fff1f3;
+/* Description box uses the same font as the rest of the site */
+
+.edit-form-group textarea {
+    width: 100%;                        /* full width like the name box */
+    box-sizing: border-box;             /* padding stays inside the 100% width */
+    font-family: Arial, sans-serif;     /* normal font instead of monospace */
+    font-size: 14px;                    /* same size as the name box */
+    line-height: 1.6;                   /* easier to read multi-line text */
+    padding: 12px 14px;                 /* same inner spacing as the name box */
+    color: #292929;                     /* same text colour as the name box */
+    background-color: white;
+    border: 1px solid #d9d9d9;          /* soft grey border instead of thick black */
+    border-radius: 8px;                 /* rounded corners to match */
+    resize: vertical;                   /* only allow dragging taller, not wider */
+}
+
+/* Red outline when you click into the description box */
+
+.edit-form-group textarea:focus {
+    outline: 2px solid #d6a0aa;
+    border-color: #991b30;
+}
+
+/* Mobile layout */
+
+@media screen and (max-width: 650px) {
+    .edit-details-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .edit-picture-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .edit-section-heading h2 {
+        font-size: 21px;
+    }
+
+    .edit-profile-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .edit-action-buttons {
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+
+    .selectable-interest span,
+    .selectable-personal-tag span {
+        font-size: 12px;
+        padding: 9px 13px;
+    }
+}
+
+/* ============================================================
+   MEMBER PAGE (MY CLUBS)
+   ============================================================ */
+
+/* Page heading */
+
+.member-page-heading {
+    margin-bottom: 22px;
+}
+
+.member-page-heading h1 {
+    color: #292929;
+    font-size: 28px;
+    margin: 0 0 8px;
+}
+
+.member-page-heading p {
+    color: #666666;
+    margin: 0;
+}
+
+/* One card per club */
+
+.member-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 13px;
+    padding: 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.03);
+}
+
+/* Club image placeholder */
+
+.member-club-image {
+    width: 230px;
+    height: 170px;
+    flex-shrink: 0;
+    background-color: #fae9ec;
+    color: #991b30;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+/* Club name, description and stats */
+
+.member-club-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.member-club-info h2 {
+    display: inline-block;
+    color: #292929;
+    font-size: 30px;
+    margin: 0;
+    vertical-align: middle;
+}
+
+.member-badge {
+    display: inline-block;
+    background-color: #e9f5ec;
+    color: #24754b;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 5px 13px;
+    border-radius: 20px;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+.member-description {
+    color: #666666;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 14px 0;
+}
+
+.member-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    color: #666666;
+}
+
+.member-stats strong {
     color: #991b30;
 }
 
-/* ---------- quick message (toast) ---------- */
-.toast {
-    position: fixed;                 /* stays in place even when scrolling */
-    bottom: 32px;
-    left: 50%;
-    transform: translateX(-50%);     /* centres it horizontally */
-    background: #9b1b30;
-    color: #fff;
-    padding: 14px 24px;
-    border-radius: 10px;
-    font-weight: 700;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    z-index: 1000;
-    pointer-events: none;            /* can't be clicked, so it never gets in the way */
-    animation: toast-show 3.5s ease forwards;
+/* See upcoming events and Leave club buttons */
+
+.member-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
 }
 
-/* events page*/
+.member-buttons form {
+    margin: 0;
+}
+
+.member-buttons .primary-button,
+.member-buttons .secondary-button {
+    display: inline-block;
+    padding: 11px 20px;
+}
+
+/* Message when the user isn't a member of any clubs */
+
+.member-empty {
+    color: #666666;
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 13px;
+    padding: 25px;
+}
+
+.member-empty a {
+    color: #b51e36;
+    font-weight: bold;
+}
+
+.member-empty a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================================
+   EVENTS PAGE (MY EVENTS)
+   ============================================================ */
+
 /* My events welcome banner */
 
 .events-heading {
@@ -4216,31 +3144,6 @@ a.primary-button {
     margin-right: 15px;
 }
 
-@media screen and (max-width: 650px) {
-
-    .events-heading {
-        padding: 25px;
-        gap: 15px;
-    }
-
-    .events-heading h1 {
-        font-size: 28px;
-    }
-
-    .events-heading-icon {
-        display: none;
-    }
-
-    .events-heading-label {
-        font-size: 10px;
-        letter-spacing: 1px;
-    }
-}
-
-
-
-
-
 /* Event filter tabs */
 
 .events-tabs {
@@ -4272,7 +3175,6 @@ a.primary-button {
     font-weight: bold;
 }
 
-
 /* Events and calendar layout */
 
 .events-layout {
@@ -4296,7 +3198,6 @@ a.primary-button {
     min-width: 0;
 }
 
-
 /* Individual event card */
 
 .my-event-card {
@@ -4308,7 +3209,6 @@ a.primary-button {
     border-radius: 13px;
     padding: 24px;
 }
-
 
 /* Event date box */
 
@@ -4340,7 +3240,6 @@ a.primary-button {
     background-color: #991b30;
     color: white;
 }
-
 
 /* Event information */
 
@@ -4380,7 +3279,6 @@ a.primary-button {
     line-height: 1.6;
 }
 
-
 /* Event attendance status */
 
 .event-going-status {
@@ -4400,7 +3298,6 @@ a.primary-button {
     padding: 6px 12px;
     border-radius: 20px;
 }
-
 
 /* Event action buttons */
 
@@ -4430,7 +3327,6 @@ a.primary-button {
     font-weight: bold;
     cursor: not-allowed;
 }
-
 
 /* Add to calendar dropdown */
 
@@ -4488,7 +3384,6 @@ a.primary-button {
     margin-top: 5px;
 }
 
-
 /* Monthly calendar */
 
 .events-calendar {
@@ -4526,7 +3421,6 @@ a.primary-button {
 .calendar-arrow:hover {
     background-color: #fae9ec;
 }
-
 
 /* Calendar grid */
 
@@ -4578,7 +3472,6 @@ a.primary-button {
     font-weight: bold;
 }
 
-
 /* Calendar colour guide */
 
 .calendar-legend {
@@ -4619,69 +3512,936 @@ a.primary-button {
     border: 2px solid #991b30;
 }
 
+/*
+Club forum page
+*/
 
-/* Layout for smaller laptops and tablets */
 
-@media screen and (max-width: 1000px) {
+/* Welcome banner */
 
-    .leader-management-grid {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
+.forum-banner {
+    background-color: #991b30;
+    color: white;
+    border-radius: 15px;
+    padding: 30px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 25px;
+}
 
-    .leader-event-list {
-        grid-template-columns: 1fr;
-    }
+/* Allows the text to fill the available space */
 
+.forum-banner-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Small heading displayed above the club name */
+
+.forum-banner-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #f6cbd2;
+    font-weight: bold;
+    margin: 0 0 12px;
+}
+
+/* Main forum heading */
+
+.forum-banner h1 {
+    font-size: 36px;
+    margin: 0 0 12px;
+    color: white;
+}
+
+.forum-banner-description {
+    color: #ffe7eb;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0 0 18px;
 }
 
 
-/* Layout for mobile phones */
+/* Displays the member and discussion counts next to each other */
+
+.forum-banner-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Uses a slightly transparent background so the
+   statistics stand out against the red banner */
+
+.forum-banner-stats span {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Decorative chat icon on the right of the banner */
+
+.forum-banner-icon {
+    font-size: 55px;
+    flex-shrink: 0;
+    opacity: 0.85;
+}
+
+
+/*
+   Membership messages
+   */
+
+
+/* Displays a message depending on whether
+   the user is a member or visitor */
+
+.forum-notice {
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.forum-notice strong {
+    color: #991b30;
+    font-size: 16px;
+}
+
+.forum-notice p {
+    color: #666666;
+    margin: 7px 0 0;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* Uses a light pink background for the visitor message */
+
+.forum-visitor-notice {
+    background-color: #fff1f3;
+    border-color: #f0d0d6;
+}
+
+/* Prevents the join button from becoming smaller
+   when the message takes up more space */
+
+.forum-notice .primary-button {
+    flex-shrink: 0;
+}
+
+
+/*
+   Success and error messages
+   */
+
+
+/* Shared styling for messages displayed after submitting a form */
+
+.forum-success-message,
+.forum-error-message {
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* Green is used to show a successful action */
+
+.forum-success-message {
+    background-color: #e9f5ec;
+    color: #24754b;
+    border: 1px solid #cce5d3;
+}
+
+/* Red is used to show an unsuccessful action */
+
+.forum-error-message {
+    background-color: #fff1f3;
+    color: #991b30;
+    border: 1px solid #f0d0d6;
+}
+
+
+/*
+   Discussions heading
+    */
+
+.forum-discussions-heading {
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.forum-discussions-heading h2 {
+    font-size: 26px;
+    color: #292929;
+    margin: 0 0 8px;
+}
+
+.forum-discussions-heading p {
+    color: #666666;
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/*
+   Create post section
+    */
+
+.forum-create-post {
+    margin-bottom: 25px;
+}
+
+/* Makes the summary look like a button and
+   removes the default dropdown marker */
+
+.forum-create-post > summary {
+    display: inline-block;
+    cursor: pointer;
+    list-style: none;
+}
+
+.forum-create-post > summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Adds space between the create post button and form */
+
+.forum-create-panel {
+    margin-top: 18px;
+    padding: 25px;
+}
+
+.forum-section-heading {
+    margin-bottom: 22px;
+}
+
+.forum-section-heading h2 {
+    color: #991b30;
+    margin: 0 0 8px;
+}
+
+.forum-section-heading p {
+    color: #666666;
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/*
+   Discussion form
+    */
+
+
+/* Adds space between each field so the form
+   does not look overcrowded */
+
+.forum-form-group {
+    margin-bottom: 20px;
+}
+
+.forum-form-group label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+/* Shared styling for input fields, dropdowns and textareas */
+
+.forum-form-group input,
+.forum-form-group select,
+.forum-form-group textarea,
+.forum-reply-form textarea,
+.forum-search-form input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    background-color: white;
+    padding: 12px 15px;
+    font: inherit;
+    color: #292929;
+}
+
+/* Highlights the field currently being used */
+
+.forum-form-group input:focus,
+.forum-form-group select:focus,
+.forum-form-group textarea:focus,
+.forum-reply-form textarea:focus,
+.forum-search-form input:focus {
+    outline: 2px solid #991b30;
+    outline-offset: 2px;
+}
+
+/* Allows textareas to be resized vertically
+   without affecting the width of the page */
+
+.forum-form-group textarea,
+.forum-reply-form textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* Displays extra information underneath the input */
+
+.forum-form-group small {
+    display: block;
+    color: #666666;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* Places the form buttons next to each other on the right */
+
+.forum-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+
+/*
+   Search bar and filters
+    */
+
+.forum-search-panel {
+    margin-bottom: 25px;
+    padding: 22px;
+}
+
+/* Places the search input and button next to each other */
+
+.forum-search-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Allows the search input to take up the remaining space */
+
+.forum-search-form input {
+    flex: 1;
+}
+
+.forum-search-form .primary-button {
+    flex-shrink: 0;
+}
+
+/* Arranges the filter buttons underneath the search bar */
+
+.forum-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.forum-filter {
+    display: inline-block;
+    border: 1px solid #e5e5e5;
+    border-radius: 25px;
+    padding: 9px 18px;
+    color: #555555;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+/* Changes the background when hovering over a filter */
+
+.forum-filter:hover {
+    background-color: #fff1f3;
+    color: #991b30;
+}
+
+/* Highlights the filter that is currently selected */
+
+.forum-filter.active {
+    background-color: #991b30;
+    border-color: #991b30;
+    color: white;
+    font-weight: bold;
+}
+
+
+/*
+   Forum discussions
+    */
+
+
+/* Displays discussions underneath each other
+   with space between each card */
+
+.forum-posts {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+/* Message displayed when there are no discussions */
+
+.forum-empty {
+    text-align: center;
+    padding: 45px 25px;
+}
+
+.forum-empty-icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.forum-empty h2 {
+    color: #991b30;
+    font-size: 21px;
+    margin: 0 0 12px;
+}
+
+.forum-empty p {
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/*
+   Individual discussion card
+   */
+
+.forum-post {
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 13px;
+    padding: 25px;
+}
+
+/* Places the author's information on the left
+   and moderation options on the right */
+
+.forum-post-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* Places the profile icon next to the author's details */
+
+.forum-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+/* Circular profile icons containing the user's initials */
+
+.forum-avatar,
+.forum-reply-avatar {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #fae9ec;
+    color: #991b30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.forum-author-details {
+    min-width: 0;
+}
+
+/* Allows the club leader badge to appear next to the name */
+
+.forum-author-name {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.forum-author-name strong {
+    color: #292929;
+    font-size: 15px;
+}
+
+/* Uses smaller text for the department and date */
+
+.forum-author-details p {
+    color: #666666;
+    font-size: 12px;
+    margin: 5px 0 0;
+}
+
+
+/*
+   Discussion tags
+    */
+
+
+/* Shared styling for the club leader badge
+   and discussion category */
+
+.forum-leader-tag,
+.forum-post-category {
+    background-color: #fae9ec;
+    color: #991b30;
+    border-radius: 15px;
+    font-size: 12px;
+    padding: 5px 10px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+/* Main title of the discussion */
+
+.forum-post-title {
+    color: #292929;
+    font-size: 21px;
+    margin: 14px 0 12px;
+    overflow-wrap: anywhere;
+}
+
+/* Adds spacing between lines to make longer posts easier to read.
+   Overflow wrap prevents long words from stretching the card */
+
+.forum-post-body {
+    color: #454545;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+
+/*
+   Club leader moderation options
+   */
+
+
+/* Uses relative positioning so the removal box
+   can open underneath the moderation button */
+
+.forum-moderation {
+    position: relative;
+}
+
+.forum-moderation summary {
+    cursor: pointer;
+    list-style: none;
+    font-size: 25px;
+    color: #991b30;
+}
+
+.forum-moderation summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Confirmation box displayed before removing a post */
+
+.forum-remove-box {
+    position: absolute;
+    right: 0;
+    top: 35px;
+    z-index: 5;
+    width: min(300px, 75vw);
+    box-sizing: border-box;
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.forum-remove-box h3 {
+    margin: 0 0 10px;
+    color: #991b30;
+    font-size: 17px;
+}
+
+.forum-remove-box p {
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Uses a red button to make the remove action clear */
+
+.forum-remove-button {
+    background-color: #991b30;
+    color: white;
+    border: 1px solid #991b30;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.forum-remove-button:hover {
+    background-color: #791326;
+}
+
+
+/*
+   Discussion replies
+   */
+
+
+/* Adds a divider to separate the discussion from its replies */
+
+.forum-replies {
+    border-top: 1px solid #eeeeee;
+    margin-top: 22px;
+    padding-top: 16px;
+}
+
+/* Places the reply count on the left
+   and the reply option on the right */
+
+.forum-replies-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    color: #991b30;
+    font-size: 14px;
+    font-weight: bold;
+    list-style: none;
+}
+
+/* Removes the default dropdown marker */
+
+.forum-replies-summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Adds space when the replies section is opened */
+
+.forum-replies-content {
+    margin-top: 20px;
+}
+
+.forum-replies-content h3 {
+    color: #292929;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.forum-no-replies {
+    color: #666666;
+    font-size: 14px;
+}
+
+
+/*
+   Individual replies
+    */
+
+
+/* Separates each reply using spacing and a light divider */
+
+.forum-reply {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+/* Uses a smaller profile icon for replies
+   to distinguish them from the main discussion */
+
+.forum-reply-avatar {
+    width: 35px;
+    height: 35px;
+    font-size: 12px;
+}
+
+.forum-reply-details {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Displays the name and date next to each other */
+
+.forum-reply-heading {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.forum-reply-heading strong {
+    font-size: 14px;
+    color: #292929;
+}
+
+.forum-reply-heading small {
+    color: #666666;
+    font-size: 12px;
+}
+
+/* Makes longer replies easier to read */
+
+.forum-reply-details p {
+    color: #454545;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    margin: 8px 0 0;
+}
+
+
+/*
+   Reply form
+    */
+
+.forum-reply-form {
+    margin-top: 20px;
+}
+
+.forum-reply-form textarea {
+    min-height: 90px;
+}
+
+/* Message displayed when a visitor tries to view
+   the reply section without being a member */
+
+.forum-locked-reply {
+    background-color: #f6f6f7;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 18px;
+    color: #666666;
+    font-size: 14px;
+}
+
+
+/*
+   Club forum link on the View club page
+    */
+
+
+/* Places the icon, text and button next to each other.
+   Adds space above and below to separate it from other sections */
+
+.club-forum-link {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+/* Light pink background for the discussion icon */
+
+.club-forum-link-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background-color: #fae9ec;
+    border-radius: 12px;
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+/* Allows the text to fill the space between
+   the icon and the discussion button */
+
+.club-forum-link-text {
+    flex: 1;
+}
+
+.club-forum-link-text h2 {
+    color: #991b30;
+    margin: 0 0 8px;
+}
+
+.club-forum-link-text p {
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Keeps the View discussions button on the right */
+
+.club-forum-link .primary-button {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+
+/*
+   Club gallery heading
+    */
+
+
+/* Adds space between the gallery and other sections */
+
+.club-gallery-panel {
+    margin-top: 25px;
+}
+
+/* Uses a simple heading instead of a large red background
+   as the gallery already contains colourful images */
+
+.club-gallery-panel .chat-heading {
+    background: transparent;
+    color: #991b30;
+    padding: 0 0 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e5e5e5;
+    border-radius: 0;
+}
+
+.club-gallery-panel .chat-heading h2 {
+    color: #991b30;
+    margin: 0;
+}
+
+
+/*
+   Responsive layout
+    */
+
+
+/* Adjusts the layout for mobile phones so
+   the content fits on smaller screens */
 
 @media screen and (max-width: 650px) {
 
-    .leader-banner-content {
+    /* Reduces the size of the welcome banner */
+
+    .forum-banner {
+        padding: 25px;
+    }
+
+    .forum-banner h1 {
+        font-size: 28px;
+    }
+
+    .forum-banner-label {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    /* Hides the decorative icon to create more space */
+
+    .forum-banner-icon {
+        display: none;
+    }
+
+    /* Places the membership message and button
+       underneath each other */
+
+    .forum-notice {
         flex-direction: column;
         align-items: flex-start;
+        padding: 18px;
     }
 
-    .leader-view-link {
-        margin-bottom: 15px;
+    /* Places the search button underneath the input */
+
+    .forum-search-form {
+        flex-direction: column;
+        align-items: stretch;
     }
 
-    .leader-quick-links {
-        gap: 8px;
+    .forum-search-form .primary-button {
+        width: 100%;
     }
 
-    .leader-quick-links a {
+    .forum-search-panel {
+        padding: 18px;
+    }
+
+    .forum-filter {
         font-size: 12px;
-        padding: 9px 12px;
+        padding: 8px 12px;
     }
 
-    .leader-section-heading h2 {
-        font-size: 20px;
+    /* Reduces padding inside the discussion cards */
+
+    .forum-post {
+        padding: 18px;
     }
 
-    .leader-date-grid {
-        grid-template-columns: 1fr;
+    .forum-post-title {
+        font-size: 19px;
     }
 
-    .leader-event-card {
-        padding: 15px;
+    .forum-create-panel {
+        padding: 18px;
     }
 
-    .leader-event-actions {
-        gap: 8px;
+    /* Allows the forum card to wrap onto multiple lines */
+
+    .club-forum-link {
+        flex-wrap: wrap;
+        padding: 20px;
     }
 
-    .leader-event-actions button {
-        flex: 1;
+    .club-forum-link .primary-button {
+        width: 100%;
+        text-align: center;
     }
-
-    .leader-member-table {
-        min-width: 600px;
-    }
-
 
 }
 
+@media screen and (max-width: 650px) {
+    .events-heading {
+        padding: 25px;
+        gap: 15px;
+    }
+
+    .events-heading h1 {
+        font-size: 28px;
+    }
+
+    .events-heading-icon {
+        display: none;
+    }
+
+    .events-heading-label {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+}
+
+/* Header on small screens */
+
+@media screen and (max-width: 640px) {
+    .site-header,
+    .page {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .header-right {
+        margin-left: 0;
+        flex-wrap: wrap;
+    }
+}

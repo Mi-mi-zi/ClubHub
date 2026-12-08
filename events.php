@@ -29,6 +29,7 @@ if (isset($_POST['cancelAttendance'])) {
 }
 
 // reloads the page after each button
+// refreshing doesnt resubmit the form
 if (isset($_POST['attendEvent']) || isset($_POST['cancelAttendance'])) {
     // reload, keeping the same filter and month
     header('Location: events.php?' . http_build_query([
@@ -38,11 +39,14 @@ if (isset($_POST['attendEvent']) || isset($_POST['cancelAttendance'])) {
     exit;
 }
 
-// for the profile in the header
+// users details for the profile in the header
 $view->user = $userDataSet->fetchUser($currentUserId);
 
 // ---- events list ----
+// events shown according to UK time
 $london = new DateTimeZone('Europe/London');
+
+// user can see ALL upcoming events
 $events = $eventsDataSet->fetchUpcomingEventsForUser($currentUserId);
 
 // go through each event and add the extra bits needed for the page
@@ -51,7 +55,7 @@ foreach ($events as &$event) {
     $start = new DateTime($event['starts_at'], new DateTimeZone('UTC'));
     $start->setTimezone($london);
 
-    $event['date']        = $start->format('Y-m-d');
+    $event['date']        = $start->format('Y-m-d'); // 2026 - 12 - 06
     $event['month_short'] = strtoupper($start->format('M'));  // DEC
     $event['day']         = $start->format('j');               // 6
     $event['weekday']     = strtoupper($start->format('D'));   // SUN
@@ -60,11 +64,14 @@ foreach ($events as &$event) {
     $event['is_going']  = (int) $event['is_going'] > 0;
     $event['is_member'] = (int) $event['is_member'] > 0;
     $event['is_leader'] = (int) $event['is_leader'] > 0;
+
+    // full when capacity limit is reached (null = unlimited)
     $event['is_full']   = $event['capacity'] !== null && (int) $event['going'] >= (int) $event['capacity'];
 
 
-// add to teams link
-//
+// -------- add to teams link --------
+
+    // teams calendar link with details prefilled
     $end = (clone $start)->modify('+2 hour'); //assume events last a couple hours
     $event['teams_url'] = 'https://teams.microsoft.com/l/meeting/new?' .
         http_build_query([
@@ -76,7 +83,8 @@ foreach ($events as &$event) {
 }
 unset($event);
 
-// tab counts
+// ------- tabs All / Going / My Clubs ----------
+// number shown on each tab
 $view->counts = [
     'all'     => count($events),
     'going'   => count(array_filter($events, fn($e) => $e['is_going'])),
@@ -86,6 +94,7 @@ $view->counts = [
 // which tab is selected (only allow known values)
 $view->filter = in_array($_GET['filter'] ?? '', ['all', 'going', 'myclubs']) ? $_GET['filter'] : 'all';
 
+// keeps events for selected tab
 if ($view->filter === 'going') {
     $view->events = array_values(array_filter($events, fn($e) => $e['is_going']));
 } elseif ($view->filter === 'myclubs') {
@@ -102,7 +111,9 @@ foreach ($view->events as &$event) {
 }
 unset($event);
 
-// ---- month calendar ----
+// -------------- month calendar -------------
+
+// highlights todays time
 $today = new DateTime('today', $london);
 
 // which month to show

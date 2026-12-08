@@ -33,13 +33,15 @@ if (isset($images[$club->getId()])){
     $imageIcon = $images[$club->getId()][1];
 }
 
-
-
 $events = $view->events;
 require_once('Models/EventsDataSet.php');
 $goingIds = (new EventsDataSet())->fetchGoingEventIds($chat['userId']);
 
+// Gets the filename of the current page so the user can
+//return to the same page after completing an action
 
+// Checks if the URL contains any additional parameters
+// and keeps them so the correct club or page is opened again
 $returnTo = basename(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
 if (!empty($_SERVER['QUERY_STRING'])) {
     $returnTo .= '?' . $_SERVER['QUERY_STRING'];
@@ -186,58 +188,88 @@ if (!empty($_SERVER['QUERY_STRING'])) {
 
                 </div>
 
-               <?php if ($isLeader) { ?>
+                <?php if ($isLeader) { ?>
 
                     <h2>You lead this club</h2>
                     <p>Edit the club, plan events and see who has joined.</p>
                     <a href="leader.php?id=<?php echo (int) $club->getId(); ?>&as=<?php echo (int) $chat['userId']; ?>"
-                    class="primary-button">Manage club</a>
+                       class="primary-button">Manage club</a>
 
                 <?php } elseif ($club->isMember()) { ?>
 
-                <h2>You're a member</h2>
-                <p>Take part in the chat and sign up to events.</p>
-                   <!-- opens the pop up and says which club was clicked -->
-                   <button type="button"
-                           class="secondary-button leave-open"
-                           data-club-id="<?php echo $club->getId(); ?>"
-                           data-club-name="<?php echo htmlspecialchars($club->getName()); ?>"
-                           data-return-to="<?php echo htmlspecialchars($returnTo); ?>">
-                       Leave Club
-                   </button>
-                
+                    <h2>You're a member</h2>
+                    <p>Take part in the chat and sign up to events.</p>
+                    <!-- opens the pop up and says which club was clicked -->
+                    <button type="button"
+                            class="secondary-button leave-open"
+                            data-club-id="<?php echo $club->getId(); ?>"
+                            data-club-name="<?php echo htmlspecialchars($club->getName()); ?>"
+                            data-return-to="<?php echo htmlspecialchars($returnTo); ?>">
+                        Leave Club
+                    </button>
+
                 <?php } else { ?>
-                <h2>Join this club</h2>
-                <p>Meet new colleagues, attend events and take part in the conversation.</p>
-                <form method="post" action="club_action.php">
-                    <input type="hidden" name="clubId" value="<?php echo (int) $club->getId(); ?>">
-                    <input type="hidden" name="returnTo" value="<?php echo htmlspecialchars($returnTo); ?>">
-                    <button type="submit" name="joinButton" class="primary-button">+ Join club</button>
-                </form>
-                <small>All employees welcome</small>
-            <?php } ?>
+                    <h2>Join this club</h2>
+                    <p>Meet new colleagues, attend events and take part in the conversation.</p>
+                    <form method="post" action="club_action.php">
+                        <input type="hidden" name="clubId" value="<?php echo (int) $club->getId(); ?>">
+                        <input type="hidden" name="returnTo" value="<?php echo htmlspecialchars($returnTo); ?>">
+                        <button type="submit" name="joinButton" class="primary-button">+ Join club</button>
+                    </form>
+                    <small>All employees welcome</small>
+                <?php } ?>
             </section>
 
         </div>
 
         <?php if (!$chat['canPost']) { ?>
 
-        <!-- Message shown to visitors -->
-        <div class="visitor-message">
+            <!-- Message shown to visitors -->
+            <div class="visitor-message">
 
-            <p>
+                <p>
 
-                You're viewing this club as a visitor.
-                Explore the chat and events before deciding to join.
+                    You're viewing this club as a visitor.
+                    Explore the chat and events before deciding to join.
 
-            </p>
-        </div>
+                </p>
+            </div>
         <?php } ?>
 
         <!-- Chat on the left and upcoming events on the right -->
+        <!-- Allows users to access the discussions belonging to the club -->
+        <section class="panel club-forum-link">
+
+            <!-- Icon used to represent the club forum -->
+            <div class="club-forum-link-icon" aria-hidden="true">
+
+                💬
+
+            </div>
+
+            <div class="club-forum-link-text">
+
+                <h2>Club forum</h2>
+
+                <p>
+                    Share ideas, ask questions and explore discussions
+                    with your club community.
+                </p>
+
+            </div>
+
+            <!-- Passes the club ID through the URL so the correct forum opens -->
+            <a href="forum.php?id=<?php echo $view->club->getId(); ?>"
+               class="primary-button">
+                <!--arrow-->
+                View discussions &rarr;
+
+            </a>
+
+        </section>
         <div class="club-bottom-section">
 
-            <!--US11: club chat (shared with the leader and members pages-->
+            <!--club chat (shared with the leader and members pages-->
             <?php require 'Views/chat.phtml'; ?>
 
             <!-- Upcoming events on the right -->
@@ -358,27 +390,27 @@ if (!empty($_SERVER['QUERY_STRING'])) {
 
                             <!-- Only members can attend -->
                             <?php
-                                $isGoing = in_array((int) $event['id'], $goingIds, true);
-                                $isFull = $event['capacity'] !== null && (int) $event['going'] >= (int) $event['capacity']; ?>
+                            $isGoing = in_array((int) $event['id'], $goingIds, true);
+                            $isFull = $event['capacity'] !== null && (int) $event['going'] >= (int) $event['capacity']; ?>
                             <?php if (!$chat['canPost']) { ?>
 
                                 <button type="button" class="rsvp-button" disabled>Join the club to attend</button>
 
                             <?php } elseif ($isLeader) { ?>
 
-                                    <button type="button" class="rsvp-button" disabled>You're hosting this event</button>
+                                <button type="button" class="rsvp-button" disabled>You're hosting this event</button>
 
                             <?php } elseif ($isGoing) { ?>
 
-                                    <form method="post" action="event_action.php">
-                                        <input type="hidden" name="eventId" value="<?php echo (int) $event['id']; ?>">
-                                        <input type="hidden" name="returnTo" value="<?php echo htmlspecialchars($returnTo); ?>">
-                                        <button type="submit" name="cancelAttendance" class="rsvp-button going">You've Registered · Cancel</button>
-                                    </form>
+                                <form method="post" action="event_action.php">
+                                    <input type="hidden" name="eventId" value="<?php echo (int) $event['id']; ?>">
+                                    <input type="hidden" name="returnTo" value="<?php echo htmlspecialchars($returnTo); ?>">
+                                    <button type="submit" name="cancelAttendance" class="rsvp-button going">You've Registered · Cancel</button>
+                                </form>
 
                             <?php } elseif ($isFull) { ?>
 
-                            <button type="button" class="rsvp-button" disabled>Fully booked</button>
+                                <button type="button" class="rsvp-button" disabled>Fully booked</button>
 
                             <?php } else { ?>
 
@@ -398,6 +430,397 @@ if (!empty($_SERVER['QUERY_STRING'])) {
             </section>
 
         </div>
+
+
+        <!-- Club gallery at the bottom of the page -->
+
+        <?php
+
+        // Finds the folder belonging to the current club.
+        // For example, Climbing Club becomes climbing.
+
+        // Gets the club name, removes unnecessary spaces and converts it to lowercase
+        $galleryFolder = strtolower(trim($club->getName()));
+        // Removes the word club from the end of the name to match the image folder
+        $galleryFolder = preg_replace('/\s+club$/', '', $galleryFolder);
+        // Replaces spaces and special characters with hyphens
+        // so the name can be used as a folder name
+        $galleryFolder = preg_replace('/[^a-z0-9]+/', '-', $galleryFolder);
+        // Removes any unwanted hyphens from the beginning and end
+        $galleryFolder = trim($galleryFolder, '-');
+        // Matches the club name with the saved picture names.
+
+        if ($galleryFolder === 'run') {
+            $galleryFolder = 'running';
+        }
+
+        // Searches the images folder for pictures that match the club name
+        // GLOB_BRACE allows different image formats to be searched at once
+        // Returns an empty array if no matching pictures are found
+        $galleryPictures = glob(
+                'images/' . $galleryFolder . '_*.{jpg,jpeg,png,webp}',
+                GLOB_BRACE
+        ) ?: [];
+
+        // Sorts the pictures into order.
+
+        sort($galleryPictures);
+
+
+
+
+
+        // Counts how many pictures belong to the club.
+
+        $galleryCount = count($galleryPictures);
+
+
+        // Finds which picture the gallery should start with.
+
+        $galleryStart = max(0, (int) ($_GET['gallery_start'] ?? 0));
+
+        if ($galleryCount > 0) {
+
+            $galleryStart = $galleryStart % $galleryCount;
+
+        } else {
+
+            $galleryStart = 0;
+
+        }
+
+
+        // Stores the pictures that will appear in the gallery preview.
+
+        $galleryVisible = [];
+
+        for ($i = 0; $i < min(5, $galleryCount); $i++) {
+
+            $galleryVisible[] =
+                    $galleryPictures[($galleryStart + $i) % $galleryCount];
+
+        }
+
+
+        // Keeps the current club selected when using the arrows.
+
+        $galleryQuery = $_GET;
+
+        $galleryQuery['id'] = (int) $club->getId();
+
+        unset($galleryQuery['gallery_all']);
+
+
+        // Works out which picture comes before the current one.
+
+        $galleryPrevious = $galleryQuery;
+
+        $galleryPrevious['gallery_start'] = $galleryCount > 0
+                ? ($galleryStart + $galleryCount - 1) % $galleryCount
+                : 0;
+
+
+        // Works out which picture comes after the current one.
+
+        $galleryNext = $galleryQuery;
+
+        $galleryNext['gallery_start'] = $galleryCount > 0
+                ? ($galleryStart + 1) % $galleryCount
+                : 0;
+
+
+        // Creates the link for viewing all the pictures.
+
+        $galleryAll = $galleryQuery;
+
+        $galleryAll['gallery_all'] = 1;
+
+
+        // Checks whether the user has clicked See all.
+
+        $galleryShowAll = isset($_GET['gallery_all'])
+                && $_GET['gallery_all'] === '1';
+
+        ?>
+
+
+        <!-- Main white card containing the club gallery -->
+
+        <section class="panel club-gallery" id="club-gallery">
+
+
+            <!-- Gallery heading and small camera icon -->
+
+            <div class="club-gallery-heading">
+
+                <div class="club-gallery-camera" aria-hidden="true">
+
+                    <i class="bi bi-camera"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Club Gallery</h2>
+
+                    <p>Share your memories.</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Keeps the pictures and add photos box next to each other -->
+
+            <div class="club-gallery-layout">
+
+
+                <!-- Left arrow, photo grid and right arrow -->
+
+                <div class="club-gallery-browser">
+
+
+                    <!-- Takes the user to the previous picture -->
+
+                    <?php if ($galleryCount > 1) { ?>
+
+                        <a class="club-gallery-arrow"
+                           href="view_club.php?<?php echo htmlspecialchars(http_build_query($galleryPrevious)); ?>#club-gallery"
+                           aria-label="Previous picture">
+
+                            <i class="bi bi-chevron-left"></i>
+
+                        </a>
+
+                    <?php } else { ?>
+
+                        <!-- Keeps the layout aligned when there is no previous picture -->
+
+                        <span class="club-gallery-arrow-placeholder"></span>
+
+                    <?php } ?>
+
+
+                    <!-- Fixed grid containing one large and four smaller photos -->
+
+                    <div class="club-gallery-mosaic">
+
+
+                        <!-- Displays a message when the club has no photos -->
+
+                        <?php if ($galleryCount === 0) { ?>
+
+                            <div class="club-gallery-empty">
+
+                                <i class="bi bi-images" aria-hidden="true"></i>
+
+                                <p>No photos to display yet.</p>
+
+                            </div>
+
+                        <?php } else { ?>
+
+
+                            <!-- Goes through each of the five visible pictures -->
+
+                            <?php foreach ($galleryVisible as $galleryIndex => $galleryPicture) { ?>
+
+                                <?php
+
+                                // Gets the location of the picture.
+
+                                $gallerySrc = $galleryPicture;
+
+
+
+                                // Gives every picture its own position in the grid.
+                                // This stops the pictures from overlapping.
+
+                                $galleryPosition = $galleryIndex + 1;
+
+                                ?>
+
+
+                                <!-- The fifth picture opens the complete gallery -->
+
+                                <?php if ($galleryIndex === 4) { ?>
+
+                                    <a class="club-gallery-photo gallery-photo-5 club-gallery-see-all"
+                                       href="view_club.php?<?php echo htmlspecialchars(http_build_query($galleryAll)); ?>#club-gallery-all">
+
+                                        <img src="<?php echo htmlspecialchars($gallerySrc); ?>"
+                                             alt=""
+                                             loading="lazy">
+
+                                        <!-- Places See all directly over the picture -->
+
+                                        <div class="club-gallery-overlay">
+
+                                            <i class="bi bi-images" aria-hidden="true"></i>
+
+                                            <span>See all</span>
+
+                                        </div>
+
+                                    </a>
+
+                                <?php } else { ?>
+
+
+                                    <!-- Opens an individual picture in a new tab -->
+
+                                    <a class="club-gallery-photo gallery-photo-<?php echo $galleryPosition; ?>"
+                                       href="<?php echo htmlspecialchars($gallerySrc); ?>"
+                                       target="_blank"
+                                       rel="noopener">
+
+                                        <img src="<?php echo htmlspecialchars($gallerySrc); ?>"
+                                             alt="<?php echo htmlspecialchars($club->getName()); ?> gallery photo <?php echo $galleryPosition; ?>"
+                                             loading="lazy">
+
+                                    </a>
+
+                                <?php } ?>
+
+                            <?php } ?>
+
+                        <?php } ?>
+
+                    </div>
+
+
+                    <!-- Takes the user to the next picture -->
+
+                    <?php if ($galleryCount > 1) { ?>
+
+                        <a class="club-gallery-arrow"
+                           href="view_club.php?<?php echo htmlspecialchars(http_build_query($galleryNext)); ?>#club-gallery"
+                           aria-label="Next picture">
+
+                            <i class="bi bi-chevron-right"></i>
+
+                        </a>
+
+                    <?php } else { ?>
+
+                        <span class="club-gallery-arrow-placeholder"></span>
+
+                    <?php } ?>
+
+                </div>
+
+
+                <!-- Only members and leaders will be able to add pictures -->
+
+                <?php if ($isMember || $isLeader) { ?>
+
+
+                    <!-- Upload functionality will be connected to the backend later -->
+
+                    <button type="button"
+                            class="club-gallery-add"
+                            title="Photo uploads are not available yet"
+                            disabled>
+
+                        <i class="bi bi-camera" aria-hidden="true"></i>
+
+                        <span>Add photos</span>
+
+                    </button>
+
+                <?php } else { ?>
+
+
+                    <!-- Visitors can view pictures but cannot upload them -->
+
+                    <div class="club-gallery-add club-gallery-locked">
+
+                        <i class="bi bi-lock" aria-hidden="true"></i>
+
+                        <span>Join the club to add photos</span>
+
+                    </div>
+
+                <?php } ?>
+
+            </div>
+
+
+            <!-- Gives access to all pictures if there are fewer than five -->
+
+            <?php if ($galleryCount > 0 && $galleryCount < 5) { ?>
+
+                <a class="club-gallery-all-link"
+                   href="view_club.php?<?php echo htmlspecialchars(http_build_query($galleryAll)); ?>#club-gallery-all">
+
+                    See all photos
+
+                </a>
+
+            <?php } ?>
+
+
+            <!-- Displays the complete gallery when See all is clicked -->
+
+            <?php if ($galleryShowAll && $galleryCount > 0) { ?>
+
+                <div class="club-gallery-full" id="club-gallery-all">
+
+
+                    <!-- Heading for the expanded gallery -->
+
+                    <div class="club-gallery-full-heading">
+
+                        <h3>
+
+                            All photos (<?php echo $galleryCount; ?>)
+
+                        </h3>
+
+
+                        <!-- Closes the expanded gallery -->
+
+                        <a href="view_club.php?<?php echo htmlspecialchars(http_build_query($galleryQuery)); ?>#club-gallery">
+
+                            Close
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- Displays every photo belonging to the selected club -->
+
+                    <div class="club-gallery-full-grid">
+
+                        <?php foreach ($galleryPictures as $galleryIndex => $galleryPicture) { ?>
+
+                            <?php
+
+                            $gallerySrc = $galleryPicture;
+
+
+                            ?>
+
+                            <a href="<?php echo htmlspecialchars($gallerySrc); ?>"
+                               target="_blank"
+                               rel="noopener">
+
+                                <img src="<?php echo htmlspecialchars($gallerySrc); ?>"
+                                     alt="<?php echo htmlspecialchars($club->getName()); ?> gallery photo <?php echo $galleryIndex + 1; ?>"
+                                     loading="lazy">
+
+                            </a>
+
+                        <?php } ?>
+
+                    </div>
+
+                </div>
+
+            <?php } ?>
+
+        </section>
 
     </main>
 
