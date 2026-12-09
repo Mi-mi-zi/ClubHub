@@ -448,4 +448,24 @@ class ClubDataSet extends DataSet
         ];
     }
 
+
+    /*
+     * Hand the club over to another member (they must already be in the club)
+     * The old leader stays in the club as a normal member
+     * Returns false if the new leader isn't a member
+     * */
+    public function transferLeadership($clubId, $newLeaderId)
+    {
+        $statement = $this->_dbHandle->prepare(
+            "UPDATE clubs SET leader_id = :newLeaderId
+                    WHERE id = :clubId
+                    AND EXISTS (SELECT 1 FROM memberships WHERE club_id = :clubId
+                    AND user_id = :newLeaderId)");
+        $statement->bindValue(':newLeaderId', $newLeaderId, PDO::PARAM_INT);
+        $statement->bindValue(':clubId', $clubId, PDO::PARAM_INT);
+        $statement->execute();
+        return $statement->rowCount() > 0;
+        
+    }
+
 }
