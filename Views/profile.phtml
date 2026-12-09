@@ -359,17 +359,13 @@ foreach ($achievements as $achievement) {
                         echo 'locked-achievement';
                     } ?>">
 
-                        <!-- Displays the achievement icon -->
+                        <!-- Displays the achievement icon - unlocked: its own Bootstrap icon, Locked: a padlock -->
                         <div class="achievement-icon" aria-hidden="true">
 
                             <?php if ($achievement['unlocked']) { ?>
-
-                                <?php echo htmlspecialchars($achievement['icon']); ?>
-
+                                <i class="bi <?php echo htmlspecialchars($achievement['icon']); ?>"></i>
                             <?php } else { ?>
-
-                                🔒
-
+                                <i class="bi bi-lock"></i>
                             <?php } ?>
 
                         </div>

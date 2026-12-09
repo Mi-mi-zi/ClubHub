@@ -16,6 +16,7 @@ class ForumDataSet extends DataSet
 
     /**
      * club discussions, newest first
+     * each post comes with its replies and its pictures
      */
     public function fetchPosts($clubId, $userId, $filter, $search) {
 
@@ -48,9 +49,10 @@ class ForumDataSet extends DataSet
         $statement->execute();
         $posts = $statement->fetchAll(PDO::FETCH_ASSOC);
 
-        // give every post a replies list
+        // give every post an empty replies list and an empty pictures list
         foreach ($posts as &$post) {
             $post['replies'] = [];
+            $post['images'] = [];   // NEW
         }
         unset($post);
 
@@ -67,6 +69,16 @@ class ForumDataSet extends DataSet
             $indexById = array_flip($postIds);
             while ($reply = $statement->fetch(PDO::FETCH_ASSOC)) {
                 $posts[$indexById[$reply['post_id']]]['replies'][] = $reply;
+            }
+
+            // get the pictures for all these posts in one go (same idea as the replies)
+            $statement = $this->_dbHandle->prepare("SELECT post_id, file_path
+            FROM club_photos WHERE post_id IN ($placeholders) ORDER BY id");
+            $statement->execute($postIds);
+
+            // put each picture's path under the post it belongs to
+            while ($image = $statement->fetch(PDO::FETCH_ASSOC)) {
+                $posts[$indexById[$image['post_id']]]['images'][] = $image['file_path'];
             }
         }
         return $posts;
@@ -116,13 +128,40 @@ class ForumDataSet extends DataSet
         $statement->execute();
     }
 
+    // saves one forum picture into the club's photos table, linked to its post
+    // (so it also shows in the Club Gallery)
+    public function addPostImage($clubId, $postId, $filePath, $userId) {
+        $statement = $this->_dbHandle->prepare("INSERT INTO club_photos (club_id, file_path, caption, uploaded_by, uploaded_at, post_id)
+        VALUES (:clubId, :filePath, '', :userId, :now, :postId)");
+        $statement->bindValue(':clubId', $clubId, PDO::PARAM_INT);
+        $statement->bindValue(':filePath', $filePath);
+        $statement->bindValue(':userId', $userId, PDO::PARAM_INT);
+        $statement->bindValue(':now', gmdate('Y-m-d H:i:s'));
+        $statement->bindValue(':postId', $postId, PDO::PARAM_INT);
+        $statement->execute();
+    }
+
     // ------------- removing posts ------------- //
 
     // only leaders can remove posts
+    // removes the post, its replies, and its pictures (rows and files)
     public function deletePost($postId) {
+
+        // remember where the picture files are before their rows are deleted
+        $statement = $this->_dbHandle->prepare("SELECT file_path FROM club_photos WHERE post_id = :postId");
+        $statement->bindValue(':postId', $postId, PDO::PARAM_INT);
+        $statement->execute();
+        $files = $statement->fetchAll(PDO::FETCH_COLUMN);
+
+        // all the database deletes happen together, or none do
         $this->_dbHandle->beginTransaction();
 
         $statement = $this->_dbHandle->prepare("DELETE FROM forum_replies WHERE post_id = :postId");
+        $statement->bindValue(':postId', $postId, PDO::PARAM_INT);
+        $statement->execute();
+
+        // the post's pictures go from the gallery too
+        $statement = $this->_dbHandle->prepare("DELETE FROM club_photos WHERE post_id = :postId");
         $statement->bindValue(':postId', $postId, PDO::PARAM_INT);
         $statement->execute();
 
@@ -131,5 +170,12 @@ class ForumDataSet extends DataSet
         $statement->execute();
 
         $this->_dbHandle->commit();
+
+        // now the database is done, delete the picture files from the folder
+        foreach ($files as $file) {
+            if (is_file($file)) {
+                unlink($file);
+            }
+        }
     }
 }

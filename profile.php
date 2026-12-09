@@ -56,4 +56,26 @@ foreach ($allClubs as $club) {
 
 $myEvents = $eventsDataSet->fetchUserEvents($currentUserId);
 
+$stats = $userDataSet->fetchProfileStats($currentUserId);
+
+//each achievememt is unlocked when the user's number reaches its target
+//'icon' is the Bootstrap icon shown when it's unlocked
+$achievements = [
+    ['name' => 'First Steps', 'description' => 'Join your first club',
+        'icon' => 'bi-person-walking', 'unlocked' => $stats['clubs_joined'] >= 1],
+    ['name' => 'Getting Involved', 'description' => 'Attend your first event',
+        'icon' => 'bi-ticket-perforated', 'unlocked' => $stats['events_attended'] >= 1],
+    ['name' => 'Conversation Starter', 'description' => 'Post your first messages',
+        'icon' => 'bi-chat-dots', 'unlocked' => $stats['messages_posted'] >= 1],
+    ['name' => 'Community Explorer', 'description' => 'Join three different clubs',
+        'icon' => 'bi-compass', 'unlocked' => $stats['clubs_joined'] >= 3],
+    ['name' => 'Regular Attendee', 'description' => 'Attend five events',
+        'icon' => 'bi-star', 'unlocked' => $stats['events_attended'] >= 5],
+    ['name' => 'Community Leader', 'description' => 'Create your first club',
+        'icon' => 'bi-award', 'unlocked' => $stats['clubs_led'] >= 1],
+    ['name' => 'Cross-Team Connector', 'description' => 'Join a club with members from three or more departments',
+        'icon' => 'bi-people', 'unlocked' => $stats['mixed_clubs'] >= 1],
+
+];
+
 require_once("Views/profile.phtml");

@@ -129,7 +129,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
         $existing = $eventsDataSet->fetchEvent($eventId);
 
         // the event must belong to the club this leader runs
-        if ($existing === null || (int) $existing['club_id'] !== (int) $clubId) {
+        if ($existing === null || (int) $existing['club_id'] !== $clubId) {
             $_SESSION['flash_error'] = 'That event could not be found.';
 
         } elseif ($action === 'cancel_event') {
@@ -211,7 +211,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     header('Location: leader.php?id=' . $clubId);
     exit;
 }
-//Get the data for th page (GET)
+//Get the data for the page (GET)
 //Club details, in the shape Views/leader.phtml expect
 $club = [
     'id' =>$clubData->getId(),

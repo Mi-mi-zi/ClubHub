@@ -114,7 +114,7 @@ if (isset($_POST['saveProfile'])) {
     $picturePath = null;
     if (isset($_FILES['profile_picture']) && $_FILES['profile_picture']['error'] !== UPLOAD_ERR_NO_FILE) {
         $file = $_FILES['profile_picture'];
-        $allowed = ['images/jpeg' => 'jpg', 'images/png' => 'png'];
+        $allowed = ['image/jpeg' => 'jpg', 'image/png' => 'png'];
 
         if ($file['error'] !== UPLOAD_ERR_OK) {
             $view->errors[] = 'The picture could not be uploaded.';

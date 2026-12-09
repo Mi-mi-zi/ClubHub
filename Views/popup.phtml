@@ -1,0 +1,402 @@
+<?php
+
+// stores available Interest categories and their related interest via aray
+$interestGroups = [
+    'Sports & Fitness' => [
+        'Running', 'Walking', 'Football', 'Gym',
+        'Yoga', 'Cycling', 'Climbing', 'Swimming',
+        'Tennis', 'Badminton', 'Hiking', 'Pilates'
+    ],
+
+    'Arts & Creativity' => [
+        'Knitting', 'Crochet', 'Painting', 'Drawing',
+        'Photography', 'Crafts', 'Sewing', 'Creative writing'
+    ],
+
+    'Games & Entertainment' => [
+        'Chess', 'Board games', 'Video games', 'Anime',
+        'Films', 'Quizzes', 'Puzzles', 'TV series'
+    ],
+
+    'Books & Learning' => [
+        'Reading', 'Book clubs', 'Languages',
+        'History', 'Personal development'
+    ],
+
+    'Technology' => [
+        'Coding', 'Artificial intelligence',
+        'Web development', 'Cybersecurity'
+    ],
+
+    'Music & Performing Arts' => [
+        'Choir', 'Singing', 'Instruments',
+        'Dancing', 'Theatre', 'Live music'
+    ],
+
+    'Food & Lifestyle' => [
+        'Cooking', 'Baking', 'Coffee', 'Gardening',
+        'Travel', 'Wellbeing', 'Dining out'
+    ],
+
+    'Community & Social' => [
+        'Volunteering', 'Charity', 'Networking',
+        'Social events', 'Sustainability', 'Fundraising'
+    ]
+];
+
+// stores availble departments within company
+$departments = [
+    'IT',
+    'Finance',
+    'Marketing',
+    'Operations',
+    'Human Resources',
+    'Customer Services',
+    'Compliance',
+    'Risk',
+    'Investments',
+    'Other'
+];
+
+// stores availble locations offices but keeping optional
+$locations = [
+    'Manchester',
+    'London',
+    'Other'
+];
+
+?>
+
+<!-- Account setup pop-up over homepage -->
+<div class="popup-overlay" id="accountPopup">
+
+    <div class="popup-container">
+
+        <!-- Shows the current step -->
+        <div class="popup-progress">
+            <!-- The first step is highlighted by default because
+                 users need to enter their account details first. -->
+            <div class="popup-progress-step popup-active">
+                <span>1</span>
+                Set up account
+            </div>
+
+            <div class="popup-progress-line"></div>
+
+            <div class="popup-progress-step">
+                <span>2</span>
+                Your interests
+            </div>
+
+        </div>
+
+        <!-- Both steps are part of the same form -->
+        <!-- Sends the user's account setup details to the homepage controller -->
+        <form id="popupForm" method="post" action="index.php">
+
+            <!-- Allows the controller to identify the account setup form -->
+            <input type="hidden" name="completeSetup" value="1">
+            <!-- Displays an error if the account setup could not be saved -->
+            <?php if (!empty($view->setupError)) { ?>
+
+                <p class="popup-error" role="alert">
+                    <!--htmlspecialchars prevents special characters from-->
+                    <!-- being interpreted as HTML code-->
+                    <?php echo htmlspecialchars($view->setupError); ?>
+                </p>
+
+            <?php } ?>
+            <!-- Step 1: Account details -->
+            <section id="accountStep">
+                <!-- Introduces the first step and explain what information the user needs to provide. -->
+                <div class="popup-heading">
+
+                    <p>STEP 1 OF 2</p>
+
+                    <h1>Set up your account</h1>
+
+                    <p>Let's start with a few details about you.</p>
+
+                </div>
+                <!-- Holds the profile icon, input fields
+                 and navigation button for the first step. -->
+                <div class="popup-content">
+
+                    <!-- Default profile icon -->
+                    <div class="popup-profile">
+
+                        <div class="popup-avatar">
+                            <svg width="40" height="40"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.5"
+                                 aria-hidden="true">
+
+                                <circle cx="12" cy="8" r="4"></circle>
+
+                                <path d="M4 22v-2a8 8 0 0 1 16 0v2"></path>
+
+                            </svg>
+                        </div>
+
+                        <p>Your ClubHub profile</p>
+
+                    </div>
+
+                    <!-- Full name -->
+                    <div class="popup-field">
+
+                        <label for="popupName">Full name *</label>
+                        <!-- The ID allows JavaScript to access and
+                              validate the field, while the name attribute
+                              identifies the value when submitted to PHP. -->
+                        <input type="text"
+                               id="popupName"
+                               name="name"
+                               placeholder="Enter your full name"
+                               value="<?php echo htmlspecialchars($_POST['name'] ?? ''); ?>"
+                               required>
+
+                    </div>
+
+                    <!-- Department options -->
+                    <div class="popup-field">
+
+                        <label for="popupDepartment">Department *</label>
+
+                        <select id="popupDepartment"
+                                name="department"
+                                required>
+                            <!-- Starts with an empty option so the user
+                             must  select their department. -->
+                            <option value="">Select your department</option>
+
+                            <!-- Loops through the departments array and
+                             creates a dropdown option for each department.-->
+                            <?php foreach ($departments as $department) { ?>
+
+                                <option value="<?php echo htmlspecialchars($department); ?>">
+
+                                    <?php echo htmlspecialchars($department); ?>
+
+                                </option>
+
+                            <?php } ?>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Office location options -->
+                    <div class="popup-field">
+
+                        <label for="popupLocation">Office location</label>
+
+                        <select id="popupLocation" name="location">
+                            <!--can leave blank-->
+                            <option value="">Select your office location</option>
+
+                            <?php foreach ($locations as $location) { ?>
+
+                                <option value="<?php echo htmlspecialchars($location); ?>">
+
+                                    <?php echo htmlspecialchars($location); ?>
+
+                                </option>
+
+                            <?php } ?>
+
+                        </select>
+
+                    </div>
+
+                    <div class="popup-note">
+
+                        These details help colleagues get to know you.
+                        You can update your information later in Edit Profile.
+
+                    </div>
+
+                    <!-- Continue to the interests section -->
+                    <div class="popup-actions">
+
+                        <small>* Required fields</small>
+
+                        <button type="button"
+                                id="popupNext"
+                                class="popup-primary-button">
+
+                            Next →
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Step 2 popup: Choose interests -->
+            <section id="interestStep" hidden>
+
+                <div class="popup-heading">
+
+                    <p>STEP 2 OF 2</p>
+
+                    <h1>Welcome to ClubHub!</h1>
+
+                    <p>
+                        Discover new hobbies, find your community
+                        and connect with colleagues across AJ Bell.
+                    </p>
+
+                </div>
+
+                <div class="popup-content">
+
+                    <h2>Choose your interests</h2>
+
+                    <p class="popup-description">
+
+                        Select the activities you enjoy so we can
+                        recommend clubs that match your interests.
+
+                    </p>
+
+                    <!-- Search for a particular interest -->
+                    <div class="popup-search">
+
+                        <input type="search"
+                               id="interestSearch"
+                               placeholder="Search interests..."
+                               aria-label="Search interests">
+
+                        <button type="button"
+                                id="clearInterests"
+                                class="popup-text-button">
+
+                            Clear all
+
+                        </button>
+
+                    </div>
+
+                    <!-- Displays selected interests -->
+                    <div class="popup-selected">
+
+                        <div class="popup-selected-heading">
+
+                            <h3>Your interests</h3>
+
+                            <span id="interestCount">0 selected</span>
+
+                        </div>
+
+                        <div id="selectedInterests">
+
+                            <p>Select as many interests as you like below.</p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Displays each category and its interests -->
+                    <div class="popup-interest-groups">
+
+                        <?php foreach ($interestGroups as $category => $interests) { ?>
+
+                            <div class="popup-interest-group">
+
+                                <h3>
+
+                                    <?php echo htmlspecialchars($category); ?>
+
+                                </h3>
+
+                                <div class="popup-interest-options">
+
+                                    <?php foreach ($interests as $interest) { ?>
+
+                                        <label class="popup-interest-tag">
+
+                                            <input type="checkbox"
+                                                   name="interests[]"
+                                                   value="<?php echo htmlspecialchars($interest); ?>">
+
+                                            <span>
+
+                                                <?php echo htmlspecialchars($interest); ?>
+
+                                            </span>
+
+                                        </label>
+
+                                    <?php } ?>
+
+                                </div>
+
+                            </div>
+
+                        <?php } ?>
+
+                    </div>
+
+                    <p id="noInterestsFound" hidden>
+
+                        No matching interests found.
+
+                    </p>
+
+                    <div class="popup-note">
+
+                        You can change your interests anytime
+                        through Edit Profile.
+
+                    </div>
+
+                    <!-- Back, skip and finish buttons -->
+                    <div class="popup-actions">
+
+                        <button type="button"
+                                id="popupBack"
+                                class="popup-secondary-button">
+
+                            ← Back
+
+                        </button>
+
+                        <div class="popup-finish-actions">
+
+                            <button type="button"
+                                    id="popupSkip"
+                                    class="popup-text-button">
+
+                                Skip for now
+
+                            </button>
+
+                            <button type="button"
+                                    id="popupFinish"
+                                    class="popup-primary-button">
+
+                                Finish setup →
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- Loads the pop-up functionality -->
+<script src="js/popup.js"></script>

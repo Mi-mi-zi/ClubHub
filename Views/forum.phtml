@@ -181,7 +181,8 @@ require('template/header.phtml');
                     <!-- Uses POST to submit the discussion to the controller.
                          The club ID identifies which club the post belongs to -->
                     <form method="post"
-                          action="forum.php?id=<?php echo $view->club->getId(); ?>">
+                          action="forum.php?id=<?php echo $view->club->getId(); ?>"
+                          enctype="multipart/form-data">
 
                         <!-- Identifies the action being requested -->
                         <input type="hidden"
@@ -268,6 +269,66 @@ require('template/header.phtml');
                             </small>
 
                         </div>
+
+                        <!-- Optional pictures for the post (saved by saveForumImages in forum.php) -->
+                        <div class="forum-form-group forum-upload">
+
+                            <!-- The label looks like a button; clicking it opens the file picker -->
+                            <label class="forum-upload-button">
+
+                                <i class="bi bi-image" aria-hidden="true"></i>
+
+                                <span>Add pictures</span>
+
+                                <input type="file"
+                                       name="images[]"
+                                       id="forum-images"
+                                       accept="image/jpeg,image/png,image/webp"
+                                       multiple
+                                       class="forum-upload-input">
+
+                            </label>
+
+                            <small>
+
+                                Optional. Up to 4 JPG, PNG or WEBP pictures, under 2 MB each.
+
+                            </small>
+
+                            <!-- Small previews of the chosen pictures appear here -->
+                            <div class="forum-upload-preview" id="forum-upload-preview"></div>
+
+                        </div>
+
+                        <script>
+                            // shows small previews of the chosen pictures before the post is published
+                            (function () {
+                                const input = document.getElementById('forum-images');
+                                const preview = document.getElementById('forum-upload-preview');
+                                if (!input || !preview) {
+                                    return;
+                                }
+
+                                input.addEventListener('change', function () {
+                                    preview.innerHTML = ''; // clear the old previews
+
+                                    // only preview the first 4, the same limit as the server
+                                    Array.from(input.files).slice(0, 4).forEach(function (file) {
+                                        const img = document.createElement('img');
+                                        img.src = URL.createObjectURL(file); // temporary link to the file on their computer
+                                        img.alt = file.name;
+                                        preview.appendChild(img);
+                                    });
+
+                                    // warn if they picked more than 4
+                                    if (input.files.length > 4) {
+                                        const note = document.createElement('small');
+                                        note.textContent = 'Only the first 4 pictures will be added.';
+                                        preview.appendChild(note);
+                                    }
+                                });
+                            })();
+                        </script>
 
                         <!-- Buttons for cancelling or publishing a post -->
                         <div class="forum-form-actions">
@@ -483,8 +544,8 @@ require('template/header.phtml');
 
                         </div>
 
-                        <!-- Only displays the moderation options to the club leader -->
-                        <?php if ($view->isLeader) { ?>
+                        <!-- Displays the remove option to the club leader or to the person who wrote this post -->
+                        <?php if ($view->isLeader || (int) $post['user_id'] === $view->currentUserId) { ?>
 
                             <!-- Expandable menu for removing a discussion -->
                             <details class="forum-moderation">
@@ -579,6 +640,30 @@ require('template/header.phtml');
                         <?php echo nl2br(htmlspecialchars($post['body'])); ?>
 
                     </p>
+
+                    <!-- Displays the post's pictures, if it has any -->
+                    <?php if (!empty($post['images'])) { ?>
+
+                        <div class="forum-post-images">
+
+                            <?php foreach ($post['images'] as $imagePath) { ?>
+
+                                <!-- Each picture opens full size in a new tab -->
+                                <a href="<?php echo htmlspecialchars($imagePath); ?>"
+                                   target="_blank"
+                                   rel="noopener">
+
+                                    <img src="<?php echo htmlspecialchars($imagePath); ?>"
+                                         alt="Picture added to <?php echo htmlspecialchars($post['title']); ?>"
+                                         loading="lazy">
+
+                                </a>
+
+                            <?php } ?>
+
+                        </div>
+
+                    <?php } ?>
 
                     <?php
 

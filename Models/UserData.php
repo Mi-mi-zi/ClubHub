@@ -1,7 +1,7 @@
 <?php
 
 class UserData {
-    protected $_id, $_name, $_email, $_department, $_interests, $_createdAt, $_location, $_vibeTags, $_profilePicture, $_disappearing;
+    protected $_id, $_name, $_email, $_department, $_interests, $_createdAt, $_location, $_vibeTags, $_profilePicture, $_disappearing, $_setupDone;
 
     public function __construct($dbRow){
         $this->_id = $dbRow['id'];
@@ -13,10 +13,13 @@ class UserData {
         //new columns: ?? keeps this working if a row has no value yet
         $this->_location = $dbRow['location'] ?? '';
         $this->_profilePicture = $dbRow['profile_picture'] ?? null;
+        $this->_setupDone = (int) $dbRow['setup_done'] ?? 1;
 
         //interests and personal tags are stored as comma separated text
         $this->_interests = $this->splitList($dbRow['interests']) ?? '';
-        $this->_vibeTags = $this->splitList($dbRow['vibeTags'] ?? '');
+        $this->_vibeTags = $this->splitList($dbRow['vibe_tags'] ?? '');
+
+        $this->_setupDone = (int) ($dbRow['setup_done'] ?? 1);
 
         //disappearing messages setting: 'off', '24h' or '7d' (empty in the database = off)
         $this->_disappearing = 'off';
@@ -31,7 +34,7 @@ class UserData {
 
     /*save the disappearing messages setting ('off', '24h' or '7d'*/
     public function updateDisappearing($userId, $setting){
-        $statement = $this->_bdHandle->prepare("UPDATE users SET disappearing = :setting WHERE id = :userID");
+        $statement = $this->_dbHandle->prepare("UPDATE users SET disappearing = :setting WHERE id = :userId");
         $statement->bindValue(':setting', $setting);
         $statement->bindValue(':userId', $userId, PDO::PARAM_INT);
         $statement->execute();
@@ -54,6 +57,7 @@ class UserData {
     public function getLocation(){ return $this->_location; }
     public function getProfilePicture(){ return $this->_profilePicture; }
     public function getVibeTags(){ return $this->_vibeTags; }
+    public function getSetupDone(){ return $this->_setupDone; }
 
     // make initials from names
     public function getInitials() {

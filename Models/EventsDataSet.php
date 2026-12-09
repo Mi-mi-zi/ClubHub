@@ -1,4 +1,7 @@
 <?php
+/*
+ * finding club events, creating, editing, cancelling, RSVP
+ */
 
 require_once("Models/Database.php");
 require_once("Models/EventsData.php");
@@ -22,7 +25,7 @@ class EventsDataSet {
         $statement = $this->_dbHandle->prepare(
             $this->_select . " WHERE e.starts_at BETWEEN :now AND :weekAhead ORDER BY e.starts_at LIMIT :limit");
         // events happening now and 7 seven days from now
-        $statement->bindValue(':now', gmdate('Y-m-d H:i:s'), PDO::PARAM_STR);
+        $statement->bindVAlue(':now', gmdate('Y-m-d H:i:s'), PDO::PARAM_STR);
         $statement->bindValue(':weekAhead', gmdate('Y-m-d H:i:s', strtotime('+7 days')), PDO::PARAM_STR);
         $statement->bindValue(':limit', $limit, PDO::PARAM_INT);
         $statement->execute();
@@ -34,7 +37,7 @@ class EventsDataSet {
      * clubs future events
      * fetches earliest event first
      * @param $clubId
-     * @return void
+     * @return EventsData
      */
     public function fetchClubEvents($clubId) {
         $statement = $this->_dbHandle->prepare(
@@ -46,18 +49,26 @@ class EventsDataSet {
     }
 
 
+    /**
+     * future events the user has RSVP's to, soonest first
+     */
     public function fetchUserEvents($userId){
         $statement = $this->_dbHandle->prepare(
             $this->_select . " WHERE e.id IN (SELECT event_id FROM
             attendance WHERE user_id = :userId) AND e.starts_at >= :now ORDER BY e.starts_at");
         $statement->bindValue(':userId', $userId, PDO::PARAM_INT);
         $statement->bindValue(':now', gmdate('Y-m-d H:i:s'), PDO::PARAM_STR);
-
-
+        $statement->execute();
+        return $this->makeEvents($statement);
     }
 
+    /*
+     * leader creates new events for their club
+     * leader is automatically RSVP'd
+     */
     public function createEvent($clubId, $title, $startsAt, $location, $capacity, $createdBy)
     {
+        // saves new event
         $statement = $this->_dbHandle->prepare(
             "INSERT INTO events (club_id, title, starts_at, location, capacity, created_by)
              VALUES (:clubId, :title, :startsAt, :location, :capacity, :createdBy)");
@@ -65,6 +76,8 @@ class EventsDataSet {
         $statement->bindValue(':title', $title);
         $statement->bindValue(':startsAt', $startsAt);
         $statement->bindValue(':location', $location);
+
+        // capacity is optional, NULL if unlimited
         if ($capacity === null) {
             $statement->bindValue(':capacity', null, PDO::PARAM_NULL);   // blank = no limit
         } else {
@@ -83,6 +96,9 @@ class EventsDataSet {
         $statement->bindValue(':now', gmdate('Y-m-d H:i:s'), PDO::PARAM_STR);
         $statement->execute();
     }
+
+    // turns every row from the query into an EventsData object
+    // returns them as a list
     protected function makeEvents($statement) {
         $dataSet = [];
         while ($row = $statement->fetch()) {
@@ -183,7 +199,7 @@ class EventsDataSet {
         return array_map('intval', $statement->fetchAll(PDO::FETCH_COLUMN));
     }
 
-    // one event as an array (with going count), or null
+    // one event as an array with going count, or null
     public function fetchEvent($eventId) {
 
         $statement = $this->_dbHandle->prepare(
@@ -208,6 +224,7 @@ class EventsDataSet {
 
     }
 
+    // leader edits on events details
     public function updateEvent($eventId, $title, $startsAt, $location, $capacity) {
 
         $statement = $this->_dbHandle->prepare(

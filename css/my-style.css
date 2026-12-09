@@ -4479,3 +4479,956 @@ Club forum page
         flex-wrap: wrap;
     }
 }
+
+/* ===================================
+   Club gallery (view_club.phtml)
+   MY ADDITION: the page already had the gallery HTML, but none of these styles existed
+   =================================== */
+
+.club-gallery {
+    margin-top: 25px;
+}
+
+/* Heading: small pink square with a camera, then title + subtitle */
+.club-gallery-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.club-gallery-camera {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background-color: #fae9ec;
+    color: #991b30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.club-gallery-heading h2 {
+    margin: 0 0 2px;
+    font-size: 19px;
+    color: #292929;                          /* dark title like the mockup (the generic .panel h2 is red) */
+}
+
+.club-gallery-heading p {
+    margin: 0;
+    font-size: 13px;
+    color: #666666;
+}
+
+/* Pictures on the left, "Add photos" box on the right */
+.club-gallery-layout {
+    display: flex;
+    gap: 18px;
+    align-items: stretch;
+}
+
+/* arrow - pictures - arrow */
+.club-gallery-browser {
+    flex: 1;
+    min-width: 0;                            /* lets the grid shrink instead of overflowing */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Round pink arrow buttons */
+.club-gallery-arrow,
+.club-gallery-arrow-placeholder {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+.club-gallery-arrow {
+    border-radius: 50%;
+    background-color: #fae9ec;
+    color: #991b30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.club-gallery-arrow:hover {
+    background-color: #f3d3d9;
+}
+
+/* The five pictures: one tall on the left, two on top, two underneath */
+.club-gallery-mosaic {
+    flex: 1;
+    min-width: 0;
+    height: 250px;
+    display: grid;
+    grid-template-columns: 1.2fr 1.1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 8px;
+}
+
+.gallery-photo-1 { grid-column: 1; grid-row: 1 / span 2; }   /* big picture on the left */
+.gallery-photo-2 { grid-column: 2; grid-row: 1; }
+.gallery-photo-3 { grid-column: 3; grid-row: 1; }
+.gallery-photo-4 { grid-column: 2; grid-row: 2; }
+.gallery-photo-5 { grid-column: 3; grid-row: 2; }            /* the "See all" tile */
+
+.club-gallery-photo {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: #f0f0f2;
+}
+
+.club-gallery-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;                       /* fills the tile without squashing the picture */
+    display: block;
+}
+
+/* "See all" text sitting on top of the fifth picture */
+.club-gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.club-gallery-overlay i {
+    font-size: 18px;
+}
+
+.club-gallery-see-all:hover .club-gallery-overlay {
+    background-color: rgba(0, 0, 0, 0.58);
+}
+
+/* No photos yet */
+.club-gallery-empty {
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+    background-color: #f6f6f7;
+    border-radius: 10px;
+    color: #777777;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.club-gallery-empty i {
+    font-size: 28px;
+}
+
+.club-gallery-empty p {
+    margin: 0;
+}
+
+/* "Add photos" box (and the locked version for visitors) */
+.club-gallery-add {
+    width: 190px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 12px;
+    background-color: #fae9ec;
+    color: #991b30;
+    font-weight: bold;
+    font-size: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.club-gallery-add i {
+    font-size: 26px;
+}
+
+.club-gallery-add:disabled {
+    cursor: not-allowed;
+}
+
+.club-gallery-locked {
+    background-color: #f6f6f7;
+    color: #777777;
+    font-size: 13px;
+}
+
+/* "See all photos" link under the gallery (when there are fewer than five) */
+.club-gallery-all-link {
+    display: inline-block;
+    margin-top: 14px;
+    color: #991b30;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.club-gallery-all-link:hover {
+    text-decoration: underline;
+}
+
+/* Expanded "All photos" view */
+.club-gallery-full {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e5e5;
+    scroll-margin-top: 20px;
+}
+
+.club-gallery-full-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.club-gallery-full-heading h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #292929;
+}
+
+.club-gallery-full-heading a {
+    color: #991b30;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.club-gallery-full-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.club-gallery-full-grid a {
+    display: block;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.club-gallery-full-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Phones: stack the "Add photos" box under the pictures */
+@media (max-width: 800px) {
+    .club-gallery-layout {
+        flex-direction: column;
+    }
+
+    .club-gallery-add {
+        width: 100%;
+        flex-direction: row;
+        min-height: 70px;
+    }
+
+    .club-gallery-mosaic {
+        height: 210px;
+    }
+}
+
+/* ---- MY ADDITION: the "Add photos" upload button (a label wrapped around a hidden file picker) ---- */
+
+.club-gallery-add-form {
+    display: flex;                           /* so the pink box stretches to the same height as the pictures */
+}
+
+.club-gallery-add-button {
+    cursor: pointer;
+    position: relative;
+}
+
+.club-gallery-add-button:hover {
+    background-color: #f3d3d9;
+}
+
+/* Hides the plain file picker but keeps it usable with the keyboard and screen readers */
+.club-gallery-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+}
+
+/* Shows an outline when you tab to the button with the keyboard */
+.club-gallery-add-button:focus-within {
+    outline: 2px solid #991b30;
+    outline-offset: 2px;
+}
+
+/* the box and its icon change size smoothly */
+.club-gallery-add-button,
+.club-gallery-add-button i {
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+/* hand cursor so it's clear the box can be clicked */
+.club-gallery-add-button {
+    cursor: pointer;
+}
+
+/* on hover (or keyboard focus on the hidden file picker) the box grows a little
+   and gets slightly darker */
+.club-gallery-add-button:hover,
+.club-gallery-add-button:focus-within {
+    transform: scale(1.05);
+    background-color: #f6d9e0;
+}
+
+/* the camera icon grows a bit more than the box, so it stands out */
+.club-gallery-add-button:hover i,
+.club-gallery-add-button:focus-within i {
+    transform: scale(1.2);
+}
+
+
+/* ---------------------------- gallery slide -------------------------------- */
+.club-gallery-mosaic {
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/*pushed off to the left or right and faded out */
+.club-gallery-viewport {
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+    min-width: 0;
+}
+
+/* the grid fills the window */
+.club-gallery-viewport .club-gallery-mosaic {
+    width: 100%;
+}
+
+/* the new grid sits on top of the old one while it slides in */
+.club-gallery-incoming {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* box crops the picture, zoom stays inside rounded corners */
+.club-gallery-photo,
+.club-gallery-full-grid a {
+    overflow: hidden;
+    display: block;
+}
+
+.club-gallery-photo img,
+.club-gallery-full-grid img {
+    transform: scale(1.15);
+    transition: transform 0.4s ease;
+}
+
+/* zoom out on hover to show more of the picture */
+.club-gallery-photo:hover img,
+.club-gallery-photo:focus-visible img,
+.club-gallery-full-grid a:hover img,
+.club-gallery-full-grid a:focus-visible img {
+    transform: scale(1);
+}
+
+/* ---------- forum: adding pictures to a post ---------- */
+
+/* space around the upload area */
+.forum-upload {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+/* the "Add pictures" label styled like an outline button */
+.forum-upload-button {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 1px solid #b3203c;
+    border-radius: 8px;
+    color: #b3203c;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.forum-upload-button:hover,
+.forum-upload-button:focus-within {
+    background-color: #fbe9ed;
+}
+
+/* hides the real file picker but keeps it usable with the keyboard */
+.forum-upload-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+}
+
+/* row of small previews before publishing */
+.forum-upload-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.forum-upload-preview img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* ---------- forum: pictures shown on a post ---------- */
+
+/* pictures sit in a neat grid under the post text */
+.forum-post-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* each picture box crops its picture so the zoom stays inside the corners */
+.forum-post-images a {
+    display: block;
+    overflow: hidden;
+    border-radius: 10px;
+    aspect-ratio: 4 / 3;
+}
+
+/* same zoom-out on hover as the club gallery */
+.forum-post-images img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.15);
+    transition: transform 0.4s ease;
+}
+
+.forum-post-images a:hover img,
+.forum-post-images a:focus-visible img {
+    transform: scale(1);
+}
+
+/* Account setup and welcome pop-up */
+
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    z-index: 2000;
+}
+
+.popup-overlay[hidden],
+.popup-container [hidden] {
+    display: none;
+}
+
+
+/* Main pop-up box */
+
+.popup-container {
+    background-color: white;
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+}
+
+.popup-container.popup-wide {
+    max-width: 950px;
+}
+
+.popup-container * {
+    box-sizing: border-box;
+}
+
+
+/* Progress shown at the top */
+
+.popup-progress {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 22px;
+}
+
+.popup-progress-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #888888;
+    font-size: 13px;
+}
+
+.popup-progress-step span {
+    background-color: #eeeeee;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.popup-progress-step.popup-active {
+    color: #991b30;
+    font-weight: bold;
+}
+
+.popup-progress-step.popup-active span {
+    background-color: #991b30;
+    color: white;
+}
+
+.popup-progress-line {
+    height: 2px;
+    width: 60px;
+    background-color: #dddddd;
+}
+
+
+/* Red heading section */
+
+.popup-heading {
+    background-color: #991b30;
+    color: white;
+    padding: 28px 32px;
+}
+
+.popup-heading h1 {
+    font-size: 28px;
+    color: white;
+    margin: 8px 0 12px;
+}
+
+.popup-heading p {
+    font-size: 14px;
+    color: #fae9ec;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.popup-heading p:first-child {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+
+/* Content inside the pop-up */
+
+.popup-content {
+    padding: 28px 32px;
+}
+
+.popup-content h2 {
+    color: #991b30;
+    font-size: 23px;
+    margin: 0 0 10px;
+}
+
+.popup-description {
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+
+/* Default profile picture */
+
+.popup-profile {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.popup-avatar {
+    width: 80px;
+    height: 80px;
+    background-color: #fae9ec;
+    color: #991b30;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+}
+
+.popup-profile p {
+    font-size: 12px;
+    color: #777777;
+    margin-top: 10px;
+}
+
+
+/* Name, department and location fields */
+
+.popup-field {
+    margin-bottom: 20px;
+}
+
+.popup-field label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333333;
+    margin-bottom: 8px;
+}
+
+.popup-field input,
+.popup-field select,
+.popup-search input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5d5d5;
+    border-radius: 7px;
+    background-color: white;
+    color: #333333;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.popup-field input:focus,
+.popup-field select:focus,
+.popup-search input:focus {
+    border-color: #991b30;
+    outline: 2px solid #fae9ec;
+}
+
+
+/* Small information message */
+
+.popup-note {
+    background-color: #fae9ec;
+    color: #793344;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+
+/* Pop-up buttons */
+
+.popup-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid #eeeeee;
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+.popup-actions small {
+    color: #777777;
+}
+
+.popup-primary-button {
+    background-color: #991b30;
+    color: white;
+    border: 1px solid #991b30;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.popup-primary-button:hover {
+    background-color: #7c1426;
+}
+
+.popup-secondary-button {
+    background-color: white;
+    color: #991b30;
+    border: 1px solid #991b30;
+    padding: 12px 20px;
+    border-radius: 7px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.popup-secondary-button:hover {
+    background-color: #fae9ec;
+}
+
+.popup-text-button {
+    background-color: transparent;
+    border: none;
+    color: #991b30;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.popup-text-button:hover {
+    text-decoration: underline;
+}
+
+.popup-finish-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+
+/* Search bar for interests */
+
+.popup-search {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.popup-search input {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* Selected interests section */
+
+.popup-selected {
+    background-color: #fae9ec;
+    padding: 18px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.popup-selected-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.popup-selected-heading h3 {
+    color: #991b30;
+    font-size: 15px;
+    margin: 0;
+}
+
+.popup-selected-heading span {
+    color: #991b30;
+    font-size: 13px;
+}
+
+#selectedInterests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+#selectedInterests p {
+    color: #793344;
+    font-size: 13px;
+    margin: 0;
+}
+
+
+/* Interest categories */
+
+.popup-interest-group {
+    border-bottom: 1px solid #eeeeee;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.popup-interest-group h3 {
+    font-size: 16px;
+    color: #991b30;
+    margin: 0 0 15px;
+}
+
+.popup-interest-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* Selectable interest tags */
+
+.popup-interest-tag {
+    position: relative;
+    cursor: pointer;
+    margin: 0;
+}
+
+/* Hides the checkbox but keeps it accessible */
+
+.popup-interest-tag input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.popup-interest-tag span {
+    display: inline-block;
+    background-color: white;
+    color: #444444;
+    border: 1px solid #dddddd;
+    border-radius: 25px;
+    padding: 9px 15px;
+    font-size: 13px;
+}
+
+.popup-interest-tag span::before {
+    content: "+ ";
+    color: #991b30;
+}
+
+.popup-interest-tag:hover span {
+    background-color: #fae9ec;
+    border-color: #991b30;
+}
+
+
+/* Changes the tag colour when selected */
+
+.popup-interest-tag input:checked + span {
+    background-color: #991b30;
+    border-color: #991b30;
+    color: white;
+}
+
+.popup-interest-tag input:checked + span::before {
+    content: "✓ ";
+    color: white;
+}
+
+.popup-interest-tag input:focus-visible + span {
+    outline: 2px solid #991b30;
+    outline-offset: 3px;
+}
+
+
+/* Layout for smaller screens */
+
+@media screen and (max-width: 600px) {
+
+    .popup-overlay {
+        padding: 12px;
+    }
+
+    .popup-container {
+        max-height: 95vh;
+    }
+
+    .popup-heading,
+    .popup-content {
+        padding: 20px;
+    }
+
+    .popup-heading h1 {
+        font-size: 23px;
+    }
+
+    .popup-progress {
+        gap: 8px;
+        padding: 15px;
+    }
+
+    .popup-progress-step {
+        font-size: 11px;
+    }
+
+    .popup-progress-line {
+        width: 20px;
+    }
+
+    .popup-actions {
+        flex-wrap: wrap;
+    }
+
+    .popup-finish-actions {
+        flex-wrap: wrap;
+    }
+
+    .popup-interest-options {
+        gap: 7px;
+    }
+
+    .popup-interest-tag span {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}
+
+/* Tags displayed in the selected interests section */
+
+.popup-selected-tag {
+    background-color: #991b30;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 8px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.popup-selected-tag:hover {
+    background-color: #7c1426;
+}
+
+
+/* Message shown when no interests match the search */
+
+#noInterestsFound {
+    color: #777777;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+}
+/* Displays an error message if the account setup cannot be saved */
+.popup-error {
+    background-color: #fae9ec;
+    color: #991b30;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}

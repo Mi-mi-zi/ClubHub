@@ -72,8 +72,10 @@ foreach ($events as &$event) {
 // -------- add to teams link --------
 
     // teams calendar link with details prefilled
+    // clone copies the time so original isn't touched because modify changed the object its called on
     $end = (clone $start)->modify('+2 hour'); //assume events last a couple hours
     $event['teams_url'] = 'https://teams.microsoft.com/l/meeting/new?' .
+        // read by teams as details for the form
         http_build_query([
             'subject' => $event['club_name'] . ': ' . $event['title'],
             'startTime' => $start->format('c'),

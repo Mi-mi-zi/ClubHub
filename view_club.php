@@ -26,6 +26,7 @@ $view->pageTitle = $club->getName();
 $view->club = $club;                                        // ClubData object
 $view->events = $clubDataSet->fetchUpcomingEvents($clubId);
 $view->messages = $clubDataSet->fetchMessages($clubId);
+$view->photos = $clubDataSet->fetchClubPhotos($clubId);  // the club's pictures from the club_photos table, for the gallery
 $view->isMember = $club->isMember();
 $view->isLeader = ($club->getLeaderId() == $userId);
 
@@ -36,4 +37,3 @@ $view->user = $userDataSet->fetchUser($userId);
 $chat = $clubDataSet->fetchChat($club, $userId, 'view_club'); //US11 club chat
 
 require_once('Views/view_club.phtml'); // controller for the View club page
-

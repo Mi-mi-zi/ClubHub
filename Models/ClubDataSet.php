@@ -281,8 +281,9 @@ class ClubDataSet extends DataSet
     {
         $statement = $this->_dbHandle->prepare(
             "SELECT m.body, m.created_at, m.user_id, u.name, u.department FROM messages m JOIN users u 
-                ON u.id = m.user_id WHERE m.club_id = :clubId ORDER BY m.created_at DESC LIMIT 50");
+                ON u.id = m.user_id WHERE m.club_id = :clubId AND (m.expires_at IS NULL OR m.expires_at > :now) ORDER BY m.created_at DESC LIMIT 50");
         $statement->bindValue(':clubId', $clubId, PDO::PARAM_INT);
+        $statement->bindValue(':now', gmdate('Y-m-d H:i:s'));
         $statement->execute();
         return $statement->fetchAll(PDO::FETCH_ASSOC);
 
@@ -400,12 +401,13 @@ class ClubDataSet extends DataSet
 
 
         $statement = $this->_dbHandle->prepare(
-            "INSERT INTO messages (club_id, user_id, body, created_at)
-                    VALUES (:clubId, :userId, :body, :createdAt)");
+            "INSERT INTO messages (club_id, user_id, body, created_at, expires_at)
+                    VALUES (:clubId, :userId, :body, :createdAt, :expiresAt)");
         $statement->bindValue(':clubId', $clubId, PDO::PARAM_INT);
         $statement->bindValue(':userId', $userId, PDO::PARAM_INT);
         $statement->bindValue(':body', $body);
         $statement->bindValue(':createdAt', gmdate('Y-m-d H:i:s'));
+        $statement->bindValue(':expiresAt', $expiresAt);
         $statement->execute();
         return true;
 
@@ -465,7 +467,39 @@ class ClubDataSet extends DataSet
         $statement->bindValue(':clubId', $clubId, PDO::PARAM_INT);
         $statement->execute();
         return $statement->rowCount() > 0;
-        
+
+    }
+
+    // every photo of a club, oldest first.
+    // each row: id, file_path (e.g. 'images/gallery/climbing_1.jpg'), caption, uploaded_at
+    public function fetchClubPhotos($clubId)
+    {
+        $statement = $this->_dbHandle->prepare(
+            "SELECT id, file_path, caption, uploaded_at
+                FROM club_photos
+                WHERE club_id = :clubId
+                ORDER BY uploaded_at DESC, id DESC");
+        $statement->bindValue(':clubId', $clubId, PDO::PARAM_INT);
+        $statement->execute();
+        return $statement->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    // save one uploaded photo for a club
+    public function addClubPhoto($clubId, $filePath, $userId)
+    {
+        try {
+            $statement = $this->_dbHandle->prepare(
+                "INSERT INTO club_photos (club_id, file_path, caption, uploaded_by, uploaded_at)
+                    VALUES (:clubId, :filePath, '', :userId, :uploadedAt)");
+            $statement->bindValue(':clubId', $clubId, PDO::PARAM_INT);
+            $statement->bindValue(':filePath', $filePath);
+            $statement->bindValue(':userId', $userId, PDO::PARAM_INT);
+            $statement->bindValue(':uploadedAt', gmdate('Y-m-d H:i:s'));
+            $statement->execute();
+        } catch (PDOException $e) {
+            return false;
+        }
+        return true;
     }
 
 }

@@ -2,7 +2,13 @@
 
 require("template/header.phtml");
 
-
+// Checks the current user's account setup status.
+// If setup_done is 0, the account setup pop up is displayed.
+// If setup_done is 1, the user can access the homepage
+// without having to complete their setup again.
+if ($view->setupDone === 0) {
+    require("popup.phtml");
+}
 function clubIcon(array $tags) {
     $icons = [
             'Sport and fitness' => '🏃‍♀️',
@@ -438,7 +444,6 @@ foreach ($view->clubs as $club) {
         </section>
 
     </main>
-
 
 <?php require("template/footer.phtml"); ?>
 

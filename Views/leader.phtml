@@ -680,14 +680,6 @@
                     <a href="leader.php?id=<?php echo (int) $club['id']; ?>#manage-members" class="leader-clear-search">Clear</a>
                 <?php } ?>
             </form>
-            <div class="leader-member-search">
-
-                <input type="search"
-                       name="member_search"
-                       aria-label="Search club members"
-                       placeholder="Search members...">
-
-            </div>
 
             <!-- shown if the club has no members -->
             <?php if (count($members) === 0) { ?>
